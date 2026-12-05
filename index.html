@@ -20,14 +20,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=483191" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=483191" />
-  <script src="assets/js/dither.js?v=483191" defer></script>
-  <script src="assets/js/dot-icons.js?v=483191" defer></script>
-  <script src="assets/js/ring-field.js?v=483191" defer></script>
-  <script src="assets/js/swarm-field.js?v=483191" defer></script>
-  <script src="assets/js/m-field.js?v=483191" defer></script>
-  <script src="assets/js/main.js?v=483191" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=483705" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=483705" />
+  <script src="assets/js/dither.js?v=483705" defer></script>
+  <script src="assets/js/dot-icons.js?v=483705" defer></script>
+  <script src="assets/js/ring-field.js?v=483705" defer></script>
+  <script src="assets/js/topo-field.js?v=483705" defer></script>
+  <script src="assets/js/swarm-field.js?v=483705" defer></script>
+  <script src="assets/js/m-field.js?v=483705" defer></script>
+  <script src="assets/js/main.js?v=483705" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -357,17 +358,16 @@
         <div class="bento mt-16 grid gap-px border border-line bg-line lg:grid-cols-12">
 
           <!-- 01 Clean topology: tall, spans two rows -->
-          <article id="topology" class="bento-cell flex flex-col bg-ink lg:col-span-7 lg:row-span-2" data-dither-reveal="8">
+          <article id="topology" class="bento-cell flex flex-col bg-ink lg:col-span-7 lg:row-span-2" data-topo-host data-reveal>
             <header class="p-6 md:p-8">
               <p class="font-mono text-[12px] text-dim">01</p>
               <h3 class="mt-4 text-2xl text-white">Clean topology</h3>
               <p class="mt-2 max-w-md text-base text-muted">Built the way a 3D artist would, with real openings, interiors and crisp edges. No melted blobs.</p>
             </header>
-            <div class="relative min-h-[320px] flex-1">
-              <div class="absolute inset-0 grid place-items-center pb-6">
-                <div class="aspect-square h-[92%] max-h-[460px]"><canvas data-dither="topology" data-cell="3" data-accent="#f2412e" aria-label="A hollow cube with through-holes, rendered in dither"></canvas></div>
-              </div>
-              <p class="absolute bottom-5 right-6 font-mono text-[11px] text-dim md:right-8">mesh / csg-cube</p>
+            <!-- topology brush (assets/js/topo-field.js): raw scan mesh that snaps into clean quad loops under the cursor -->
+            <div class="relative min-h-[360px] flex-1">
+              <canvas data-topo class="absolute inset-0 size-full" aria-label="A torus wireframe that turns from a messy scan into clean quad topology under the cursor"></canvas>
+              <p data-topo-readout class="absolute bottom-5 right-6 font-mono text-[11px] text-dim md:right-8">quads 448 · clean 0%</p>
             </div>
           </article>
 

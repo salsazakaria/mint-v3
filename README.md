@@ -24,6 +24,7 @@ assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo d
 assets/js/dither.js           dither engine + all scenes
 assets/js/dot-icons.js        feature-card icons: square-pixel diagrams (straight lines = gapped pixels, 45° = corner-touching stairs, light/grey alternating), slow subtle motion
 assets/js/ring-field.js       'Connect to your [agent]' background: a ring of small rectangles that follows the cursor (inspired by antigravity.google)
+assets/js/topo-field.js       bento 01: torus wireframe that snaps from raw scan to clean quad loops under the cursor
 assets/js/swarm-field.js      hero: tiny pixels swarm around the cursor in the open space top-right (desktop)
 assets/js/m-field.js          closing CTA: tiny pixels that swarm into the Mint M as the cursor nears
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
@@ -111,6 +112,12 @@ The five features (01 topology, 02 scale, 03 parts, 04 GLB, 05 agents) live in o
 bento: topology spans two rows on the left, scale and parts stack on the right, GLB and the
 agent terminal share the bottom row. Each cell keeps its old id, so `#topology` … `#agents`
 links still land on it. On phones the cells stack in order.
+
+01 Clean topology is `assets/js/topo-field.js`: a turning torus wireframe (`U` × `V` quads) that
+starts as a raw scan (jittered vertices, stray triangle diagonals). The cursor works like a
+retopology brush: vertices near it snap onto clean quad edge loops, the two loops under it light
+up, and cleaned areas slowly relax back. The readout shows the share of the mesh that is clean.
+Touch screens get a drifting brush; reduced motion shows a still, clean mesh.
 
 02 True to scale plays `assets/video/scale.mp4` (3.5 s loop cut from 0:03.52–0:07 of the source, skipping the "PS5" title card;
 black & white baked in, no audio). Any `[data-dither-clip]` wrapper (a `<video>` + `<canvas>`)

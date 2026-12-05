@@ -390,9 +390,6 @@
   .h-\[72px\] {
     height: 72px;
   }
-  .h-\[92\%\] {
-    height: 92%;
-  }
   .h-\[100svh\] {
     height: 100svh;
   }
@@ -402,11 +399,8 @@
   .h-full {
     height: 100%;
   }
-  .max-h-\[460px\] {
-    max-height: 460px;
-  }
-  .min-h-\[320px\] {
-    min-height: 320px;
+  .min-h-\[360px\] {
+    min-height: 360px;
   }
   .min-h-\[600px\] {
     min-height: 600px;
