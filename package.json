@@ -1,0 +1,15 @@
+{
+  "name": "mint-v3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mint (mint.gg) marketing site — static HTML, Tailwind v4, vanilla JS dither engine",
+  "scripts": {
+    "build:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --minify",
+    "watch:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --watch",
+    "dev": "npx serve ."
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

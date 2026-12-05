@@ -1,0 +1,85 @@
+# Mint — site v3
+
+A rebuild of the mint.gg landing page in a Polar-inspired system: black canvas, Geist at regular weight, white headline + gray continuation line, white pill buttons, 1px `#1f1f1f` hairlines, numbered feature sections. Polar's monochrome photography and line art are replaced by one visual language: **1-bit ordered dither**, drawn live in `<canvas>`.
+
+Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies.
+
+## Run it
+
+```bash
+npm install
+npm run build:css     # compiles assets/css/tailwind.css -> assets/css/tailwind.build.css
+npm run dev           # serves the folder at http://localhost:3000
+```
+
+Use `npm run watch:css` while editing markup. A compiled `tailwind.build.css` is already checked in, so `index.html` works straight away.
+
+## Structure
+
+```
+index.html                    the page, section by section (each section is commented)
+assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
+assets/css/tailwind.build.css compiled output (do not edit)
+assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo dither, marquee
+assets/js/dither.js           dither engine + all scenes
+assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
+assets/img/                   logo mark + favicon
+```
+
+## Design tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `ink` | `#000000` | page background |
+| `panel` / `raised` | `#070707` / `#0e0e0e` | visual panels, hover fills |
+| `line` / `line-strong` | `#1f1f1f` / `#2a2a2a` | hairlines, borders |
+| `white` | `#ffffff` | headlines, primary text |
+| `muted` | `#858585` | continuation lines, body |
+| `dim` | `#5c5c5c` | numbers, meta, labels |
+| `mint` | `#f2412e` | accent, used sparingly (status dots, brightest dither pixels) |
+
+Type: Geist (sans) and Geist Mono, both loaded from `@fontsource-variable` on jsDelivr. Self-host for production if you prefer.
+
+Headline pattern, used on every section:
+
+```html
+<h2 class="text-3xl md:text-4xl font-normal text-white">
+  White statement<br />
+  <span class="text-muted">gray continuation line</span>
+</h2>
+```
+
+Buttons: `.btn .btn-primary` (white pill), `.btn .btn-secondary` (dark pill), `.btn-sm` for compact. `.link-arrow` is the circle-arrow text link.
+
+## The dither engine (`assets/js/dither.js`)
+
+Every visual is a scene: a function that writes brightness (0–1) per cell into a low-res buffer. The engine thresholds that against an 8×8 Bayer matrix and paints lit cells. The canvas is upscaled with `image-rendering: pixelated`, so pixels stay crisp at any size.
+
+```html
+<canvas data-dither="camera" data-cell="3" data-accent="#f2412e"></canvas>
+```
+
+| Attribute | Default | |
+|---|---|---|
+| `data-dither` | required | scene name |
+| `data-cell` | `3` | CSS px per pixel (bigger = chunkier, faster). Phones use one step finer |
+| `data-color` | `#ffffff` | pixel colour |
+| `data-accent` | none | colour for the brightest pixels |
+| `data-fps` | `30` | frame cap |
+| `data-speed` | `1` | time multiplier |
+| `data-static` | off | render one frame only |
+
+Scenes: `camera` (hero), `exploded`, `topology`, `torus`, `pack`, `material`, `terrain`, `media`, `scale`, `orbit`, `wave`, `waveDim`, `grain`. The 3D scenes use a small allocation-free SDF raymarcher, so to add a scene, write an `sdf(x, y, z)` with the primitives in the file (`sdRoundBox`, `sdSphere`, `sdTorus`, `sdCylX/Y/Z`) and wrap it in `raymarchScene`.
+
+Performance: one shared `requestAnimationFrame` loop, canvases pause off-screen (IntersectionObserver), and `prefers-reduced-motion` renders a single still frame.
+
+**Dither dissolve reveal.** Add `data-dither-reveal="8"` (cell size) to any block and it dissolves in through a Bayer pattern when scrolled into view. `data-reveal-delay` and `data-reveal-duration` (ms) tune it.
+
+**Text/blocks reveal.** `data-reveal` fades, unblurs and lifts an element, with an optional `data-reveal-delay`.
+
+## Before launch (TODO)
+
+- **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
+- **Images.** The showcase and free-model thumbnails load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
+- **Mock UI copy.** The hero prompt card, file card, scene outline, bounds table and agent terminal are illustrative. Check the numbers (file size, part counts, 0.240 m sphere) and the tool name `mint.create_model` against the real product, or keep them generic.
+- **OG image.** Add `og:image` once there's a share card.

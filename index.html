@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mint — Production-ready 3D, made in your browser</title>
+  <meta name="description" content="Generate production-ready GLB models from text or images, download thousands of free CC0 3D models, and connect your AI agent to Mint over MCP." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mint — Production-ready 3D" />
+  <meta property="og:description" content="Text or image in, GLB out. Clean topology, true scale, separate parts and materials." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mint.gg/" />
+
+  <!-- Fonts: Geist (Mint's brand typeface), self-hostable via @fontsource -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+
+  <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
+  <link rel="stylesheet" href="assets/css/tailwind.build.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="assets/js/dither.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
+
+  <!-- =====================================================================
+       Announcement bar
+       ===================================================================== -->
+  <div class="border-b border-line">
+    <div class="mx-auto flex h-10 max-w-[1312px] items-center justify-center gap-2 px-6 text-[13px] md:px-10">
+      <span class="dot-live inline-block size-1.5 rounded-full bg-mint text-mint"></span>
+      <p class="text-white">AI agents can connect to Mint on their own</p>
+      <a href="https://docs.mint.gg" class="hidden text-muted transition-colors hover:text-white sm:inline">Read the MCP setup&nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Navigation
+       ===================================================================== -->
+  <header data-nav class="nav-blur sticky top-0 z-50 border-b border-transparent transition-colors">
+    <nav class="mx-auto flex h-16 max-w-[1312px] items-center justify-between px-6 md:px-10" aria-label="Main">
+      <a href="#" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
+        <span class="grid size-7 place-items-center rounded-md bg-mint">
+          <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto invert-0" style="filter:brightness(0) invert(1)" />
+        </span>
+        <!-- pixel wordmark -->
+        <svg class="h-[15px] w-auto" viewBox="0 0 49.2115 17.5847" fill="currentColor" aria-hidden="true">
+          <path d="M0 14.0543H3.51382V17.5677H0V14.0543ZM0 10.5409H3.51382V14.0543H0V10.5409ZM0 7.02746H3.51382V10.5409H0V7.02746ZM0 3.51402H3.51382V7.02746H0V3.51402ZM3.51382 3.51402H7.02726V7.02746H3.51382V3.51402ZM7.02726 7.02746H10.5407V10.5409H7.02726V7.02746ZM7.02726 10.5409H10.5407V14.0543H7.02726V10.5409ZM7.02726 14.0543H10.5407V17.5677H7.02726V14.0543ZM10.5407 3.51402H14.0541V7.02746H10.5407V3.51402ZM14.0541 7.02746H17.5675V10.5409H14.0541V7.02746ZM14.0541 10.5409H17.5675V14.0543H14.0541V10.5409ZM14.0541 14.0543H17.5675V17.5677H14.0541V14.0543Z"/>
+          <path d="M21.0961 14.0536H24.6096V17.567H21.0961V14.0536ZM21.0961 10.5401H24.6096V14.0536H21.0961V10.5401ZM21.0961 7.02674H24.6096V10.5401H21.0961V7.02674ZM21.0961 0H24.6096V3.5133H21.0961V0Z"/>
+          <path d="M28.1175 14.0543H31.631V17.5677H28.1175V14.0543ZM28.1175 10.5409H31.631V14.0543H28.1175V10.5409ZM28.1175 7.02746H31.631V10.5409H28.1175V7.02746ZM28.1175 3.51402H31.631V7.02746H28.1175V3.51402ZM31.631 3.51402H35.1444V7.02746H31.631V3.51402ZM35.1444 7.02746H38.6579V10.5409H35.1444V7.02746ZM35.1444 10.5409H38.6579V14.0543H35.1444V10.5409ZM35.1444 14.0543H38.6579V17.5677H35.1444V14.0543Z"/>
+          <path d="M42.1575 0H45.671V3.5133H42.1575V0ZM42.1575 3.5133H45.671V7.02674H42.1575V3.5133ZM42.1575 7.02674H45.671V10.5401H42.1575V7.02674ZM42.1575 10.5401H45.671V14.0536H42.1575V10.5401ZM42.1575 14.0536H45.671V17.567H42.1575V14.0536ZM45.671 14.0536H49.1844V17.567H45.671V14.0536ZM45.671 3.5133H49.1844V7.02674H45.671V3.5133Z"/>
+        </svg>
+      </a>
+
+      <ul class="hidden items-center gap-7 text-sm md:flex">
+        <li><a class="nav-link" href="#features" aria-current="page">Features</a></li>
+        <li><a class="nav-link" href="#showcase">Showcase</a></li>
+        <li><a class="nav-link" href="#free">Free 3D</a></li>
+        <li><a class="nav-link" href="#agents">Agents</a></li>
+        <li><a class="nav-link" href="https://docs.mint.gg">Docs</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="#" class="hidden px-3 text-sm font-medium text-white transition-opacity hover:opacity-70 sm:inline">Sign in</a>
+        <a href="#" class="btn btn-primary">
+          Create a model
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+        </a>
+        <button data-menu-btn aria-expanded="false" aria-controls="mobile-menu" class="ml-1 grid size-10 place-items-center rounded-full border border-line text-white md:hidden" aria-label="Open menu">
+          <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h12M2 11h12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" data-menu class="hidden border-t border-line bg-ink md:hidden">
+      <ul class="flex flex-col px-6 py-4 text-lg text-white">
+        <li><a class="block py-2" href="#features">Features</a></li>
+        <li><a class="block py-2" href="#showcase">Showcase</a></li>
+        <li><a class="block py-2" href="#free">Free 3D</a></li>
+        <li><a class="block py-2" href="#agents">Agents</a></li>
+        <li><a class="block py-2" href="https://docs.mint.gg">Docs</a></li>
+        <li><a class="block py-2 text-muted" href="#">Sign in</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         Hero
+         ===================================================================== -->
+    <section class="mx-auto max-w-[1312px] px-6 pt-20 md:px-10 md:pt-28">
+      <h1 class="text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-white md:text-5xl" data-reveal>
+        Meet Mint<br />
+        <span class="text-muted">Production-ready 3D, made in your browser</span>
+      </h1>
+      <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="120">
+        <a href="#" class="btn btn-primary">
+          Create a 3D model
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#free" class="btn btn-secondary">Browse free models</a>
+      </div>
+
+      <div class="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+        <!-- Hero visual -->
+        <div class="relative overflow-hidden border border-line bg-panel lg:col-span-8" data-dither-reveal="8" data-reveal-duration="1400">
+          <div class="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[16/11]">
+            <!-- silk backdrop -->
+            <canvas data-dither="waveDim" data-cell="3" data-fps="24" class="absolute inset-0 opacity-70" aria-hidden="true"></canvas>
+            <!-- the object -->
+            <div class="absolute inset-x-0 top-0 bottom-[38%] grid place-items-center sm:bottom-0">
+              <div class="aspect-square h-full max-h-full sm:h-auto sm:w-[64%]">
+                <canvas data-dither="camera" data-cell="3" data-accent="#f2412e" data-fps="30" aria-label="A rotating 3D camera model rendered in dither"></canvas>
+              </div>
+            </div>
+
+            <!-- floating: model meta -->
+            <div class="glass absolute right-4 top-4 hidden w-56 p-3 font-mono text-[11px] leading-5 sm:block md:right-6 md:top-6">
+              <div class="flex items-center justify-between text-white">
+                <span>vintage-camera.glb</span>
+                <span class="text-dim">2.4 MB</span>
+              </div>
+              <div class="mt-2 grid grid-cols-2 gap-x-3 text-muted">
+                <span>parts</span><span class="text-right text-white">6</span>
+                <span>materials</span><span class="text-right text-white">6</span>
+                <span>units</span><span class="text-right text-white">meters</span>
+              </div>
+            </div>
+
+            <!-- floating: prompt card -->
+            <div class="glass absolute bottom-4 left-4 right-4 p-4 sm:right-auto sm:w-[360px] md:bottom-6 md:left-6">
+              <div class="flex items-center justify-between text-[12px]">
+                <span class="flex items-center gap-2 text-white">
+                  <span class="dot-live inline-block size-1.5 rounded-full bg-mint text-mint"></span>
+                  Building
+                </span>
+                <span class="font-mono text-dim">Low · ≤ 2,000 cr</span>
+              </div>
+              <p class="mt-3 text-[14px] leading-5 text-white">A vintage 35mm film camera. Separate lens, dial and grip. True scale.</p>
+              <div class="mt-4 h-px w-full bg-line">
+                <div class="h-px w-2/3 bg-white"></div>
+              </div>
+              <div class="mt-2 flex justify-between font-mono text-[11px] text-dim">
+                <span>topology → parts → materials</span>
+                <span>GLB</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero aside -->
+        <aside class="flex flex-col justify-end lg:col-span-4" data-reveal data-reveal-delay="200">
+          <p class="text-2xl leading-8 text-white md:text-[28px] md:leading-9">
+            Ship 3D today.
+            <span class="text-muted">Text or image in, GLB out. Clean topology, true scale and named parts, built in.</span>
+          </p>
+          <div class="mt-10">
+            <p class="text-[13px] text-dim">Features</p>
+            <ul class="mt-3 space-y-1.5 text-[15px] text-white">
+              <li><a href="#topology" class="transition-opacity hover:opacity-60">Clean topology</a></li>
+              <li><a href="#scale" class="transition-opacity hover:opacity-60">True to scale</a></li>
+              <li><a href="#parts" class="transition-opacity hover:opacity-60">Separate parts &amp; materials</a></li>
+              <li><a href="#glb" class="transition-opacity hover:opacity-60">GLB delivery</a></li>
+              <li><a href="#agents" class="transition-opacity hover:opacity-60">MCP for agents</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Works with your agent
+         ===================================================================== -->
+    <section class="mx-auto mt-28 max-w-[1312px] px-6 md:mt-40 md:px-10">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5" data-reveal>
+          <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">
+            Works with your agent<br />
+            <span class="text-muted">Connect once, prompt from anywhere</span>
+          </h2>
+          <a href="https://docs.mint.gg" class="link-arrow mt-8 text-sm">
+            <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
+            Read the setup guide
+          </a>
+        </div>
+
+        <ul class="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:col-span-7 lg:grid-cols-4" data-reveal data-reveal-delay="120">
+          <!-- TODO: wire each item to its setup prompt / connector link -->
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Claude</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Add connector →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Claude Code</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">ChatGPT</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Codex</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Cursor</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Gemini</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Devin</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Grok Bot</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Nebula</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Instinct</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">OpenClaw</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-muted">Another AI tool</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Everything you need (card rail)
+         ===================================================================== -->
+    <section id="features" class="mt-28 md:mt-40">
+      <div class="mx-auto flex max-w-[1312px] items-end justify-between gap-6 px-6 md:px-10">
+        <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
+          Everything you need to build in 3D<br />
+          <span class="text-muted">Models, worlds, materials and media</span>
+        </h2>
+        <div class="hidden gap-2 md:flex">
+          <button data-rail-prev="kinds" class="grid size-9 place-items-center rounded-full border border-line text-white transition hover:bg-raised disabled:opacity-30" aria-label="Previous">
+            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 4L6 8l4 4"/></svg>
+          </button>
+          <button data-rail-next="kinds" class="grid size-9 place-items-center rounded-full border border-line text-white transition hover:bg-raised disabled:opacity-30" aria-label="Next">
+            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-12 max-w-[1312px] md:px-10">
+        <div data-rail="kinds" class="rail flex overflow-x-auto border-y border-line md:border-x">
+          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
+            <div class="p-6"><h3 class="text-xl text-white">3D Models</h3><p class="mt-1 text-sm">Products, objects, props, characters and studio renders.</p></div>
+            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="torus" data-cell="3" aria-hidden="true"></canvas></div>
+          </a>
+          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
+            <div class="p-6"><h3 class="text-xl text-white">3D Asset Packs</h3><p class="mt-1 text-sm">Coordinated sets that belong in the same scene.</p></div>
+            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="pack" data-cell="3" aria-hidden="true"></canvas></div>
+          </a>
+          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
+            <div class="p-6"><h3 class="text-xl text-white">3D Worlds</h3><p class="mt-1 text-sm">Walkable spaces, generated end to end.</p></div>
+            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="terrain" data-cell="3" aria-hidden="true"></canvas></div>
+          </a>
+          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
+            <div class="p-6"><h3 class="text-xl text-white">Materials</h3><p class="mt-1 text-sm">PBR surfaces and textures, ready to apply.</p></div>
+            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="material" data-cell="3" aria-hidden="true"></canvas></div>
+          </a>
+          <a href="#" class="group flex w-[82vw] shrink-0 flex-col sm:w-[340px]">
+            <div class="p-6"><h3 class="text-xl text-white">Image, Audio, Video</h3><p class="mt-1 text-sm">Images, sound effects, music, ambience and video scenes.</p></div>
+            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="media" data-cell="3" aria-hidden="true"></canvas></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         01 — Clean topology
+         ===================================================================== -->
+    <section id="topology" class="mt-28 border-t border-line md:mt-40">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">01</span>Clean topology</p>
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
+            <h2 class="text-3xl font-normal leading-tight tracking-[-0.01em] text-white md:text-4xl">
+              Built the way a 3D artist would build it<br />
+              <span class="text-muted">real openings, interiors and crisp edges</span>
+            </h2>
+            <p class="mt-8 max-w-xl">No melted blobs. Doors open, drawers have insides and edges stay sharp, so the model holds up in a render, a game engine or a simulation.</p>
+          </div>
+        </div>
+
+        <div class="relative mt-16 border border-line bg-panel" data-dither-reveal="8">
+          <div class="relative aspect-[4/3] md:aspect-[21/9]">
+            <div class="absolute inset-0 grid place-items-center">
+              <div class="aspect-square h-[88%]"><canvas data-dither="topology" data-cell="3" data-accent="#f2412e" aria-label="A hollow cube with through-holes, rendered in dither"></canvas></div>
+            </div>
+            <ul class="glass absolute bottom-5 left-5 hidden space-y-1 px-3 py-2.5 font-mono text-[11px] text-muted md:block">
+              <li><span class="text-mint">●</span> real openings</li>
+              <li><span class="text-white">●</span> interiors</li>
+              <li><span class="text-white">●</span> crisp edges</li>
+            </ul>
+            <p class="absolute right-5 top-5 font-mono text-[11px] text-dim">mesh / csg-cube</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02 — True to scale
+         ===================================================================== -->
+    <section id="scale" class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">02</span>True to scale</p>
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
+            <h2 class="text-3xl font-normal leading-tight tracking-[-0.01em] text-white md:text-4xl">
+              Real dimensions, in meters<br />
+              <span class="text-muted">built from reference photos and real measurements</span>
+            </h2>
+            <p class="mt-8 max-w-xl">Drop a model into a scene and it already fits. No rescaling, no guessing what one unit means.</p>
+          </div>
+        </div>
+
+        <div class="mt-16 grid gap-px border border-line bg-line md:grid-cols-3" data-reveal>
+          <div class="relative bg-panel md:col-span-2">
+            <div class="relative aspect-[4/3] md:aspect-[16/10]">
+              <canvas data-dither="scale" data-cell="3" class="absolute inset-0" aria-label="A sphere with dimension lines"></canvas>
+              <!-- dimension overlay -->
+              <svg class="pointer-events-none absolute inset-0 size-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g>
+                  <path class="dim dim-draw" d="M245 90 V 430" />
+                  <path class="dim" d="M235 90 H 255 M235 430 H 255" />
+                  <path class="dim dim-draw" d="M400 470 H 400" />
+                  <path class="dim dim-draw" d="M300 470 H 500" />
+                  <path class="dim" d="M300 460 V 480 M500 460 V 480" />
+                </g>
+                <text x="228" y="265" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="12" text-anchor="end">0.240 m</text>
+                <text x="400" y="494" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="12" text-anchor="middle">Ø 0.240 m</text>
+              </svg>
+            </div>
+          </div>
+          <div class="flex flex-col justify-between bg-ink p-6 md:p-8">
+            <div>
+              <p class="font-mono text-[11px] text-dim">BOUNDS</p>
+              <dl class="mt-4 space-y-3 font-mono text-sm">
+                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">x</dt><dd class="text-white">0.240 m</dd></div>
+                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">y</dt><dd class="text-white">0.240 m</dd></div>
+                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">z</dt><dd class="text-white">0.240 m</dd></div>
+                <div class="flex justify-between"><dt class="text-muted">units</dt><dd class="text-white">meters</dd></div>
+              </dl>
+            </div>
+            <p class="mt-10 text-sm">Every model ships with real-world bounds, so placement just works.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 — Separate parts & materials
+         ===================================================================== -->
+    <section id="parts" class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">03</span>Separate parts</p>
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
+            <h2 class="text-3xl font-normal leading-tight tracking-[-0.01em] text-white md:text-4xl">
+              Every part named, every part its own material<br />
+              <span class="text-muted">recolor it, swap it or hide it</span>
+            </h2>
+            <p class="mt-8 max-w-xl">Models arrive as clean hierarchies, not a single fused mesh. Change a finish, animate a lid or remove a part without opening a 3D editor.</p>
+          </div>
+        </div>
+
+        <div class="mt-16 grid gap-px border border-line bg-line md:grid-cols-3" data-dither-reveal="8">
+          <div class="relative bg-panel md:col-span-2">
+            <div class="relative aspect-[4/3] md:aspect-[16/10]">
+              <canvas data-dither="exploded" data-cell="3" data-accent="#f2412e" class="absolute inset-0" aria-label="A camera model separating into its parts"></canvas>
+            </div>
+          </div>
+          <!-- scene outline mock -->
+          <div class="bg-ink p-6 font-mono text-[12px] md:p-8">
+            <p class="text-[11px] text-dim">SCENE</p>
+            <ul class="mt-4 space-y-0.5">
+              <li class="flex items-center justify-between py-1.5 text-white"><span>▾ vintage_camera</span><span class="text-dim">group</span></li>
+              <li class="flex items-center justify-between rounded py-1.5 pl-4 text-white"><span>body</span><span class="text-muted">mat_leatherette</span></li>
+              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span class="flex items-center gap-2"><span class="size-1.5 bg-mint"></span>lens</span><span class="text-muted">mat_glass</span></li>
+              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>top_dial</span><span class="text-muted">mat_chrome</span></li>
+              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>viewfinder</span><span class="text-muted">mat_chrome</span></li>
+              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>shutter</span><span class="text-muted">mat_brass</span></li>
+              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>grip</span><span class="text-muted">mat_rubber</span></li>
+            </ul>
+            <div class="mt-8 border-t border-line pt-6">
+              <p class="text-[11px] text-dim">MATERIAL · mat_glass</p>
+              <div class="mt-3 flex gap-2">
+                <span class="size-6 rounded-full border border-line-strong bg-[#d9d9d9]"></span>
+                <span class="size-6 rounded-full border border-line-strong bg-[#3a3a3a]"></span>
+                <span class="size-6 rounded-full border border-white bg-mint"></span>
+                <span class="size-6 rounded-full border border-line-strong bg-[#8a6a43]"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04 — GLB delivery
+         ===================================================================== -->
+    <section id="glb" class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">04</span>GLB delivery</p>
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
+            <h2 class="text-3xl font-normal leading-tight tracking-[-0.01em] text-white md:text-4xl">
+              One self-contained file<br />
+              <span class="text-muted">textures embedded, ready for your 3D tools</span>
+            </h2>
+            <p class="mt-8 max-w-xl">Download a single GLB and drop it in. Finished models also land in My Assets on mint.gg.</p>
+          </div>
+        </div>
+
+        <div class="relative mt-16 overflow-hidden border border-line bg-panel" data-reveal>
+          <div class="relative grid min-h-[440px] place-items-center p-6 md:aspect-[21/9] md:min-h-0">
+            <canvas data-dither="wave" data-cell="3" data-fps="24" class="absolute inset-0 opacity-50" aria-hidden="true"></canvas>
+            <div class="glass relative w-full max-w-md p-5">
+              <div class="flex items-center gap-4">
+                <div class="grid size-12 shrink-0 place-items-center border border-line-strong bg-ink font-mono text-[10px] text-white">GLB</div>
+                <div class="min-w-0">
+                  <p class="truncate text-white">vintage-camera.glb</p>
+                  <p class="font-mono text-[11px] text-dim">2.4 MB · just now</p>
+                </div>
+                <span class="ml-auto font-mono text-[11px] text-mint">ready</span>
+              </div>
+              <dl class="mt-5 grid grid-cols-2 gap-y-2 border-t border-line pt-4 font-mono text-[12px]">
+                <dt class="text-muted">format</dt><dd class="text-right text-white">glTF binary</dd>
+                <dt class="text-muted">textures</dt><dd class="text-right text-white">embedded</dd>
+                <dt class="text-muted">parts</dt><dd class="text-right text-white">6 named</dd>
+                <dt class="text-muted">units</dt><dd class="text-right text-white">meters</dd>
+              </dl>
+              <div class="mt-5 flex gap-2">
+                <a href="#" class="btn btn-primary btn-sm">Download</a>
+                <a href="#" class="btn btn-secondary btn-sm">Open in My Assets</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05 — Agents (MCP)
+         ===================================================================== -->
+    <section id="agents" class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">05</span>Agents</p>
+          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
+            <h2 class="text-3xl font-normal leading-tight tracking-[-0.01em] text-white md:text-4xl">
+              3D, requested by your agent<br />
+              <span class="text-muted">from prompt to production over MCP</span>
+            </h2>
+            <p class="mt-8 max-w-xl">Paste one setup prompt and your agent can make models on its own. You confirm the quality tier and the credit cap, it ships the GLB.</p>
+          </div>
+        </div>
+
+        <div class="relative mt-16 grid overflow-hidden border border-line bg-panel lg:grid-cols-2" data-dither-reveal="8">
+          <!-- terminal -->
+          <div class="relative z-10 border-b border-line p-5 md:p-8 lg:border-b-0 lg:border-r">
+            <div class="flex items-center justify-between">
+              <div class="flex gap-1.5"><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span></div>
+              <span class="font-mono text-[11px] text-dim">agent · mint mcp</span>
+            </div>
+            <ol data-terminal class="mt-6 space-y-1.5 font-mono text-[12.5px] leading-6 md:text-[13px]">
+              <li class="term-line flex gap-4" data-at="0"><span class="w-4 select-none text-right text-dim">1</span><span class="text-white"><span class="text-mint">›</span> Make a mid-century lounge chair, walnut and leather</span></li>
+              <li class="term-line flex gap-4" data-at="700"><span class="w-4 select-none text-right text-dim">2</span><span class="text-muted">mint.create_model</span></li>
+              <li class="term-line flex gap-4" data-at="1100"><span class="w-4 select-none text-right text-dim">3</span><span class="text-muted">&nbsp;&nbsp;quality&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-white">low</span></span></li>
+              <li class="term-line flex gap-4" data-at="1400"><span class="w-4 select-none text-right text-dim">4</span><span class="text-muted">&nbsp;&nbsp;max_credits <span class="text-white">2000</span>&nbsp;&nbsp;<span class="text-dim">// confirmed</span></span></li>
+              <li class="term-line flex gap-4" data-at="2200"><span class="w-4 select-none text-right text-dim">5</span><span class="text-muted">✓ topology&nbsp;&nbsp;✓ scale&nbsp;&nbsp;✓ parts&nbsp;&nbsp;✓ materials</span></li>
+              <li class="term-line flex gap-4" data-at="3000"><span class="w-4 select-none text-right text-dim">6</span><span class="text-white">→ lounge-chair.glb <span class="text-dim">saved to My Assets</span></span></li>
+              <li class="term-line flex gap-4" data-at="3400"><span class="w-4 select-none text-right text-dim">7</span><span><span class="caret"></span></span></li>
+            </ol>
+          </div>
+          <!-- orbit visual -->
+          <div class="relative min-h-[320px]">
+            <canvas data-dither="orbit" data-cell="3" data-accent="#f2412e" class="absolute inset-0" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <ol class="mt-px grid gap-px border-x border-b border-line bg-line md:grid-cols-3">
+          <li class="bg-ink p-6 md:p-8" data-reveal>
+            <p class="font-mono text-[12px] text-dim">1</p>
+            <h3 class="mt-6 text-lg text-white">Connect</h3>
+            <p class="mt-1 text-sm">Paste the setup prompt into your agent and connect your Mint account.</p>
+          </li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="80">
+            <p class="font-mono text-[12px] text-dim">2</p>
+            <h3 class="mt-6 text-lg text-white">Prompt</h3>
+            <p class="mt-1 text-sm">Describe what to make, then confirm the quality tier and maximum credits.</p>
+          </li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="160">
+            <p class="font-mono text-[12px] text-dim">3</p>
+            <h3 class="mt-6 text-lg text-white">Ship</h3>
+            <p class="mt-1 text-sm">Get production-ready 3D. Finished models appear in My Assets.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Showcase marquee
+         ===================================================================== -->
+    <section id="showcase" class="border-t border-line py-24 md:py-32">
+      <div class="mx-auto max-w-[1312px] px-6 md:px-10">
+        <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
+          See what's possible<br />
+          <span class="text-muted">Made with Mint</span>
+        </h2>
+      </div>
+      <div class="marquee mt-12 overflow-hidden">
+        <!-- Track is duplicated so the loop is seamless -->
+        <div class="marquee-track flex w-max gap-3">
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-01.jpg" alt="Mint showcase render 1" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-02.jpg" alt="Mint showcase render 2" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-03.jpg" alt="Mint showcase render 3" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-04.jpg" alt="Mint showcase render 4" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-05.jpg" alt="Mint showcase render 5" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-06.jpg" alt="Mint showcase render 6" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-07.jpg" alt="Mint showcase render 7" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-08.jpg" alt="Mint showcase render 8" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-09.jpg" alt="Mint showcase render 9" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]"><img src="https://mint.gg/landing/home/showcase/demo-10.jpg" alt="Mint showcase render 10" loading="lazy" /></figure>
+          <!-- duplicate -->
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-01.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-02.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-03.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-04.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-05.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-06.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-07.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-08.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-09.jpg" alt="" loading="lazy" /></figure>
+          <figure class="photo-dither aspect-[4/3] w-[300px] shrink-0 md:w-[400px]" aria-hidden="true"><img src="https://mint.gg/landing/home/showcase/demo-10.jpg" alt="" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Use cases
+         ===================================================================== -->
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
+          Built for you<br />
+          <span class="text-muted">From robots to racing games</span>
+        </h2>
+        <ul class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <li class="bg-ink p-6 md:p-8" data-reveal><p class="font-mono text-[12px] text-dim">/01</p><h3 class="mt-10 text-lg text-white">Robotics &amp; simulation</h3><p class="mt-1 text-sm">Objects with separate doors, drawers and handles.</p></li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="60"><p class="font-mono text-[12px] text-dim">/02</p><h3 class="mt-10 text-lg text-white">Product visualization</h3><p class="mt-1 text-sm">Swappable parts and finishes at true dimensions.</p></li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="120"><p class="font-mono text-[12px] text-dim">/03</p><h3 class="mt-10 text-lg text-white">Automotive</h3><p class="mt-1 text-sm">Vehicles and accessories with separate wheels, doors and glass.</p></li>
+          <li class="bg-ink p-6 md:p-8" data-reveal><p class="font-mono text-[12px] text-dim">/04</p><h3 class="mt-10 text-lg text-white">AI agents &amp; apps</h3><p class="mt-1 text-sm">Models an agent can request on its own.</p></li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="60"><p class="font-mono text-[12px] text-dim">/05</p><h3 class="mt-10 text-lg text-white">Games &amp; XR</h3><p class="mt-1 text-sm">Static GLB props, ready for the engine.</p></li>
+          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="120"><p class="font-mono text-[12px] text-dim">/06</p><h3 class="mt-10 text-lg text-white">Architecture</h3><p class="mt-1 text-sm">Buildings and landmarks with named elements.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Free library
+         ===================================================================== -->
+    <section id="free" class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
+            New free 3D models<br />
+            <span class="text-muted">CC0. Download, remix, ship.</span>
+          </h2>
+          <a href="#" class="link-arrow text-sm">
+            <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
+            Browse all <span data-count="4460">4,460</span> free models
+          </a>
+        </div>
+
+        <!-- TODO: link each card to its model page -->
+        <ul class="mt-12 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/achilles-tendon-model.webp" alt="Achilles Tendon Model" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Achilles Tendon Model</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="60"><img src="https://mint.gg/free-3d-models/acorn-squash.webp" alt="Acorn Squash" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Acorn Squash</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="120"><img src="https://mint.gg/free-3d-models/albertosaurus.webp" alt="Albertosaurus" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Albertosaurus</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="180"><img src="https://mint.gg/free-3d-models/aluminum-baseball-bat.webp" alt="Aluminum Baseball Bat" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Aluminum Baseball Bat</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="240"><img src="https://mint.gg/free-3d-models/apatosaurus.webp" alt="Apatosaurus" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Apatosaurus</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="300"><img src="https://mint.gg/free-3d-models/archelon.webp" alt="Archelon" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Archelon</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/asian-black-bear.webp" alt="Asian Black Bear" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Asian Black Bear</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="60"><img src="https://mint.gg/free-3d-models/aye-aye.webp" alt="Aye-Aye" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Aye-Aye</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="120"><img src="https://mint.gg/free-3d-models/baby-gorilla.webp" alt="Baby Gorilla" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Baby Gorilla</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="180"><img src="https://mint.gg/free-3d-models/backyard-tool-shed.webp" alt="Backyard Tool Shed" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Backyard Tool Shed</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="240"><img src="https://mint.gg/free-3d-models/bamboo-fence-panel.webp" alt="Bamboo Fence Panel" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Bamboo Fence Panel</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+          <li class="bg-ink"><a href="#" class="block p-3"><div class="photo-dither aspect-square" data-dither-reveal="6" data-reveal-delay="300"><img src="https://mint.gg/free-3d-models/banana-bunch.webp" alt="Banana Bunch" loading="lazy" /></div><p class="mt-3 truncate text-sm text-white">Banana Bunch</p><p class="font-mono text-[11px] text-dim">CC0 · GLB</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Start free (credits)
+         ===================================================================== -->
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10 lg:col-span-7" data-reveal>
+            Start free<br />
+            <span class="text-muted">Credits on us, once per email</span>
+          </h2>
+          <div class="flex items-end lg:col-span-5 lg:justify-end" data-reveal data-reveal-delay="100">
+            <a href="#" class="btn btn-primary">
+              Claim your credits
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <dl class="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+          <div class="bg-ink p-6 md:p-8" data-reveal>
+            <dt class="text-sm">Free credits for new accounts</dt>
+            <dd class="mt-12 text-5xl font-normal tracking-[-0.02em] text-white md:text-6xl"><span data-count="5000">5,000</span></dd>
+          </div>
+          <div class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="80">
+            <dt class="text-sm">Credits, at most, for a Low build</dt>
+            <dd class="mt-12 text-5xl font-normal tracking-[-0.02em] text-white md:text-6xl"><span data-count="2000">2,000</span></dd>
+          </div>
+          <div class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="160">
+            <dt class="text-sm">Free CC0 models to download</dt>
+            <dd class="mt-12 text-5xl font-normal tracking-[-0.02em] text-white md:text-6xl"><span data-count="4460">4,460</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         Closing CTA
+         ===================================================================== -->
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+        <div class="relative overflow-hidden border border-line bg-panel" data-dither-reveal="8" data-reveal-duration="1400">
+          <canvas data-dither="wave" data-cell="3" data-fps="24" class="absolute inset-0 opacity-80" aria-hidden="true"></canvas>
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0.4)_45%,transparent_75%)]"></div>
+          <div class="relative flex min-h-[460px] flex-col items-center justify-center px-6 py-20 text-center md:min-h-[540px]">
+            <h2 class="text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-white md:text-5xl" data-reveal>
+              From prompt to production<br />
+              <span class="text-muted">Make your first 3D model</span>
+            </h2>
+            <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal data-reveal-delay="120">
+              <a href="#" class="btn btn-primary">
+                Create a 3D model
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+              </a>
+              <a href="#agents" class="btn btn-secondary">Connect your agent</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="border-t border-line">
+    <div class="mx-auto grid max-w-[1312px] gap-12 px-6 py-16 md:grid-cols-12 md:px-10 md:py-20">
+      <div class="md:col-span-5">
+        <a href="#" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
+          <span class="grid size-7 place-items-center rounded-md bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+          <span class="text-lg">Mint</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm">Production-ready 3D, made in your browser or by your agent.</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3 md:col-span-7" aria-label="Footer">
+        <div>
+          <p class="text-white">Product</p>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="#" class="transition-colors hover:text-white">Create a model</a></li>
+            <li><a href="#free" class="transition-colors hover:text-white">Free 3D</a></li>
+            <li><a href="#showcase" class="transition-colors hover:text-white">Showcase</a></li>
+            <li><a href="#" class="transition-colors hover:text-white">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white">Resources</p>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="#" class="transition-colors hover:text-white">Guides</a></li>
+            <li><a href="https://docs.mint.gg" class="transition-colors hover:text-white">Docs</a></li>
+            <li><a href="#" class="transition-colors hover:text-white">Tools</a></li>
+            <li><a href="#" class="transition-colors hover:text-white">Explore</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-white">Company</p>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="#" class="transition-colors hover:text-white">Brandkit</a></li>
+            <li><a href="#" class="transition-colors hover:text-white">X</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-[1312px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-[13px] md:px-10">
+        <p>© Mint <span data-year>2026</span></p>
+        <p class="font-mono text-[11px] text-dim">rendered in 1-bit</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

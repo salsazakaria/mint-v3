@@ -1,0 +1,19 @@
+/* Tailwind v4 entry. Build with:  npm run build:css  (outputs assets/css/tailwind.build.css) */
+@import "tailwindcss";
+
+@source "../../index.html";
+@source "../js";
+
+@theme {
+  --color-ink: #000000;
+  --color-panel: #070707;
+  --color-raised: #0e0e0e;
+  --color-line: #1f1f1f;
+  --color-line-strong: #2a2a2a;
+  --color-muted: #858585;
+  --color-dim: #5c5c5c;
+  --color-mint: #f2412e;
+
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
