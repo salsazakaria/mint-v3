@@ -301,6 +301,9 @@
   .mt-16 {
     margin-top: calc(var(--spacing) * 16);
   }
+  .mt-24 {
+    margin-top: calc(var(--spacing) * 24);
+  }
   .mt-28 {
     margin-top: calc(var(--spacing) * 28);
   }
@@ -321,6 +324,9 @@
   }
   .mr-3 {
     margin-right: calc(var(--spacing) * 3);
+  }
+  .mb-8 {
+    margin-bottom: calc(var(--spacing) * 8);
   }
   .ml-auto {
     margin-left: auto;
@@ -774,6 +780,9 @@
   .text-center {
     text-align: center;
   }
+  .text-left {
+    text-align: left;
+  }
   .text-right {
     text-align: right;
   }
@@ -987,8 +996,14 @@
     .md\:col-span-7 {
       grid-column: span 7 / span 7;
     }
+    .md\:mt-12 {
+      margin-top: calc(var(--spacing) * 12);
+    }
     .md\:mt-40 {
       margin-top: calc(var(--spacing) * 40);
+    }
+    .md\:mb-10 {
+      margin-bottom: calc(var(--spacing) * 10);
     }
     .md\:block {
       display: block;

@@ -355,12 +355,21 @@
     const guide = sec.querySelector('[data-agents-guide]');
     const n = items.length;
     let current = -1;
+    const wideSlot = window.matchMedia('(min-width: 768px)');
+    wideSlot.addEventListener('change', () => { const c = current; current = -1; show(Math.max(0, c)); });
 
     const fit = () => { if (items[current]) slot.style.width = items[current].scrollWidth + 'px'; };
     const show = (i) => {
       if (i === current) return;
       current = i;
-      items.forEach((it, k) => it.classList.toggle('is-current', k === i));
+      // current agent fully visible; agents already scrolled past stay above it, fading out
+      items.forEach((it, k) => {
+        it.classList.toggle('is-current', k === i);
+        const d = i - k;
+        // phones: one agent at a time (past agents would overlap the line above)
+        const trail = wideSlot.matches && d > 0 ? Math.max(0, 0.34 - (d - 1) * 0.08) : 0;
+        it.style.opacity = d === 0 ? '1' : String(trail);
+      });
       track.style.transform = `translateY(${-i * 1.2}em)`;
       fit();
       const name = items[i].textContent.trim();

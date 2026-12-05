@@ -72,6 +72,7 @@ canvas[data-dither] {
     letter-spacing: -0.01em;    /* slightly tight, applied to every button */
     white-space: nowrap;
     user-select: none;
+    cursor: pointer;
     transition: opacity 120ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
   }
   .btn svg { width: 1rem; height: 1rem; flex-shrink: 0; transition: transform 200ms var(--ease-out); }
@@ -296,8 +297,8 @@ details[open] .plus { transform: rotate(45deg); }
 .slot-wrap { position: relative; display: inline-block; vertical-align: top; outline: none; cursor: pointer; }
 .slot {
   display: inline-block;
-  height: 1.2em;                                    /* one line */
-  overflow: hidden;
+  height: 1.2em;                                    /* one line; past agents stay visible above it */
+  overflow: visible;
   vertical-align: top;
   text-align: left;
   transition: width 600ms cubic-bezier(0.32, 0.72, 0, 1);
@@ -306,10 +307,10 @@ details[open] .plus { transform: rotate(45deg); }
 .slot-item {
   display: block; width: max-content; height: 1.2em;   /* own width, so the slot can size to it */ line-height: 1.2em; white-space: nowrap;
   color: #858585;
-  opacity: 0.25; filter: blur(4px);
-  transition: opacity 500ms var(--ease-out), filter 500ms var(--ease-out), color 200ms ease;
+  opacity: 0;                                       /* main.js sets per-item opacity: current 1, past agents fade */
+  transition: opacity 500ms var(--ease-out), color 200ms ease;
+  pointer-events: none;
 }
-.slot-item.is-current { opacity: 1; filter: none; }
 .slot-wrap:hover .slot-item.is-current,
 .slot-wrap:focus-visible .slot-item.is-current,
 .slot-wrap.is-active .slot-item.is-current { color: #fff; }
@@ -322,6 +323,7 @@ details[open] .plus { transform: rotate(45deg); }
   height: 2.25rem; padding: 0 1rem;
   border-radius: 9999px; background: #fff; color: #000;
   font-size: 0.875rem; line-height: 1; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+  cursor: pointer;
   box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.8);
   opacity: 0; filter: blur(3px); pointer-events: none;
   transform: translate(-6px, -50%) scale(0.96);
@@ -332,12 +334,17 @@ details[open] .plus { transform: rotate(45deg); }
 .slot-wrap:hover .agent-cta,
 .slot-wrap:focus-within .agent-cta,
 .slot-wrap.is-active .agent-cta { opacity: 1; filter: none; pointer-events: auto; transform: translate(0, -50%) scale(1); }
+/* phones: the button is always shown, under the name */
 @media (max-width: 767px) {
-  .agent-cta { top: calc(100% + 12px); left: 50%; transform: translate(-50%, -6px) scale(0.96); }
-  .agent-cta::before { top: auto; bottom: 100%; right: 0; left: 0; width: auto; height: 16px; }
+  .agent-cta,
   .slot-wrap:hover .agent-cta,
   .slot-wrap:focus-within .agent-cta,
-  .slot-wrap.is-active .agent-cta { transform: translate(-50%, 0) scale(1); }
+  .slot-wrap.is-active .agent-cta {
+    top: calc(100% + 20px); left: 0;
+    opacity: 1; filter: none; pointer-events: auto;
+    transform: none;
+  }
+  .agent-cta::before { display: none; }
 }
 
 .agents-guide { opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); }

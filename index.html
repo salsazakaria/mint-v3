@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472649" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=472649" />
-  <script src="assets/js/dither.js?v=472649" defer></script>
-  <script src="assets/js/ring-field.js?v=472649" defer></script>
-  <script src="assets/js/pixel-field.js?v=472649" defer></script>
-  <script src="assets/js/main.js?v=472649" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=473367" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=473367" />
+  <script src="assets/js/dither.js?v=473367" defer></script>
+  <script src="assets/js/ring-field.js?v=473367" defer></script>
+  <script src="assets/js/pixel-field.js?v=473367" defer></script>
+  <script src="assets/js/main.js?v=473367" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -229,9 +229,10 @@
     <section class="agents-scroll relative" data-agents-scroll>
       <div class="sticky top-0 isolate flex h-[100svh] items-center overflow-hidden pt-[73px]">
         <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2" aria-hidden="true"></div>
-        <div class="mx-auto w-full max-w-[1376px] px-6 text-center md:px-12">
+        <div class="mx-auto w-full max-w-[1376px] px-6 text-left md:px-12">
+          <p class="mb-8 font-mono text-[12px] text-dim md:mb-10" aria-hidden="true"><span data-slot-index>01</span> / 11</p>
           <p class="agents-line text-[34px] font-normal leading-[1.2] tracking-[-0.02em] text-white md:text-6xl" data-agents-line>
-            <span class="whitespace-nowrap">Connect to your</span>
+            <span class="whitespace-nowrap">Connect to your</span><br class="md:hidden" />
             <span class="slot-wrap" data-slot-wrap tabindex="0" aria-live="polite">
               <span class="slot" data-slot>
                 <span class="slot-track" data-slot-track>
@@ -251,8 +252,7 @@
               <button type="button" class="agent-cta" data-slot-cta><span data-label>Add to Claude</span></button>
             </span>
           </p>
-          <p class="mt-8 font-mono text-[12px] text-dim" aria-hidden="true"><span data-slot-index>01</span> / 11</p>
-          <a href="https://docs.mint.gg/integrations/mcp" class="agents-guide link-arrow mt-10 text-sm" data-agents-guide>
+          <a href="https://docs.mint.gg/integrations/mcp" class="agents-guide link-arrow mt-24 text-sm md:mt-12" data-agents-guide>
             <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
             Read the setup guide
           </a>
