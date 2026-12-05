@@ -356,7 +356,7 @@ details[open] .plus { transform: rotate(45deg); }
 }
 
 /* full-bleed rail: cards start on the content edge (1280px column, 24px / 48px gutters) */
-.rail-bleed { padding-inline: max(24px, calc((100vw - 1280px) / 2)); scroll-padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
+.rail-bleed { padding-inline: max(24px, calc((100% - 1280px) / 2)); scroll-padding-inline: max(24px, calc((100% - 1280px) / 2)); }
 @media (min-width: 768px) {
-  .rail-bleed { padding-inline: max(48px, calc((100vw - 1280px) / 2)); scroll-padding-inline: max(48px, calc((100vw - 1280px) / 2)); }
+  .rail-bleed { padding-inline: max(48px, calc((100% - 1280px) / 2)); scroll-padding-inline: max(48px, calc((100% - 1280px) / 2)); }
 }
