@@ -12,7 +12,8 @@
    - Mint version: every particle is a small RECTANGLE (not an oval), in
      white / Mint red / warm orange, swept around the ring by angle.
 
-   No cursor (touch, or pointer outside): the ring drifts on a slow path.
+   No cursor (pointer outside): the ring drifts on a slow path.
+   Not shown on phones (< 768px).
    Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
    frame with the ring centred.
 
@@ -143,7 +144,7 @@
         const wid = vis > 0.55 ? 2 : 1.5;
         const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
         const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
-        const a = Math.min(0.8, vis * 0.95);   // capped so text over the field stays crisp
+        const a = Math.min(0.62, vis * 0.75);  // softened + capped so text over the field stays crisp
 
         ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
         ctx.fillStyle = `rgba(${r},${gg},${b},${a.toFixed(3)})`;
@@ -175,7 +176,17 @@
     resize();
   }
 
-  const boot = () => document.querySelectorAll('[data-ring-field]').forEach(field);
+  // desktop / tablet only: phones get no ring (the element is also hidden below md in CSS)
+  const wide = window.matchMedia('(min-width: 768px)');
+  const boot = () => {
+    if (!wide.matches) return;
+    document.querySelectorAll('[data-ring-field]').forEach((el) => {
+      if (el.__ring) return;
+      el.__ring = true;
+      field(el);
+    });
+  };
+  wide.addEventListener('change', boot); // start it if a narrow window is widened
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
