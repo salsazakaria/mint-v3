@@ -17,7 +17,8 @@
    frame with the ring centred.
 
    Usage: <div data-ring-field></div>   (fills its box; absolutely position it)
-   Optional: data-spacing (px between particles, default 20)
+   Optional: data-anchor  (selector: on touch / phones the ring centres on it, as if the cursor were there)
+             data-spacing (px between particles, default 20)
              data-radius  (ring radius as a share of the shorter side, default 0.36)
    ========================================================================== */
 (() => {
@@ -60,6 +61,9 @@
   function field(root) {
     const SPACING = parseFloat(root.dataset.spacing || '20');
     const RADIUS_SHARE = parseFloat(root.dataset.radius || '0.36');
+    // optional: element the ring centres on when there is no cursor (touch / small screens)
+    const anchor = root.dataset.anchor ? document.querySelector(root.dataset.anchor) : null;
+    const touchLike = window.matchMedia('(max-width: 767px), (hover: none)');
 
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:100%';
@@ -93,7 +97,14 @@
         py[k] = (j + 0.15 + hash(k * 3 + 2) * 0.7) * s - s * 0.5;
         seed[k] = hash(k * 3 + 3);
       }
-      if (!ring.x && !ring.y) { ring.x = target.x = w * 0.5; ring.y = target.y = h * 0.45; }
+      if (!ring.x && !ring.y) {
+        ring.x = target.x = w * 0.5; ring.y = target.y = h * 0.45;
+        if (anchor && touchLike.matches) {
+          const ar = anchor.getBoundingClientRect(), rr = root.getBoundingClientRect();
+          ring.x = target.x = ar.left - rr.left + ar.width / 2;
+          ring.y = target.y = ar.top - rr.top + ar.height / 2;
+        }
+      }
       draw(performance.now());
     }
 
@@ -103,12 +114,18 @@
       // where the ring wants to be
       if (pointer.active) {
         target.x = pointer.x; target.y = pointer.y;
+      } else if (anchor && touchLike.matches) {
+        // phones / touch: act as if the cursor rests on the anchor (e.g. the agent name),
+        // with a gentle sway so it still feels alive
+        const ar = anchor.getBoundingClientRect(), rr = root.getBoundingClientRect();
+        target.x = ar.left - rr.left + ar.width / 2 + Math.sin(t * 0.6) * 10;
+        target.y = ar.top - rr.top + ar.height / 2 + Math.cos(t * 0.5) * 8;
       } else {
         // slow ambient drift around the middle
         target.x = w * (0.5 + 0.12 * Math.sin(t * 0.21));
         target.y = h * (0.45 + 0.10 * Math.cos(t * 0.17));
       }
-      const ease = pointer.active ? 0.045 : 0.012;
+      const ease = pointer.active ? 0.045 : (anchor && touchLike.matches ? 0.06 : 0.012);
       ring.x += (target.x - ring.x) * ease;
       ring.y += (target.y - ring.y) * ease;
 
