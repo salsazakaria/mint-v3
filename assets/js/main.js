@@ -215,7 +215,9 @@
        1.2 - 2.4  dither layer dissolves (Bayer pattern) into the real video
      The first film itself stays black & white throughout (CSS grayscale on
      the <video>). Runs once per page load. Reduced motion: no dither. */
-  function heroIntro(video, canvas) {
+  function heroIntro(video, canvas, o = {}) {
+    const CELL_END = o.cellEnd ?? 1.6, FADE_AT = o.fadeAt ?? 1.2, FADE_LEN = o.fadeLen ?? 1.2;
+    const END = FADE_AT + FADE_LEN;
     const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
     if (!canvas) return;
     if (REDUCED) { canvas.remove(); return; }
@@ -232,10 +234,10 @@
       const t = video.currentTime || 0;
 
       // dither layer
-      const fade = ease((t - 1.2) / 1.2);           // 0 = fully dithered, 1 = gone
+      const fade = ease((t - FADE_AT) / FADE_LEN);           // 0 = fully dithered, 1 = gone
       if (fade < 1 && video.readyState >= 2) {
         const box = canvas.getBoundingClientRect();
-        const cell = 14 - 11 * ease(t / 1.6);       // CSS px per dither pixel
+        const cell = 14 - 11 * ease(t / CELL_END);       // CSS px per dither pixel
         const W = Math.max(16, Math.round(box.width / cell));
         const H = Math.max(9, Math.round(box.height / cell));
         if (src.width !== W || src.height !== H) { src.width = canvas.width = W; src.height = canvas.height = H; }
@@ -259,7 +261,7 @@
         ctx.putImageData(img, 0, 0);
         canvas.classList.remove('bg-ink');
       }
-      if (fade >= 1 && t > 2.6) return finish();
+      if (fade >= 1 && t > END + 0.2) return finish();
       if (fade >= 1) canvas.style.opacity = '0';
       requestAnimationFrame(frame);
     };
@@ -270,13 +272,42 @@
     video.addEventListener('timeupdate', () => {
       if (done) return;
       const t = video.currentTime;
-      if (t > 2.4) canvas.style.opacity = '0';
-      if (t > 2.6) finish();
+      if (t > END) canvas.style.opacity = '0';
+      if (t > END + 0.2 || video.currentTime < (o.lastT ?? 0)) finish();
+      o.lastT = t;
     });
 
     // if the first film is skipped (progress bar), end the intro cleanly
     video.addEventListener('pause', () => { if (video.ended || video.style.opacity === '0') finish(); });
     requestAnimationFrame(frame);
+  }
+
+  /* ---------- short clips with a dither intro ([data-dither-clip]) ----------
+     A looping muted clip that waits until it is in view, then plays from the
+     start with a quick version of the hero intro: dither resolves in ~0.7s
+     and dissolves into the real (black & white) video by ~1.1s. Pauses off-screen. */
+  function initDitherClips() {
+    document.querySelectorAll('[data-dither-clip]').forEach((wrap) => {
+      const video = wrap.querySelector('video');
+      const canvas = wrap.querySelector('canvas');
+      if (!video) return;
+      let started = false;
+      const io = new IntersectionObserver((entries) => {
+        const on = entries[0].isIntersecting;
+        if (on && !started) {
+          started = true;
+          video.currentTime = 0;
+          video.play().catch(() => {});
+          if (canvas) heroIntro(video, canvas, { cellEnd: 0.7, fadeAt: 0.5, fadeLen: 0.6 });
+        } else if (on) {
+          video.play().catch(() => {});
+        } else if (started) {
+          video.pause();
+        }
+      }, { threshold: 0.5 });
+      io.observe(wrap);
+      if (REDUCED && canvas) canvas.remove();
+    });
   }
 
   /* ---------- agent bar: "Add Mint to [your agent]" ----------
@@ -422,6 +453,7 @@
     initCopy();
     initCounters();
     initHeroVideos();
+    initDitherClips();
     initAgentBar();
     initAgentSlot();
     initYear();

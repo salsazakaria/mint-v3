@@ -112,6 +112,12 @@ bento: topology spans two rows on the left, scale and parts stack on the right, 
 agent terminal share the bottom row. Each cell keeps its old id, so `#topology` … `#agents`
 links still land on it. On phones the cells stack in order.
 
+02 True to scale plays `assets/video/scale.mp4` (4 s loop cut from 0:03–0:07 of the source,
+black & white baked in, no audio). Any `[data-dither-clip]` wrapper (a `<video>` + `<canvas>`)
+starts when it scrolls into view and opens with a quick dither intro (`initDitherClips` in
+main.js, reusing the hero intro). Re-cut:
+`ffmpeg -ss 3 -to 7 -i source.mp4 -an -vf "scale=1280:-2,hue=s=0,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/scale.mp4`
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.

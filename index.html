@@ -20,14 +20,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=482602" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=482602" />
-  <script src="assets/js/dither.js?v=482602" defer></script>
-  <script src="assets/js/dot-icons.js?v=482602" defer></script>
-  <script src="assets/js/ring-field.js?v=482602" defer></script>
-  <script src="assets/js/swarm-field.js?v=482602" defer></script>
-  <script src="assets/js/m-field.js?v=482602" defer></script>
-  <script src="assets/js/main.js?v=482602" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=483191" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=483191" />
+  <script src="assets/js/dither.js?v=483191" defer></script>
+  <script src="assets/js/dot-icons.js?v=483191" defer></script>
+  <script src="assets/js/ring-field.js?v=483191" defer></script>
+  <script src="assets/js/swarm-field.js?v=483191" defer></script>
+  <script src="assets/js/m-field.js?v=483191" defer></script>
+  <script src="assets/js/main.js?v=483191" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -378,18 +378,14 @@
               <h3 class="mt-4 text-2xl text-white">True to scale</h3>
               <p class="mt-2 max-w-sm text-base text-muted">Real dimensions in meters, from reference photos and real measurements.</p>
             </header>
-            <div class="relative aspect-[16/10]">
-              <canvas data-dither="scale" data-cell="3" class="absolute inset-0" aria-label="A sphere with dimension lines"></canvas>
-              <svg class="pointer-events-none absolute inset-0 size-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                <g>
-                  <path class="dim dim-draw" d="M245 90 V 430" />
-                  <path class="dim" d="M235 90 H 255 M235 430 H 255" />
-                  <path class="dim dim-draw" d="M300 470 H 500" />
-                  <path class="dim" d="M300 460 V 480 M500 460 V 480" />
-                </g>
-                <text x="228" y="265" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="16" text-anchor="end">0.240 m</text>
-                <text x="400" y="496" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="16" text-anchor="middle">Ø 0.240 m</text>
-              </svg>
+            <!-- console turntable with its real dimensions; 4s loop, black & white baked in.
+                 Plays once in view; the first pass opens as live dither, then resolves. -->
+            <div class="px-6 pb-6 md:px-8 md:pb-8">
+              <div class="relative aspect-video overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel" data-dither-clip>
+                <video class="absolute inset-0 size-full object-cover" src="assets/video/scale.mp4" poster="assets/video/scale-poster.jpg"
+                  muted loop playsinline preload="metadata" aria-label="A games console on a turntable, labelled 358 by 96 by 216 millimetres"></video>
+                <canvas class="pointer-events-none absolute inset-0 size-full bg-ink [image-rendering:pixelated]" aria-hidden="true"></canvas>
+              </div>
             </div>
           </article>
 
