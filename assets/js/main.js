@@ -398,9 +398,7 @@
     const guide = sec.querySelector('[data-agents-guide]');
     if (REDUCED) { steps.forEach((s) => s.classList.add('is-shown')); guide && guide.classList.add('is-shown'); return; }
 
-    let ticking = false;
     const update = () => {
-      ticking = false;
       const r = sec.getBoundingClientRect();
       const travel = Math.max(1, r.height - window.innerHeight);
       // 0 when the sticky panel locks in, 1 just before it releases (leave a short hold at the end)
@@ -413,7 +411,9 @@
       });
       guide && guide.classList.toggle('is-shown', p >= 0.98);
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    // update straight from the scroll event (12 elements, cheap) so it never lags behind,
+    // even where requestAnimationFrame is throttled
+    const onScroll = () => update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
