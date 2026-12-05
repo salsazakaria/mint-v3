@@ -23,8 +23,8 @@
 
   // Colours
   const GREY  = [110, 110, 110];   // loose pixels
-  const MINT  = [242, 65, 46];     // formed mark
-  const WHITE = [235, 235, 235];   // a few formed pixels catch the light
+  const MINT  = [200, 200, 200];   // formed mark (light grey, keeps the section B&W)
+  const WHITE = [255, 255, 255];   // a few formed pixels catch the light
   const AMBIENT = [92, 92, 92];    // background field
 
   const BUCKETS = 12;              // formation levels drawn in batches
