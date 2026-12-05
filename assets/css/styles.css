@@ -463,3 +463,11 @@ details[open] .plus { transform: rotate(45deg); }
 }
 .setup-tip.is-above::before { top: auto; bottom: -5px; transform: rotate(225deg); }
 @media (prefers-reduced-motion: reduce) { .setup-tip { transition: opacity 120ms linear; transform: none; } }
+
+/* ---------- FAQ: scroll-driven on desktop ----------
+   The section is taller than the screen; its panel sticks under the 72px nav
+   and scroll progress picks which question is open. */
+@media (min-width: 1024px) {
+  .faq-scroll { height: calc(100svh + 6 * 34svh); }
+  .faq-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: flex-start; padding-top: max(48px, 11svh); }   /* top-aligned so the list doesn't shift as answers change */
+}

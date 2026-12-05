@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490609" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=490609" />
-  <script src="assets/js/dither.js?v=490609" defer></script>
-  <script src="assets/js/dot-icons.js?v=490609" defer></script>
-  <script src="assets/js/ring-field.js?v=490609" defer></script>
-  <script src="assets/js/topo-field.js?v=490609" defer></script>
-  <script src="assets/js/glow-field.js?v=490609" defer></script>
-  <script src="assets/js/m-field.js?v=490609" defer></script>
-  <script src="assets/js/pixel-field.js?v=490609" defer></script>
-  <script src="assets/js/main.js?v=490609" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490710" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=490710" />
+  <script src="assets/js/dither.js?v=490710" defer></script>
+  <script src="assets/js/dot-icons.js?v=490710" defer></script>
+  <script src="assets/js/ring-field.js?v=490710" defer></script>
+  <script src="assets/js/topo-field.js?v=490710" defer></script>
+  <script src="assets/js/glow-field.js?v=490710" defer></script>
+  <script src="assets/js/m-field.js?v=490710" defer></script>
+  <script src="assets/js/pixel-field.js?v=490710" defer></script>
+  <script src="assets/js/main.js?v=490710" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -599,10 +599,12 @@
     <!-- =====================================================================
          FAQ (copy from mint.gg). Native <details>: works without JS.
          ===================================================================== -->
-    <section id="faq" class="border-t border-line">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
+    <section id="faq" class="faq-scroll border-t border-line" data-faq-scroll>
+      <!-- desktop: the panel stays pinned while you scroll; scroll position opens one question at a time (initFaqScroll) -->
+      <div class="faq-stage">
+      <div class="mx-auto w-full max-w-[1376px] px-6 py-24 md:px-12 md:py-32 lg:py-0">
         <div class="grid gap-12 lg:grid-cols-12">
-          <h2 class="text-[30px] font-normal leading-[41.25px] text-white lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
+          <h2 class="text-[30px] font-normal leading-[41.25px] text-white lg:col-span-4 lg:self-start" data-reveal>
             Questions<br />
             <span class="text-muted">Frequently asked</span>
           </h2>
@@ -651,6 +653,7 @@
             </details>
           </div>
         </div>
+      </div>
       </div>
     </section>
 

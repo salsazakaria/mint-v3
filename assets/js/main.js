@@ -486,6 +486,48 @@
     });
   }
 
+  /* ---------- FAQ: scroll opens one question at a time (desktop) ----------
+     The section is several screens tall with a pinned panel; progress through it
+     picks the open question. Clicking a question scrolls to its slot. Phones and
+     reduced motion keep the plain click-to-open accordion. */
+  function initFaqScroll() {
+    const sec = document.querySelector('[data-faq-scroll]');
+    if (!sec) return;
+    const items = [...sec.querySelectorAll('details.faq')];
+    const wide = matchMedia('(min-width: 1024px)');
+    if (!items.length || REDUCED) return;
+    const n = items.length;
+    let cur = -1, ticking = false;
+
+    const range = () => {
+      const r = sec.getBoundingClientRect();
+      return { top: r.top + scrollY, span: Math.max(1, r.height - innerHeight) };
+    };
+    const setOpen = (i) => {
+      if (i === cur) return;
+      cur = i;
+      items.forEach((d, k) => { d.open = k === i; });
+    };
+    const update = () => {
+      ticking = false;
+      if (!wide.matches) return;
+      const { top, span } = range();
+      const p = Math.min(0.9999, Math.max(0, (scrollY - top) / span));
+      setOpen(Math.floor(p * n));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    wide.addEventListener('change', () => { cur = -1; update(); });
+
+    items.forEach((d, i) => d.querySelector('summary').addEventListener('click', (e) => {
+      if (!wide.matches) return;            // phones: normal toggle
+      e.preventDefault();
+      const { top, span } = range();
+      scrollTo({ top: top + ((i + 0.5) / n) * span, behavior: 'smooth' });
+    }));
+    update();
+  }
+
   /* ---------- agent setup tooltip ----------
      Any [data-agent-setup="Name"] (top agent bar, footer agent symbols):
      click copies that agent's setup prompt and shows a small tooltip next to
@@ -554,6 +596,7 @@
     initBenchList();
     initLangMenu();
     initAgentSetup();
+    initFaqScroll();
     initAgentBar();
     initAgentSlot();
     initYear();

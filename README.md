@@ -142,6 +142,9 @@ highlights the row on screen. If the film is re-cut, update the rows and their `
 
 After the library. Six questions copied word for word from mint.gg; native `<details>` (no JS),
 first one open. Keep it in sync with mint.gg when their FAQ changes.
+Desktop (≥1024px): the section is pinned while you scroll through it and scroll progress opens
+one question at a time (`initFaqScroll` in main.js; height set by `.faq-scroll` in styles.css,
+about a third of a screen per question). Clicking a question scrolls to it. Phones keep tap-to-open.
 
 ## Footer
 
