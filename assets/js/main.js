@@ -268,6 +268,16 @@
     };
     const finish = () => { done = true; setGray(0); canvas.remove(); };
 
+    // backup driven by the video clock: requestAnimationFrame is throttled in
+    // background tabs, timeupdate still fires, so the intro always completes
+    video.addEventListener('timeupdate', () => {
+      if (done) return;
+      const t = video.currentTime;
+      setGray(1 - ease((t - 4.0) / 1.2));
+      if (t > 2.4) canvas.style.opacity = '0';
+      if (t > 5.2) finish();
+    });
+
     // if the first film is skipped (progress bar), end the intro cleanly
     video.addEventListener('pause', () => { if (video.ended || video.style.opacity === '0') finish(); });
     requestAnimationFrame(frame);
