@@ -23,8 +23,8 @@
 
   // Colours
   const GREY  = [110, 110, 110];   // loose pixels
-  const MINT  = [200, 200, 200];   // formed mark (light grey, keeps the section B&W)
-  const WHITE = [255, 255, 255];   // a few formed pixels catch the light
+  const MINT  = [100, 100, 100];   // formed mark, grey half (same grey as the feature icons)
+  const WHITE = [240, 240, 240];   // formed mark, white half
   const AMBIENT = [92, 92, 92];    // background field
 
   const BUCKETS = 12;              // formation levels drawn in batches
@@ -134,7 +134,7 @@
         return {
           tx, ty, hx, hy, x: hx, y: hy, vx: 0, vy: 0, f: 0,
           kind,
-          white: Math.random() < 0.12,
+          white: Math.random() < 0.5,              // random mix of white and grey
           rate: 0.035 + Math.random() * 0.07,     // how quickly this pixel answers
           ph: Math.random() * 6.2832,
           dq: 1,

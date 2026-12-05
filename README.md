@@ -102,7 +102,7 @@ becomes a line of lattice pixels, with a sparse fill inside.
   dissolves when the cursor leaves the panel.
 - Touch: the mark forms on its own while the panel is in view.
 - Reduced motion: drawn once, fully formed.
-- Colours (B&W): `MINT` (formed, light grey), `WHITE`, `GREY`, `AMBIENT` at the top of the file.
+- Colours (B&W): `MINT` (formed grey), `WHITE` (formed white; a random half of the pixels each), `GREY`, `AMBIENT` at the top of the file.
 
 ## Before launch (TODO)
 
