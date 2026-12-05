@@ -20,15 +20,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=483705" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=483705" />
-  <script src="assets/js/dither.js?v=483705" defer></script>
-  <script src="assets/js/dot-icons.js?v=483705" defer></script>
-  <script src="assets/js/ring-field.js?v=483705" defer></script>
-  <script src="assets/js/topo-field.js?v=483705" defer></script>
-  <script src="assets/js/swarm-field.js?v=483705" defer></script>
-  <script src="assets/js/m-field.js?v=483705" defer></script>
-  <script src="assets/js/main.js?v=483705" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=483840" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=483840" />
+  <script src="assets/js/dither.js?v=483840" defer></script>
+  <script src="assets/js/dot-icons.js?v=483840" defer></script>
+  <script src="assets/js/ring-field.js?v=483840" defer></script>
+  <script src="assets/js/topo-field.js?v=483840" defer></script>
+  <script src="assets/js/swarm-field.js?v=483840" defer></script>
+  <script src="assets/js/m-field.js?v=483840" defer></script>
+  <script src="assets/js/main.js?v=483840" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -366,7 +366,7 @@
             </header>
             <!-- topology brush (assets/js/topo-field.js): raw scan mesh that snaps into clean quad loops under the cursor -->
             <div class="relative min-h-[360px] flex-1">
-              <canvas data-topo class="absolute inset-0 size-full" aria-label="A torus wireframe that turns from a messy scan into clean quad topology under the cursor"></canvas>
+              <canvas data-topo class="absolute inset-x-0 top-0 bottom-20 h-[calc(100%-5rem)] w-full" aria-label="A torus wireframe that turns from a messy scan into clean quad topology under the cursor"></canvas>
               <p data-topo-readout class="absolute bottom-5 right-6 font-mono text-[11px] text-dim md:right-8">quads 448 · clean 0%</p>
             </div>
           </article>

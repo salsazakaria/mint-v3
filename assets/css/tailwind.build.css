@@ -213,6 +213,9 @@
   .inset-0 {
     inset: 0px;
   }
+  .inset-x-0 {
+    inset-inline: 0px;
+  }
   .inset-y-0 {
     inset-block: 0px;
   }
@@ -233,6 +236,9 @@
   }
   .bottom-5 {
     bottom: calc(var(--spacing) * 5);
+  }
+  .bottom-20 {
+    bottom: calc(var(--spacing) * 20);
   }
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
@@ -395,6 +401,9 @@
   }
   .h-\[440px\] {
     height: 440px;
+  }
+  .h-\[calc\(100\%-5rem\)\] {
+    height: calc(100% - 5rem);
   }
   .h-full {
     height: 100%;

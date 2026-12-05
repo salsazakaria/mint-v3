@@ -62,7 +62,7 @@
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       scale = Math.min(W * 0.29, H * 0.42);
-      cx = W / 2; cy = H / 2;
+      cx = W / 2; cy = H * 0.46;   // a touch high: the tilted ring reads bottom-heavy
     }
 
     function project(spin) {
