@@ -128,9 +128,16 @@ main.js, reusing the hero intro). Re-cut:
 `ffmpeg -ss 2 -to 6 -i homepod.mp4 -ss 5 -to 11 -i drone.mp4 -an -filter_complex "[0:v]scale=1280:-2,fps=30,format=yuv420p,setpts=PTS-STARTPTS[a];[1:v]scale=1280:-2,fps=30,format=yuv420p,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=0.4:offset=3.6,hue=s=0[v]" -map "[v]" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/parts.mp4`
 `ffmpeg -ss 3.52 -to 7 -i source.mp4 -an -vf "scale=1280:-2,hue=s=0,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/scale.mp4`
 
+## Benchmark (`#benchmark`)
+
+Replaces the old showcase marquee. Plays `assets/video/benchmark.mp4` (the full Mini Cooper
+ranking film, 1600px, no audio) uncropped at 16:9 with the dither intro, then three result tiles
+taken from the film. "See the full benchmark" goes to https://mint.gg/benchmark; the nav's
+Benchmark link scrolls here. Update the tiles if the film changes.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
-- **Images.** The showcase and free-model thumbnails load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
+- **Images.** The free-model thumbnails load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
 - **Mock UI copy.** The hero prompt card, file card, scene outline, bounds table and agent terminal are illustrative. Check the numbers (file size, part counts, 0.240 m sphere) and the tool name `mint.create_model` against the real product, or keep them generic.
 - **OG image.** Add `og:image` once there's a share card.
