@@ -30,6 +30,7 @@
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
     --font-weight-normal: 400;
+    --font-weight-semibold: 600;
     --leading-tight: 1.25;
     --radius-md: 0.375rem;
     --aspect-video: 16 / 9;
@@ -841,6 +842,10 @@
   .font-normal {
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
   }
   .tracking-\[-0\.02em\] {
     --tw-tracking: -0.02em;
