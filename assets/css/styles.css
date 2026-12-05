@@ -434,3 +434,9 @@ details[open] .plus { transform: rotate(45deg); }
 [data-lang].is-open [data-lang-trigger] { color: #fff; border-color: #3a3a3a; }
 .lang-menu ul { scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
 @media (prefers-reduced-motion: reduce) { .lang-menu { transition: none; } }
+
+/* footer pixel field: fades in from the top edge so it doesn't meet the section above in a line */
+.footer-field {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}

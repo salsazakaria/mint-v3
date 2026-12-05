@@ -20,15 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=489944" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=489944" />
-  <script src="assets/js/dither.js?v=489944" defer></script>
-  <script src="assets/js/dot-icons.js?v=489944" defer></script>
-  <script src="assets/js/ring-field.js?v=489944" defer></script>
-  <script src="assets/js/topo-field.js?v=489944" defer></script>
-  <script src="assets/js/glow-field.js?v=489944" defer></script>
-  <script src="assets/js/m-field.js?v=489944" defer></script>
-  <script src="assets/js/main.js?v=489944" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490197" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=490197" />
+  <script src="assets/js/dither.js?v=490197" defer></script>
+  <script src="assets/js/dot-icons.js?v=490197" defer></script>
+  <script src="assets/js/ring-field.js?v=490197" defer></script>
+  <script src="assets/js/topo-field.js?v=490197" defer></script>
+  <script src="assets/js/glow-field.js?v=490197" defer></script>
+  <script src="assets/js/m-field.js?v=490197" defer></script>
+  <script src="assets/js/pixel-field.js?v=490197" defer></script>
+  <script src="assets/js/main.js?v=490197" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -718,7 +719,9 @@
   <!-- =====================================================================
        Footer
        ===================================================================== -->
-  <footer class="border-t border-line">
+  <footer class="relative isolate overflow-hidden border-t border-line">
+    <!-- cursor-reactive pixel grid (mint.gg v2 hero, assets/js/pixel-field.js): small cells, B&W, subtle -->
+    <div data-pixel-field data-cell="8" data-radius="150" data-red="0.4" data-accent="110,110,110" data-strength="0.5" class="footer-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <!-- supported-agent symbols (from the Figma "Partner Logos" frame, wordmarks removed); used with <use> -->
   <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
     <symbol id="agent-openai" viewBox="-0.50 -0.50 34.30 34.30"><path d="M30.60 13.59C30.98 12.47 31.11 11.29 30.98 10.12C30.86 8.94 30.49 7.81 29.89 6.79C29.01 5.26 27.66 4.04 26.04 3.32C24.42 2.60 22.61 2.41 20.88 2.78C20.10 1.90 19.14 1.19 18.06 0.71C16.98 0.23 15.82 -0.00 14.64 0.00C12.86 -0.00 11.14 0.55 9.70 1.59C8.27 2.63 7.20 4.11 6.65 5.79C5.50 6.03 4.41 6.51 3.46 7.20C2.50 7.9 1.71 8.78 1.12 9.81C0.23 11.34 -0.13 13.12 0.04 14.88C0.23 16.65 0.97 18.30 2.15 19.62C1.78 20.74 1.65 21.92 1.78 23.09C1.90 24.26 2.27 25.39 2.86 26.41C3.75 27.95 5.10 29.17 6.72 29.89C8.34 30.61 10.15 30.80 11.88 30.43C12.67 31.31 13.63 32.02 14.70 32.50C15.78 32.98 16.94 33.22 18.12 33.22C19.89 33.22 21.62 32.66 23.06 31.62C24.49 30.58 25.56 29.11 26.10 27.42C27.26 27.18 28.35 26.70 29.30 26.01C30.25 25.32 31.05 24.43 31.63 23.41C32.52 21.87 32.90 20.09 32.72 18.33C32.53 16.57 31.79 14.91 30.60 13.59ZM18.12 31.05C16.66 31.05 15.25 30.54 14.14 29.61C14.18 29.58 14.28 29.53 14.33 29.49L20.95 25.68C21.12 25.58 21.25 25.44 21.35 25.28C21.44 25.11 21.49 24.93 21.49 24.74V15.41L24.29 17.02C24.30 17.03 24.32 17.04 24.33 17.05C24.34 17.07 24.34 17.08 24.34 17.10V24.82C24.34 26.47 23.69 28.05 22.52 29.22C21.35 30.39 19.77 31.05 18.12 31.05ZM4.75 25.34C4.02 24.08 3.75 22.60 4.00 21.17C4.05 21.20 4.14 21.25 4.20 21.28L10.81 25.11C10.98 25.20 11.17 25.25 11.36 25.25C11.55 25.25 11.74 25.20 11.90 25.11L19.97 20.44V23.66C19.98 23.68 19.97 23.70 19.97 23.71C19.96 23.73 19.95 23.74 19.93 23.75L13.25 27.61C11.82 28.43 10.12 28.66 8.53 28.23C6.93 27.80 5.57 26.76 4.75 25.33V25.34ZM3.01 10.89C3.74 9.63 4.88 8.67 6.25 8.16V16.03C6.25 16.22 6.30 16.41 6.40 16.57C6.49 16.74 6.63 16.87 6.79 16.97L14.87 21.63L12.06 23.25C12.05 23.26 12.03 23.27 12.02 23.27C12.00 23.27 11.99 23.27 11.97 23.26L5.28 19.40C3.86 18.57 2.81 17.21 2.39 15.62C1.96 14.02 2.18 12.32 3.01 10.89H3.01ZM25.98 16.24L17.90 11.58L20.70 9.96C20.71 9.95 20.73 9.95 20.74 9.95C20.76 9.94 20.77 9.95 20.79 9.95L27.48 13.81C28.50 14.41 29.33 15.28 29.88 16.33C30.43 17.37 30.67 18.56 30.56 19.74C30.46 20.91 30.03 22.04 29.31 22.98C28.59 23.92 27.62 24.64 26.51 25.05V17.18C26.52 16.99 26.47 16.80 26.37 16.64C26.28 16.47 26.14 16.33 25.97 16.24H25.98ZM28.76 12.05C28.71 12.02 28.63 11.97 28.57 11.93L21.95 8.11C21.78 8.02 21.60 7.97 21.41 7.97C21.21 7.97 21.03 8.02 20.86 8.11L12.79 12.77V9.55C12.79 9.53 12.79 9.52 12.80 9.50C12.80 9.49 12.82 9.47 12.83 9.46L19.51 5.60C20.54 5.01 21.71 4.73 22.89 4.78C24.07 4.83 25.22 5.21 26.19 5.89C27.16 6.57 27.91 7.51 28.37 8.60C28.82 9.69 28.96 10.89 28.76 12.05L28.76 12.05ZM11.26 17.81L8.47 16.19C8.45 16.18 8.44 16.17 8.43 16.16C8.42 16.15 8.42 16.13 8.41 16.11V8.39C8.41 7.21 8.75 6.05 9.38 5.05C10.02 4.05 10.92 3.26 12.00 2.75C13.07 2.25 14.26 2.06 15.43 2.22C16.61 2.37 17.71 2.85 18.62 3.61C18.57 3.63 18.48 3.68 18.42 3.72L11.81 7.54C11.64 7.63 11.50 7.77 11.41 7.93C11.31 8.10 11.26 8.29 11.26 8.48V17.81ZM12.78 14.53L16.38 12.45L19.97 14.53V18.68L16.38 20.76L12.78 18.68L12.78 14.53Z" fill="currentColor"/></symbol>

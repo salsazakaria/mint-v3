@@ -26,6 +26,7 @@ assets/js/dot-icons.js        feature-card icons: square-pixel diagrams (straigh
 assets/js/ring-field.js       'Connect to your [agent]' background: a ring of small rectangles that follows the cursor (inspired by antigravity.google)
 assets/js/topo-field.js       bento 01: torus wireframe that snaps from raw scan to clean quad loops under the cursor
 assets/js/glow-field.js       hero: soft light-grey glow follows the cursor in the open space top-right (desktop)
+assets/js/pixel-field.js      footer: cursor-reactive pixel grid ported from the mint.gg v2 hero (small cells, B&W, low strength)
 assets/js/m-field.js          closing CTA: tiny pixels that swarm into the Mint M as the cursor nears
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
 assets/img/                   logo mark + favicon
