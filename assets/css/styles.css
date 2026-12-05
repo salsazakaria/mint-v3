@@ -160,7 +160,7 @@ canvas[data-dither] {
 
 /* ---------- marquee ---------- */
 .marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { animation: marquee 60s linear infinite; }  /* wider 16:9 frames: slower so the pace stays the same */
+.marquee-track { animation: marquee 80s linear infinite; }  /* large 16:9 frames: slower so the pace stays the same */
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

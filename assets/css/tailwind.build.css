@@ -432,9 +432,6 @@
   .w-\[288px\] {
     width: 288px;
   }
-  .w-\[340px\] {
-    width: 340px;
-  }
   .w-auto {
     width: auto;
   }
@@ -1008,8 +1005,8 @@
     .md\:w-\[400px\] {
       width: 400px;
     }
-    .md\:w-\[600px\] {
-      width: 600px;
+    .md\:w-\[820px\] {
+      width: 820px;
     }
     .md\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
