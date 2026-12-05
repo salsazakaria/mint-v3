@@ -27,7 +27,6 @@
     --text-6xl: 3.75rem;
     --text-6xl--line-height: 1;
     --font-weight-normal: 400;
-    --font-weight-medium: 500;
     --leading-tight: 1.25;
     --radius-md: 0.375rem;
     --default-transition-duration: 150ms;
@@ -760,10 +759,6 @@
     --tw-leading: var(--leading-tight);
     line-height: var(--leading-tight);
   }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
-  }
   .font-normal {
     --tw-font-weight: var(--font-weight-normal);
     font-weight: var(--font-weight-normal);
@@ -844,9 +839,6 @@
     }
     .hover\:opacity-60:hover {
       opacity: 60%;
-    }
-    .hover\:opacity-70:hover {
-      opacity: 70%;
     }
   }
   .disabled\:opacity-30:disabled {
