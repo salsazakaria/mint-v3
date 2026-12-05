@@ -22,7 +22,7 @@ assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (do not edit)
 assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo dither, marquee
 assets/js/dither.js           dither engine + all scenes
-assets/js/dot-icons.js        feature-card icons: Polar-style line diagrams drawn from square dots (white subject, grey guides)
+assets/js/dot-icons.js        feature-card icons: minimal diagrams drawn as radial dashes in the ring-field palette, with slow subtle motion
 assets/js/ring-field.js       'Connect to your [agent]' background: a ring of small rectangles that follows the cursor (inspired by antigravity.google)
 assets/js/pixel-field.js      cursor-reactive pixel grid (closing CTA), ported from the mint.gg v2 hero
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
