@@ -217,9 +217,6 @@
   .inset-y-0 {
     inset-block: 0px;
   }
-  .-top-\[73px\] {
-    top: calc(73px * -1);
-  }
   .top-0 {
     top: 0px;
   }
@@ -234,9 +231,6 @@
   }
   .right-5 {
     right: calc(var(--spacing) * 5);
-  }
-  .bottom-0 {
-    bottom: 0px;
   }
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
@@ -470,9 +464,6 @@
   }
   .max-w-\[85vw\] {
     max-width: 85vw;
-  }
-  .max-w-\[1040px\] {
-    max-width: 1040px;
   }
   .max-w-\[1376px\] {
     max-width: 1376px;
@@ -842,8 +833,8 @@
   .text-\[15px\] {
     font-size: 15px;
   }
-  .text-\[32px\] {
-    font-size: 32px;
+  .text-\[34px\] {
+    font-size: 34px;
   }
   .leading-6 {
     --tw-leading: calc(var(--spacing) * 6);
@@ -861,13 +852,13 @@
     --tw-leading: 1.1;
     line-height: 1.1;
   }
+  .leading-\[1\.2\] {
+    --tw-leading: 1.2;
+    line-height: 1.2;
+  }
   .leading-\[1\.15\] {
     --tw-leading: 1.15;
     line-height: 1.15;
-  }
-  .leading-\[1\.25\] {
-    --tw-leading: 1.25;
-    line-height: 1.25;
   }
   .leading-tight {
     --tw-leading: var(--leading-tight);
@@ -881,8 +872,8 @@
     --tw-tracking: -0.02em;
     letter-spacing: -0.02em;
   }
-  .whitespace-normal {
-    white-space: normal;
+  .whitespace-nowrap {
+    white-space: nowrap;
   }
   .text-dim {
     color: var(--color-dim);
@@ -996,9 +987,6 @@
     .md\:col-span-7 {
       grid-column: span 7 / span 7;
     }
-    .md\:mt-24 {
-      margin-top: calc(var(--spacing) * 24);
-    }
     .md\:mt-40 {
       margin-top: calc(var(--spacing) * 40);
     }
@@ -1085,10 +1073,6 @@
     .md\:leading-10 {
       --tw-leading: calc(var(--spacing) * 10);
       line-height: calc(var(--spacing) * 10);
-    }
-    .md\:leading-\[1\.2\] {
-      --tw-leading: 1.2;
-      line-height: 1.2;
     }
   }
   @media (width >= 64rem) {

@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472330" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=472330" />
-  <script src="assets/js/dither.js?v=472330" defer></script>
-  <script src="assets/js/ring-field.js?v=472330" defer></script>
-  <script src="assets/js/pixel-field.js?v=472330" defer></script>
-  <script src="assets/js/main.js?v=472330" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472649" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=472649" />
+  <script src="assets/js/dither.js?v=472649" defer></script>
+  <script src="assets/js/ring-field.js?v=472649" defer></script>
+  <script src="assets/js/pixel-field.js?v=472649" defer></script>
+  <script src="assets/js/main.js?v=472649" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -160,8 +160,6 @@
          Hero
          ===================================================================== -->
     <section class="relative isolate mx-auto max-w-[1376px] px-6 pt-12 md:px-12">
-      <!-- cursor ring field (assets/js/ring-field.js): full-bleed, behind the hero, runs under the glass navbar -->
-      <div data-ring-field class="ring-field-mask pointer-events-none absolute -top-[73px] bottom-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 md:block" aria-hidden="true"></div>
       <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-4xl" data-reveal>
         Production-ready 3D,<br />
         <span class="text-muted">made in your browser</span>
@@ -220,22 +218,41 @@
     </section>
 
     <!-- =====================================================================
-         Connect your agent (scroll-driven)
-         The section is tall; its content is sticky and centred in the viewport.
-         As the visitor scrolls through it, the agents appear one by one in
-         reading order. Hover / tap a name for its action ("Add to Claude" /
-         "Copy setup prompt"). The hero's cursor ring runs behind it (desktop).
-         Reduced motion: everything is shown at once, no tall scroll.
-         TODO: real Claude connector URL + per-agent setup prompts (main.js: AGENT_PROMPT).
+         Connect to your [agent] (scroll-driven slot)
+         Tall section with a sticky, centred line. As the visitor scrolls, the
+         agent name rolls up and the next one rolls in (one at a time).
+         Hover / tap the name for its action: "Add to Claude" for Claude,
+         "Copy setup prompt" for the rest. Cursor ring runs behind (all sizes).
+         Reduced motion: names change without the roll.
+         TODO: real Claude connector URL + per-agent setup prompts (main.js: AGENT_PROMPT, CLAUDE_URL).
          ===================================================================== -->
-    <section class="agents-scroll relative mt-16 md:mt-24" data-agents-scroll>
+    <section class="agents-scroll relative" data-agents-scroll>
       <div class="sticky top-0 isolate flex h-[100svh] items-center overflow-hidden pt-[73px]">
-        <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 md:block" aria-hidden="true"></div>
+        <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2" aria-hidden="true"></div>
         <div class="mx-auto w-full max-w-[1376px] px-6 text-center md:px-12">
-          <p class="agents-sentence mx-auto max-w-[1040px] text-[32px] font-normal leading-[1.25] tracking-[-0.02em] text-white md:text-5xl md:leading-[1.2]" data-agents-sentence>
-            Connect your <span class="agent-list"><span class="agent-step" data-step><span class="agent-name" tabindex="0">Claude<a href="#" class="agent-cta" data-agent-cta>Add to Claude</a></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Claude Code<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Claude Code"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">ChatGPT<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="ChatGPT"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Codex<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Codex"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Cursor<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Cursor"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Gemini<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Gemini"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Devin<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Devin"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Grok Bot<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Grok Bot"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Nebula<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Nebula"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Instinct<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Instinct"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">OpenClaw<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="OpenClaw"><span data-label>Copy setup prompt</span></button></span></span> <span class="agent-step whitespace-normal" data-step>or any MCP&#8209;ready agent<span class="text-white">.</span></span></span>
+          <p class="agents-line text-[34px] font-normal leading-[1.2] tracking-[-0.02em] text-white md:text-6xl" data-agents-line>
+            <span class="whitespace-nowrap">Connect to your</span>
+            <span class="slot-wrap" data-slot-wrap tabindex="0" aria-live="polite">
+              <span class="slot" data-slot>
+                <span class="slot-track" data-slot-track>
+                <span class="slot-item" data-slot-item>Claude</span>
+                <span class="slot-item" data-slot-item>Claude Code</span>
+                <span class="slot-item" data-slot-item>ChatGPT</span>
+                <span class="slot-item" data-slot-item>Codex</span>
+                <span class="slot-item" data-slot-item>Cursor</span>
+                <span class="slot-item" data-slot-item>Gemini</span>
+                <span class="slot-item" data-slot-item>Devin</span>
+                <span class="slot-item" data-slot-item>Grok Bot</span>
+                <span class="slot-item" data-slot-item>Nebula</span>
+                <span class="slot-item" data-slot-item>Instinct</span>
+                <span class="slot-item" data-slot-item>OpenClaw</span>
+                </span>
+              </span>
+              <button type="button" class="agent-cta" data-slot-cta><span data-label>Add to Claude</span></button>
+            </span>
           </p>
-          <a href="https://docs.mint.gg/integrations/mcp" class="agents-guide link-arrow mt-12 text-sm" data-agents-guide>
+          <p class="mt-8 font-mono text-[12px] text-dim" aria-hidden="true"><span data-slot-index>01</span> / 11</p>
+          <a href="https://docs.mint.gg/integrations/mcp" class="agents-guide link-arrow mt-10 text-sm" data-agents-guide>
             <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
             Read the setup guide
           </a>

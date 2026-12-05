@@ -12,8 +12,7 @@
    - Mint version: every particle is a small RECTANGLE (not an oval), in
      white / Mint red / warm orange, swept around the ring by angle.
 
-   No cursor (pointer outside): the ring drifts on a slow path.
-   Not shown on phones (< 768px).
+   No cursor (touch, or pointer outside): the ring drifts on a slow path.
    Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
    frame with the ring centred.
 
@@ -176,17 +175,7 @@
     resize();
   }
 
-  // desktop / tablet only: phones get no ring (the element is also hidden below md in CSS)
-  const wide = window.matchMedia('(min-width: 768px)');
-  const boot = () => {
-    if (!wide.matches) return;
-    document.querySelectorAll('[data-ring-field]').forEach((el) => {
-      if (el.__ring) return;
-      el.__ring = true;
-      field(el);
-    });
-  };
-  wide.addEventListener('change', boot); // start it if a narrow window is widened
+  const boot = () => document.querySelectorAll('[data-ring-field]').forEach(field);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

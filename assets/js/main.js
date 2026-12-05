@@ -332,91 +332,70 @@
     sizeTo();
   }
 
-  /* ---------- "Connect your [agents]" sentence ----------
-     Hover / focus (desktop) or tap (touch) a name to reveal its action.
-     The button flips to the left side if it would run off the screen. */
-  // TODO: replace with each agent's real setup prompt.
+  /* ---------- "Connect to your [agent]" scroll slot ----------
+     Scroll position picks the agent; the track rolls up one name at a time and
+     the slot's width eases to fit the current name so the line stays centred.
+     Hover / focus (desktop) or tap (touch) reveals the action pill. */
+  // TODO: replace with the real Claude connector URL and each agent's setup prompt.
+  const CLAUDE_URL = '#';
   const AGENT_PROMPT = (agent) =>
     `Connect Mint (https://mint.gg) to ${agent} using the Mint MCP server. ` +
     `Setup guide: https://docs.mint.gg/integrations/mcp`;
 
-  function initAgentSentence() {
-    const box = document.querySelector('[data-agents-sentence]');
-    if (!box) return;
-    const names = [...box.querySelectorAll('.agent-name')];
-
-    const place = (name) => {
-      const cta = name.querySelector('[data-agent-cta]');
-      if (!cta) return;
-      cta.classList.remove('flip');
-      const r = cta.getBoundingClientRect();
-      // measure where it WOULD sit on the right; flip if it overflows
-      const nr = name.getBoundingClientRect();
-      if (nr.right + 12 + r.width > document.documentElement.clientWidth - 12) cta.classList.add('flip');
-    };
-    const activate = (name) => {
-      names.forEach((n) => n !== name && n.classList.remove('is-active'));
-      if (name) { place(name); name.classList.add('is-active'); }
-      box.classList.toggle('has-active', !!name);
-    };
-
-    names.forEach((name) => {
-      name.addEventListener('mouseenter', () => place(name));
-      name.addEventListener('focus', () => place(name));
-      // touch: first tap reveals, the button itself then acts
-      name.addEventListener('click', (e) => {
-        if (e.target.closest('[data-agent-cta]')) return;
-        activate(name.classList.contains('is-active') ? null : name);
-      });
-      name.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { const c = name.querySelector('[data-agent-cta]'); c && c.click(); }
-      });
-    });
-    document.addEventListener('click', (e) => { if (!box.contains(e.target)) activate(null); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') activate(null); });
-
-    box.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
-      btn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        const label = btn.querySelector('[data-label]');
-        try {
-          await navigator.clipboard.writeText(AGENT_PROMPT(btn.dataset.copyPrompt));
-          if (label) {
-            label.textContent = 'Copied';
-            setTimeout(() => (label.textContent = 'Copy setup prompt'), 1400);
-          }
-        } catch (_) { /* clipboard blocked: ignore */ }
-      });
-    });
-  }
-
-  /* ---------- scroll-driven reveal for the agents sentence ---------- */
-  function initAgentsScroll() {
+  function initAgentSlot() {
     const sec = document.querySelector('[data-agents-scroll]');
     if (!sec) return;
-    const steps = [...sec.querySelectorAll('[data-step]')];
+    const wrap = sec.querySelector('[data-slot-wrap]');
+    const slot = sec.querySelector('[data-slot]');
+    const track = sec.querySelector('[data-slot-track]');
+    const items = [...sec.querySelectorAll('[data-slot-item]')];
+    const cta = sec.querySelector('[data-slot-cta]');
+    const label = cta.querySelector('[data-label]');
+    const counter = sec.querySelector('[data-slot-index]');
     const guide = sec.querySelector('[data-agents-guide]');
-    if (REDUCED) { steps.forEach((s) => s.classList.add('is-shown')); guide && guide.classList.add('is-shown'); return; }
+    const n = items.length;
+    let current = -1;
+
+    const fit = () => { if (items[current]) slot.style.width = items[current].scrollWidth + 'px'; };
+    const show = (i) => {
+      if (i === current) return;
+      current = i;
+      items.forEach((it, k) => it.classList.toggle('is-current', k === i));
+      track.style.transform = `translateY(${-i * 1.2}em)`;
+      fit();
+      const name = items[i].textContent.trim();
+      label.textContent = name === 'Claude' ? 'Add to Claude' : 'Copy setup prompt';
+      cta.dataset.agent = name;
+      if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+    };
 
     const update = () => {
       const r = sec.getBoundingClientRect();
       const travel = Math.max(1, r.height - window.innerHeight);
-      // 0 when the sticky panel locks in, 1 just before it releases (leave a short hold at the end)
-      const p = Math.min(1, Math.max(0, -r.top / (travel * 0.82)));
-      const n = steps.length;
-      steps.forEach((s, i) => {
-        const v = Math.min(1, Math.max(0, (p * n - i) * 1.6));
-        s.style.setProperty('--r', v.toFixed(3));
-        s.classList.toggle('is-shown', v > 0.6);
-      });
-      guide && guide.classList.toggle('is-shown', p >= 0.98);
+      const p = Math.min(1, Math.max(0, -r.top / (travel * 0.9)));   // short hold on the last agent
+      show(Math.min(n - 1, Math.floor(p * n)));
+      guide && guide.classList.toggle('is-shown', p >= 0.92);
     };
-    // update straight from the scroll event (12 elements, cheap) so it never lags behind,
-    // even where requestAnimationFrame is throttled
-    const onScroll = () => update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('scroll', update, { passive: true });     // direct: never lags
+    window.addEventListener('resize', () => { fit(); update(); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
     update();
+
+    // touch: tap the name to reveal the pill; tap elsewhere / Escape to hide
+    wrap.addEventListener('click', (e) => { if (!e.target.closest('[data-slot-cta]')) wrap.classList.toggle('is-active'); });
+    document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) wrap.classList.remove('is-active'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') wrap.classList.remove('is-active'); });
+
+    cta.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const agent = cta.dataset.agent;
+      if (agent === 'Claude') { if (CLAUDE_URL !== '#') window.open(CLAUDE_URL, '_blank', 'noopener'); return; }
+      try {
+        await navigator.clipboard.writeText(AGENT_PROMPT(agent));
+        label.textContent = 'Copied';
+        setTimeout(() => { if (cta.dataset.agent === agent) label.textContent = 'Copy setup prompt'; }, 1400);
+      } catch (_) { /* clipboard blocked: ignore */ }
+    });
   }
 
   /* ---------- year ---------- */
@@ -433,8 +412,7 @@
     initCounters();
     initHeroVideos();
     initAgentBar();
-    initAgentSentence();
-    initAgentsScroll();
+    initAgentSlot();
     initYear();
   });
 })();
