@@ -486,6 +486,57 @@
     });
   }
 
+  /* ---------- agent setup tooltip ----------
+     Any [data-agent-setup="Name"] (top agent bar, footer agent symbols):
+     click copies that agent's setup prompt and shows a small tooltip next to
+     what was clicked: "Setup prompt copied / Paste it into Name to connect Mint".
+     Claude connects through its connector dialog instead, so it says that. */
+  function initAgentSetup() {
+    const els = document.querySelectorAll('[data-agent-setup]');
+    if (!els.length) return;
+    const tip = document.createElement('div');
+    tip.className = 'setup-tip';
+    tip.setAttribute('role', 'status');
+    tip.setAttribute('aria-live', 'polite');
+    document.body.appendChild(tip);
+    let hideT = 0;
+
+    const TICK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+    const show = (el, title, body, tick) => {
+      tip.innerHTML = `<span class="setup-tip-title">${tick ? TICK : ''}${title}</span><span class="setup-tip-body">${body}</span>`;
+      tip.classList.remove('is-on', 'is-above');
+      const r = el.getBoundingClientRect();
+      const tw = tip.offsetWidth, th = tip.offsetHeight, gap = 10;
+      const above = r.bottom + gap + th > innerHeight - 8;          // near the bottom (footer): open upward
+      let x = r.left + r.width / 2 - tw / 2;
+      x = Math.max(12, Math.min(innerWidth - tw - 12, x));
+      const y = above ? r.top - gap - th : r.bottom + gap;
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
+      tip.style.setProperty('--ax', (r.left + r.width / 2 - x) + 'px');   // arrow under / over the item
+      tip.classList.toggle('is-above', above);
+      requestAnimationFrame(() => tip.classList.add('is-on'));
+      clearTimeout(hideT);
+      hideT = setTimeout(() => tip.classList.remove('is-on'), 3200);
+    };
+
+    els.forEach((el) => el.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const agent = el.dataset.agentSetup;
+      if (agent === 'Claude') {
+        if (CLAUDE_URL !== '#') window.open(CLAUDE_URL, '_blank', 'noopener');
+        show(el, 'Add Mint to Claude', 'Add Mint as a custom connector in Claude, then connect your Mint account.');
+        return;
+      }
+      let copied = true;
+      try { await navigator.clipboard.writeText(AGENT_PROMPT(agent)); } catch (_) { copied = false; }
+      show(el, copied ? 'Setup prompt copied' : 'Copy the setup prompt',
+        copied ? `Paste it into ${agent} to connect Mint.` : `Couldn’t copy here. Open the setup guide on docs.mint.gg to connect ${agent}.`, copied);
+    }));
+    addEventListener('scroll', () => tip.classList.remove('is-on'), { passive: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.remove('is-on'); });
+  }
+
   /* ---------- year ---------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -502,6 +553,7 @@
     initDitherClips();
     initBenchList();
     initLangMenu();
+    initAgentSetup();
     initAgentBar();
     initAgentSlot();
     initYear();

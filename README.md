@@ -155,6 +155,13 @@ columns on the right, a "Get started" link and the copyright row underneath.
 - Language menu (`initLangMenu` in main.js): the 25 locales mint.gg lists. Each item links to that
   locale's free-model library on mint.gg until localized versions of this page exist.
 
+## Agent setup tooltip
+
+Every agent in the top "Add Mint to" bar (row and phone menu) and every footer agent symbol has
+`data-agent-setup="Name"`. Clicking copies that agent's setup prompt (`AGENT_PROMPT` in main.js)
+and shows a small tooltip by the item: "Setup prompt copied / Paste it into Name to connect Mint."
+Claude opens `CLAUDE_URL` (its connector dialog) and says so instead.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.

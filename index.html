@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490427" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=490427" />
-  <script src="assets/js/dither.js?v=490427" defer></script>
-  <script src="assets/js/dot-icons.js?v=490427" defer></script>
-  <script src="assets/js/ring-field.js?v=490427" defer></script>
-  <script src="assets/js/topo-field.js?v=490427" defer></script>
-  <script src="assets/js/glow-field.js?v=490427" defer></script>
-  <script src="assets/js/m-field.js?v=490427" defer></script>
-  <script src="assets/js/pixel-field.js?v=490427" defer></script>
-  <script src="assets/js/main.js?v=490427" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490609" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=490609" />
+  <script src="assets/js/dither.js?v=490609" defer></script>
+  <script src="assets/js/dot-icons.js?v=490609" defer></script>
+  <script src="assets/js/ring-field.js?v=490609" defer></script>
+  <script src="assets/js/topo-field.js?v=490609" defer></script>
+  <script src="assets/js/glow-field.js?v=490609" defer></script>
+  <script src="assets/js/m-field.js?v=490609" defer></script>
+  <script src="assets/js/pixel-field.js?v=490609" defer></script>
+  <script src="assets/js/main.js?v=490609" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -50,17 +50,17 @@
           <svg viewBox="0 0 16 16" class="agent-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
         </button>
         <ul id="agent-row" data-agents-row class="agent-row" aria-label="Supported AI agents">
-          <li class="agent-item" style="--i:0"><a href="#" class="agent-link">Claude</a></li>
-          <li class="agent-item" style="--i:1"><a href="#" class="agent-link">Claude Code</a></li>
-          <li class="agent-item" style="--i:2"><a href="#" class="agent-link">ChatGPT</a></li>
-          <li class="agent-item" style="--i:3"><a href="#" class="agent-link">Codex</a></li>
-          <li class="agent-item" style="--i:4"><a href="#" class="agent-link">Cursor</a></li>
-          <li class="agent-item" style="--i:5"><a href="#" class="agent-link">Gemini</a></li>
-          <li class="agent-item" style="--i:6"><a href="#" class="agent-link">Devin</a></li>
-          <li class="agent-item" style="--i:7"><a href="#" class="agent-link">Grok Bot</a></li>
-          <li class="agent-item" style="--i:8"><a href="#" class="agent-link">Nebula</a></li>
-          <li class="agent-item" style="--i:9"><a href="#" class="agent-link">Instinct</a></li>
-          <li class="agent-item" style="--i:10"><a href="#" class="agent-link">OpenClaw</a></li>
+          <li class="agent-item" style="--i:0"><a href="#" class="agent-link" data-agent-setup="Claude">Claude</a></li>
+          <li class="agent-item" style="--i:1"><a href="#" class="agent-link" data-agent-setup="Claude Code">Claude Code</a></li>
+          <li class="agent-item" style="--i:2"><a href="#" class="agent-link" data-agent-setup="ChatGPT">ChatGPT</a></li>
+          <li class="agent-item" style="--i:3"><a href="#" class="agent-link" data-agent-setup="Codex">Codex</a></li>
+          <li class="agent-item" style="--i:4"><a href="#" class="agent-link" data-agent-setup="Cursor">Cursor</a></li>
+          <li class="agent-item" style="--i:5"><a href="#" class="agent-link" data-agent-setup="Gemini">Gemini</a></li>
+          <li class="agent-item" style="--i:6"><a href="#" class="agent-link" data-agent-setup="Devin">Devin</a></li>
+          <li class="agent-item" style="--i:7"><a href="#" class="agent-link" data-agent-setup="Grok Bot">Grok Bot</a></li>
+          <li class="agent-item" style="--i:8"><a href="#" class="agent-link" data-agent-setup="Nebula">Nebula</a></li>
+          <li class="agent-item" style="--i:9"><a href="#" class="agent-link" data-agent-setup="Instinct">Instinct</a></li>
+          <li class="agent-item" style="--i:10"><a href="#" class="agent-link" data-agent-setup="OpenClaw">OpenClaw</a></li>
         </ul>
       </div>
     </div>
@@ -70,17 +70,17 @@
       <div class="px-6 pb-4 pt-1">
         <p class="agent-mitem pb-1 text-[12px] text-dim" style="--i:0">Supported agents</p>
         <ul class="divide-y divide-line text-[15px]">
-          <li class="agent-mitem" style="--i:0"><a href="#" class="flex items-center justify-between py-2.5 text-white">Claude<span class="text-[12px] text-dim">Add connector</span></a></li>
-          <li class="agent-mitem" style="--i:1"><a href="#" class="flex items-center justify-between py-2.5 text-white">Claude Code<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:2"><a href="#" class="flex items-center justify-between py-2.5 text-white">ChatGPT<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:3"><a href="#" class="flex items-center justify-between py-2.5 text-white">Codex<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:4"><a href="#" class="flex items-center justify-between py-2.5 text-white">Cursor<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:5"><a href="#" class="flex items-center justify-between py-2.5 text-white">Gemini<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:6"><a href="#" class="flex items-center justify-between py-2.5 text-white">Devin<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:7"><a href="#" class="flex items-center justify-between py-2.5 text-white">Grok Bot<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:8"><a href="#" class="flex items-center justify-between py-2.5 text-white">Nebula<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:9"><a href="#" class="flex items-center justify-between py-2.5 text-white">Instinct<span class="text-[12px] text-dim">Copy prompt</span></a></li>
-          <li class="agent-mitem" style="--i:10"><a href="#" class="flex items-center justify-between py-2.5 text-white">OpenClaw<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:0"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Claude">Claude<span class="text-[12px] text-dim">Add connector</span></a></li>
+          <li class="agent-mitem" style="--i:1"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Claude Code">Claude Code<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:2"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="ChatGPT">ChatGPT<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:3"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Codex">Codex<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:4"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Cursor">Cursor<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:5"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Gemini">Gemini<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:6"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Devin">Devin<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:7"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Grok Bot">Grok Bot<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:8"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Nebula">Nebula<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:9"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Instinct">Instinct<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:10"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="OpenClaw">OpenClaw<span class="text-[12px] text-dim">Copy prompt</span></a></li>
         </ul>
       </div>
     </div>
@@ -747,16 +747,16 @@
 
           <p class="mt-10 font-mono text-[12px] uppercase tracking-[0.12em] text-dim">Works with your agent</p>
           <ul class="mt-4 flex flex-wrap gap-2" aria-label="Supported AI agents">
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenAI"><svg class="size-5" aria-hidden="true"><use href="#agent-openai"/></svg><span class="sr-only">OpenAI</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Cursor"><svg class="size-5" aria-hidden="true"><use href="#agent-cursor"/></svg><span class="sr-only">Cursor</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Codex"><svg class="size-5" aria-hidden="true"><use href="#agent-codex"/></svg><span class="sr-only">Codex</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenClaw"><svg class="size-5" aria-hidden="true"><use href="#agent-openclaw"/></svg><span class="sr-only">OpenClaw</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Claude"><svg class="size-5" aria-hidden="true"><use href="#agent-claude"/></svg><span class="sr-only">Claude</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Gemini"><svg class="size-5" aria-hidden="true"><use href="#agent-gemini"/></svg><span class="sr-only">Gemini</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Devin"><svg class="size-5" aria-hidden="true"><use href="#agent-devin"/></svg><span class="sr-only">Devin</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok Bot"><svg class="size-5" aria-hidden="true"><use href="#agent-grokbot"/></svg><span class="sr-only">Grok Bot</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Nebula"><svg class="size-5" aria-hidden="true"><use href="#agent-nebula"/></svg><span class="sr-only">Nebula</span></span></li>
-              <li><span class="agent-ico grid size-8 place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok"><svg class="size-5" aria-hidden="true"><use href="#agent-grok"/></svg><span class="sr-only">Grok</span></span></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenAI" data-agent-setup="ChatGPT"><svg class="size-5" aria-hidden="true"><use href="#agent-openai"/></svg><span class="sr-only">Set up Mint in OpenAI</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Cursor" data-agent-setup="Cursor"><svg class="size-5" aria-hidden="true"><use href="#agent-cursor"/></svg><span class="sr-only">Set up Mint in Cursor</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Codex" data-agent-setup="Codex"><svg class="size-5" aria-hidden="true"><use href="#agent-codex"/></svg><span class="sr-only">Set up Mint in Codex</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenClaw" data-agent-setup="OpenClaw"><svg class="size-5" aria-hidden="true"><use href="#agent-openclaw"/></svg><span class="sr-only">Set up Mint in OpenClaw</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Claude" data-agent-setup="Claude"><svg class="size-5" aria-hidden="true"><use href="#agent-claude"/></svg><span class="sr-only">Set up Mint in Claude</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Gemini" data-agent-setup="Gemini"><svg class="size-5" aria-hidden="true"><use href="#agent-gemini"/></svg><span class="sr-only">Set up Mint in Gemini</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Devin" data-agent-setup="Devin"><svg class="size-5" aria-hidden="true"><use href="#agent-devin"/></svg><span class="sr-only">Set up Mint in Devin</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok Bot" data-agent-setup="Grok Bot"><svg class="size-5" aria-hidden="true"><use href="#agent-grokbot"/></svg><span class="sr-only">Set up Mint in Grok Bot</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Nebula" data-agent-setup="Nebula"><svg class="size-5" aria-hidden="true"><use href="#agent-nebula"/></svg><span class="sr-only">Set up Mint in Nebula</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok" data-agent-setup="Grok"><svg class="size-5" aria-hidden="true"><use href="#agent-grok"/></svg><span class="sr-only">Set up Mint in Grok</span></button></li>
           </ul>
 
           <!-- language (locales as listed on mint.gg; each links to that locale's free-model library) -->
