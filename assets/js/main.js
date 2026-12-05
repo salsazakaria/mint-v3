@@ -153,6 +153,59 @@
     els.forEach((el) => io.observe(el));
   }
 
+  /* ---------- hero films: play back to back with a crossfade ---------- */
+  function initHeroVideos() {
+    const wrap = document.querySelector('[data-hero-videos]');
+    if (!wrap) return;
+    const vids = [...wrap.querySelectorAll('[data-hero-video]')];
+    const segs = [...wrap.querySelectorAll('[data-hero-seg]')];
+    if (!vids.length) return;
+    let current = 0;
+    let inView = true;
+
+    const show = (i) => {
+      vids.forEach((v, k) => {
+        v.style.opacity = k === i ? '1' : '0';
+        if (k !== i) v.pause();
+      });
+      segs.forEach((s, k) => s.setAttribute('aria-selected', String(k === i)));
+    };
+
+    const play = (i) => {
+      current = i;
+      const v = vids[i];
+      v.currentTime = 0;
+      v.preload = 'auto';
+      // warm up the next film while this one plays
+      const next = vids[(i + 1) % vids.length];
+      if (next !== v) next.preload = 'auto';
+      show(i);
+      if (!REDUCED && inView) v.play().catch(() => {});
+    };
+
+    vids.forEach((v, i) => {
+      v.muted = true; // belt and braces: autoplay requires muted
+      v.addEventListener('ended', () => play((i + 1) % vids.length));
+      v.addEventListener('timeupdate', () => {
+        const bar = segs[i] && segs[i].firstElementChild;
+        if (bar && v.duration) bar.style.width = (v.currentTime / v.duration) * 100 + '%';
+        segs.forEach((s, k) => { if (k < i) s.firstElementChild.style.width = '100%'; if (k > i) s.firstElementChild.style.width = '0%'; });
+      });
+    });
+    segs.forEach((s, i) => s.addEventListener('click', () => play(i)));
+
+    // pause when the hero scrolls out of view, resume when it returns
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      const v = vids[current];
+      if (inView && !REDUCED) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.15 }).observe(wrap);
+
+    if (REDUCED) vids[0].pause();
+    show(0);
+  }
+
   /* ---------- year ---------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -165,6 +218,7 @@
     initTerminal();
     initCopy();
     initCounters();
+    initHeroVideos();
     initYear();
   });
 })();

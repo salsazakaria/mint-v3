@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=464677" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=464677" />
-  <script src="assets/js/dither.js?v=464677" defer></script>
-  <script src="assets/js/main.js?v=464677" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=464915" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=464915" />
+  <script src="assets/js/dither.js?v=464915" defer></script>
+  <script src="assets/js/main.js?v=464915" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -135,48 +135,21 @@
       </div>
 
       <div class="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-12">
-        <!-- Hero visual -->
+        <!-- Hero visual: two Mint showcase films, played back to back (muted, no audio track).
+             The frame is 16:9 to match the 1920x1080 sources, so nothing is cropped. -->
         <div class="relative overflow-hidden border border-line bg-panel lg:col-span-8" data-dither-reveal="8" data-reveal-duration="1400">
-          <div class="relative aspect-[4/5] sm:aspect-[4/3] md:aspect-[16/11]">
-            <!-- silk backdrop -->
-            <canvas data-dither="waveDim" data-cell="3" data-fps="24" class="absolute inset-0 opacity-70" aria-hidden="true"></canvas>
-            <!-- the object -->
-            <div class="absolute inset-x-0 top-0 bottom-[38%] grid place-items-center sm:bottom-0">
-              <div class="aspect-square h-full max-h-full sm:h-auto sm:w-[64%]">
-                <canvas data-dither="camera" data-cell="3" data-accent="#f2412e" data-fps="30" aria-label="A rotating 3D camera model rendered in dither"></canvas>
-              </div>
-            </div>
+          <div class="relative aspect-video" data-hero-videos>
+            <video data-hero-video class="absolute inset-0 size-full object-cover transition-opacity duration-700"
+              src="assets/video/hero-01.mp4" poster="assets/video/hero-01-poster.jpg"
+              muted playsinline autoplay preload="auto" aria-label="AirPods models made with Mint, assembling and exploding into parts"></video>
+            <video data-hero-video class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700"
+              src="assets/video/hero-02.mp4" poster="assets/video/hero-02-poster.jpg"
+              muted playsinline preload="metadata" aria-label="Persona Band models made with Mint in knit, suede and liquid finishes"></video>
 
-            <!-- floating: model meta -->
-            <div class="glass absolute right-4 top-4 hidden w-56 p-3 font-mono text-[11px] leading-5 sm:block md:right-6 md:top-6">
-              <div class="flex items-center justify-between text-white">
-                <span>vintage-camera.glb</span>
-                <span class="text-dim">2.4 MB</span>
-              </div>
-              <div class="mt-2 grid grid-cols-2 gap-x-3 text-muted">
-                <span>parts</span><span class="text-right text-white">6</span>
-                <span>materials</span><span class="text-right text-white">6</span>
-                <span>units</span><span class="text-right text-white">meters</span>
-              </div>
-            </div>
-
-            <!-- floating: prompt card -->
-            <div class="glass absolute bottom-4 left-4 right-4 p-4 sm:right-auto sm:w-[360px] md:bottom-6 md:left-6">
-              <div class="flex items-center justify-between text-[12px]">
-                <span class="flex items-center gap-2 text-white">
-                  <span class="dot-live inline-block size-1.5 rounded-full bg-mint text-mint"></span>
-                  Building
-                </span>
-                <span class="font-mono text-dim">Low · ≤ 2,000 cr</span>
-              </div>
-              <p class="mt-3 text-[14px] leading-5 text-white">A vintage 35mm film camera. Separate lens, dial and grip. True scale.</p>
-              <div class="mt-4 h-px w-full bg-line">
-                <div class="h-px w-2/3 bg-white"></div>
-              </div>
-              <div class="mt-2 flex justify-between font-mono text-[11px] text-dim">
-                <span>topology → parts → materials</span>
-                <span>GLB</span>
-              </div>
+            <!-- progress: one segment per film, click to jump -->
+            <div class="absolute bottom-3 right-3 z-[6] flex gap-1.5 md:bottom-4 md:right-4" role="tablist" aria-label="Hero films">
+              <button type="button" data-hero-seg role="tab" aria-label="Play film 1" class="h-1 w-8 overflow-hidden rounded-full bg-white/25"><span class="block h-full w-0 bg-white"></span></button>
+              <button type="button" data-hero-seg role="tab" aria-label="Play film 2" class="h-1 w-8 overflow-hidden rounded-full bg-white/25"><span class="block h-full w-0 bg-white"></span></button>
             </div>
           </div>
         </div>

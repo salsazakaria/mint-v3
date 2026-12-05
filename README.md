@@ -24,6 +24,7 @@ assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo d
 assets/js/dither.js           dither engine + all scenes
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
 assets/img/                   logo mark + favicon
+assets/video/                 hero films (muted H.264, faststart) + poster frames
 ```
 
 ## Design tokens
@@ -50,6 +51,14 @@ Headline pattern, used on every section:
 ```
 
 Buttons: `.btn .btn-primary` (white pill), `.btn .btn-secondary` (dark pill), `.btn-sm` for compact. `.link-arrow` is the circle-arrow text link.
+
+## Hero films
+
+The hero plays `assets/video/hero-01.mp4` then `hero-02.mp4` on a loop with a crossfade (`initHeroVideos` in `main.js`). The frame is `aspect-video` (16:9) to match the 1920×1080 sources, so nothing is cropped. Audio was stripped. Films pause when the hero is off-screen, the small bars bottom-right show progress and jump between films, and `prefers-reduced-motion` shows the first poster frame instead. To add or swap films, encode with:
+
+```bash
+ffmpeg -i in.mp4 -an -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart assets/video/hero-0N.mp4
+```
 
 ## The dither engine (`assets/js/dither.js`)
 
