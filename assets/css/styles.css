@@ -482,6 +482,6 @@ details[open] .plus { transform: rotate(45deg); }
 @keyframes signin-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @keyframes signin-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
 @keyframes signin-fade { from { opacity: 0; } }
-.signin-field { -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+.signin-field { -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35) 100%); mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35) 100%); }   /* quieter behind the form fields */
 html:has(.signin[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .signin-card, .signin::backdrop { animation: none !important; } }

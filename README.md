@@ -169,8 +169,8 @@ Claude opens `CLAUDE_URL` (its connector dialog) and says so instead.
 
 Every "Sign in" button has `data-signin` and opens a native `<dialog>` with mint.gg's sign-in
 content: Mint mark, "Welcome to Mint", Continue with Google, or, email + Continue. Escape, the ×
-and a click on the backdrop close it; focus returns to the button. A faint pixel field sits behind
-the top of the card. Email is checked for a valid format; nothing is sent yet (see TODO).
+and a click on the backdrop close it; focus returns to the button. The ring field from the agents section
+(`data-ring-field`, finer spacing, smaller ring) follows the cursor behind the card, softer toward the form. Email is checked for a valid format; nothing is sent yet (see TODO).
 
 ## Before launch (TODO)
 
