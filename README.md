@@ -105,6 +105,13 @@ becomes a line of lattice pixels, with a sparse fill inside.
 - Reduced motion: drawn once, fully formed.
 - Overall strength: `OPACITY`. Colours (B&W): `MINT` (formed grey), `WHITE` (formed white; a random half of the pixels each), `GREY`, `AMBIENT` at the top of the file.
 
+## Production bento (`#production`)
+
+The five features (01 topology, 02 scale, 03 parts, 04 GLB, 05 agents) live in one 12-column
+bento: topology spans two rows on the left, scale and parts stack on the right, GLB and the
+agent terminal share the bottom row. Each cell keeps its old id, so `#topology` … `#agents`
+links still land on it. On phones the cells stack in order.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.

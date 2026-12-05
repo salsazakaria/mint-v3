@@ -20,14 +20,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=482287" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=482287" />
-  <script src="assets/js/dither.js?v=482287" defer></script>
-  <script src="assets/js/dot-icons.js?v=482287" defer></script>
-  <script src="assets/js/ring-field.js?v=482287" defer></script>
-  <script src="assets/js/swarm-field.js?v=482287" defer></script>
-  <script src="assets/js/m-field.js?v=482287" defer></script>
-  <script src="assets/js/main.js?v=482287" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=482602" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=482602" />
+  <script src="assets/js/dither.js?v=482602" defer></script>
+  <script src="assets/js/dot-icons.js?v=482602" defer></script>
+  <script src="assets/js/ring-field.js?v=482602" defer></script>
+  <script src="assets/js/swarm-field.js?v=482602" defer></script>
+  <script src="assets/js/m-field.js?v=482602" defer></script>
+  <script src="assets/js/main.js?v=482602" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -341,235 +341,130 @@
     </section>
 
     <!-- =====================================================================
-         01 — Clean topology
+         Production-ready by default — one bento for the five features
+         (01 topology · 02 scale · 03 parts · 04 GLB · 05 agents).
+         Each cell keeps its id so the hero's Features links still land on it.
          ===================================================================== -->
-    <section id="topology" class="mt-28 border-t border-line md:mt-40">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">01</span>Clean topology</p>
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
-            <h2 class="text-3xl font-normal leading-tight text-white md:text-4xl">
-              Built the way a 3D artist would build it<br />
-              <span class="text-muted">real openings, interiors and crisp edges</span>
-            </h2>
-            <p class="mt-8 max-w-xl">No melted blobs. Doors open, drawers have insides and edges stay sharp, so the model holds up in a render, a game engine or a simulation.</p>
-          </div>
+    <section id="production" class="mt-28 md:mt-40">
+      <div class="mx-auto max-w-[1376px] px-6 md:px-12">
+        <div class="border-t border-line pt-24">
+          <h2 class="text-[30px] font-normal leading-[41.25px] text-white" data-reveal>
+            Production-ready by default<br />
+            <span class="text-muted">Every model ships ready for your scene</span>
+          </h2>
         </div>
 
-        <div class="relative mt-16 border border-line bg-panel" data-dither-reveal="8">
-          <div class="relative aspect-[4/3] md:aspect-[21/9]">
-            <div class="absolute inset-0 grid place-items-center">
-              <div class="aspect-square h-[88%]"><canvas data-dither="topology" data-cell="3" data-accent="#f2412e" aria-label="A hollow cube with through-holes, rendered in dither"></canvas></div>
+        <div class="bento mt-16 grid gap-px border border-line bg-line lg:grid-cols-12">
+
+          <!-- 01 Clean topology: tall, spans two rows -->
+          <article id="topology" class="bento-cell flex flex-col bg-ink lg:col-span-7 lg:row-span-2" data-dither-reveal="8">
+            <header class="p-6 md:p-8">
+              <p class="font-mono text-[12px] text-dim">01</p>
+              <h3 class="mt-4 text-2xl text-white">Clean topology</h3>
+              <p class="mt-2 max-w-md text-base text-muted">Built the way a 3D artist would, with real openings, interiors and crisp edges. No melted blobs.</p>
+            </header>
+            <div class="relative min-h-[320px] flex-1">
+              <div class="absolute inset-0 grid place-items-center pb-6">
+                <div class="aspect-square h-[92%] max-h-[460px]"><canvas data-dither="topology" data-cell="3" data-accent="#f2412e" aria-label="A hollow cube with through-holes, rendered in dither"></canvas></div>
+              </div>
+              <p class="absolute bottom-5 right-6 font-mono text-[11px] text-dim md:right-8">mesh / csg-cube</p>
             </div>
-            <ul class="glass absolute bottom-5 left-5 hidden space-y-1 px-3 py-2.5 font-mono text-[11px] text-muted md:block">
-              <li><span class="text-mint">●</span> real openings</li>
-              <li><span class="text-white">●</span> interiors</li>
-              <li><span class="text-white">●</span> crisp edges</li>
-            </ul>
-            <p class="absolute right-5 top-5 font-mono text-[11px] text-dim">mesh / csg-cube</p>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- =====================================================================
-         02 — True to scale
-         ===================================================================== -->
-    <section id="scale" class="border-t border-line">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">02</span>True to scale</p>
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
-            <h2 class="text-3xl font-normal leading-tight text-white md:text-4xl">
-              Real dimensions, in meters<br />
-              <span class="text-muted">built from reference photos and real measurements</span>
-            </h2>
-            <p class="mt-8 max-w-xl">Drop a model into a scene and it already fits. No rescaling, no guessing what one unit means.</p>
-          </div>
-        </div>
-
-        <div class="mt-16 grid gap-px border border-line bg-line md:grid-cols-3" data-reveal>
-          <div class="relative bg-panel md:col-span-2">
-            <div class="relative aspect-[4/3] md:aspect-[16/10]">
+          <!-- 02 True to scale -->
+          <article id="scale" class="bento-cell flex flex-col bg-ink lg:col-span-5" data-reveal>
+            <header class="p-6 md:p-8">
+              <p class="font-mono text-[12px] text-dim">02</p>
+              <h3 class="mt-4 text-2xl text-white">True to scale</h3>
+              <p class="mt-2 max-w-sm text-base text-muted">Real dimensions in meters, from reference photos and real measurements.</p>
+            </header>
+            <div class="relative aspect-[16/10]">
               <canvas data-dither="scale" data-cell="3" class="absolute inset-0" aria-label="A sphere with dimension lines"></canvas>
-              <!-- dimension overlay -->
               <svg class="pointer-events-none absolute inset-0 size-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <g>
                   <path class="dim dim-draw" d="M245 90 V 430" />
                   <path class="dim" d="M235 90 H 255 M235 430 H 255" />
-                  <path class="dim dim-draw" d="M400 470 H 400" />
                   <path class="dim dim-draw" d="M300 470 H 500" />
                   <path class="dim" d="M300 460 V 480 M500 460 V 480" />
                 </g>
-                <text x="228" y="265" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="12" text-anchor="end">0.240 m</text>
-                <text x="400" y="494" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="12" text-anchor="middle">Ø 0.240 m</text>
+                <text x="228" y="265" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="16" text-anchor="end">0.240 m</text>
+                <text x="400" y="496" fill="#858585" font-family="Geist Mono Variable, monospace" font-size="16" text-anchor="middle">Ø 0.240 m</text>
               </svg>
             </div>
-          </div>
-          <div class="flex flex-col justify-between bg-ink p-6 md:p-8">
-            <div>
-              <p class="font-mono text-[11px] text-dim">BOUNDS</p>
-              <dl class="mt-4 space-y-3 font-mono text-sm">
-                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">x</dt><dd class="text-white">0.240 m</dd></div>
-                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">y</dt><dd class="text-white">0.240 m</dd></div>
-                <div class="flex justify-between border-b border-line pb-3"><dt class="text-muted">z</dt><dd class="text-white">0.240 m</dd></div>
-                <div class="flex justify-between"><dt class="text-muted">units</dt><dd class="text-white">meters</dd></div>
-              </dl>
-            </div>
-            <p class="mt-10 text-sm">Every model ships with real-world bounds, so placement just works.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- =====================================================================
-         03 — Separate parts & materials
-         ===================================================================== -->
-    <section id="parts" class="border-t border-line">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">03</span>Separate parts</p>
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
-            <h2 class="text-3xl font-normal leading-tight text-white md:text-4xl">
-              Every part named, every part its own material<br />
-              <span class="text-muted">recolor it, swap it or hide it</span>
-            </h2>
-            <p class="mt-8 max-w-xl">Models arrive as clean hierarchies, not a single fused mesh. Change a finish, animate a lid or remove a part without opening a 3D editor.</p>
-          </div>
-        </div>
-
-        <div class="mt-16 grid gap-px border border-line bg-line md:grid-cols-3" data-dither-reveal="8">
-          <div class="relative bg-panel md:col-span-2">
-            <div class="relative aspect-[4/3] md:aspect-[16/10]">
-              <canvas data-dither="exploded" data-cell="3" data-accent="#f2412e" class="absolute inset-0" aria-label="A camera model separating into its parts"></canvas>
-            </div>
-          </div>
-          <!-- scene outline mock -->
-          <div class="bg-ink p-6 font-mono text-[12px] md:p-8">
-            <p class="text-[11px] text-dim">SCENE</p>
-            <ul class="mt-4 space-y-0.5">
-              <li class="flex items-center justify-between py-1.5 text-white"><span>▾ vintage_camera</span><span class="text-dim">group</span></li>
-              <li class="flex items-center justify-between rounded py-1.5 pl-4 text-white"><span>body</span><span class="text-muted">mat_leatherette</span></li>
-              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span class="flex items-center gap-2"><span class="size-1.5 bg-mint"></span>lens</span><span class="text-muted">mat_glass</span></li>
-              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>top_dial</span><span class="text-muted">mat_chrome</span></li>
-              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>viewfinder</span><span class="text-muted">mat_chrome</span></li>
-              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>shutter</span><span class="text-muted">mat_brass</span></li>
-              <li class="flex items-center justify-between py-1.5 pl-4 text-white"><span>grip</span><span class="text-muted">mat_rubber</span></li>
-            </ul>
-            <div class="mt-8 border-t border-line pt-6">
-              <p class="text-[11px] text-dim">MATERIAL · mat_glass</p>
-              <div class="mt-3 flex gap-2">
-                <span class="size-6 rounded-full border border-line-strong bg-[#d9d9d9]"></span>
-                <span class="size-6 rounded-full border border-line-strong bg-[#3a3a3a]"></span>
-                <span class="size-6 rounded-full border border-white bg-mint"></span>
-                <span class="size-6 rounded-full border border-line-strong bg-[#8a6a43]"></span>
+          <!-- 03 Separate parts & materials -->
+          <article id="parts" class="bento-cell flex flex-col bg-ink lg:col-span-5" data-reveal>
+            <header class="p-6 md:p-8">
+              <p class="font-mono text-[12px] text-dim">03</p>
+              <h3 class="mt-4 text-2xl text-white">Separate parts &amp; materials</h3>
+              <p class="mt-2 max-w-sm text-base text-muted">Every part named, every part its own material. Recolor, swap or hide it.</p>
+            </header>
+            <div class="mt-auto px-6 pb-6 font-mono text-[12px] md:px-8 md:pb-8">
+              <div class="border border-line bg-panel p-4">
+                <p class="text-[11px] text-dim">SCENE</p>
+                <ul class="mt-3">
+                  <li class="flex items-center justify-between py-1 text-white"><span>▾ vintage_camera</span><span class="text-dim">group</span></li>
+                  <li class="flex items-center justify-between py-1 pl-4 text-white"><span>body</span><span class="text-muted">mat_leatherette</span></li>
+                  <li class="flex items-center justify-between bg-raised py-1 pl-4 text-white"><span class="flex items-center gap-2"><span class="size-1.5 bg-white"></span>lens</span><span class="text-muted">mat_glass</span></li>
+                  <li class="flex items-center justify-between py-1 pl-4 text-white"><span>top_dial</span><span class="text-muted">mat_chrome</span></li>
+                  <li class="flex items-center justify-between py-1 pl-4 text-white"><span>shutter</span><span class="text-muted">mat_brass</span></li>
+                </ul>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- =====================================================================
-         04 — GLB delivery
-         ===================================================================== -->
-    <section id="glb" class="border-t border-line">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">04</span>GLB delivery</p>
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
-            <h2 class="text-3xl font-normal leading-tight text-white md:text-4xl">
-              One self-contained file<br />
-              <span class="text-muted">textures embedded, ready for your 3D tools</span>
-            </h2>
-            <p class="mt-8 max-w-xl">Download a single GLB and drop it in. Finished models also land in My Assets on mint.gg.</p>
-          </div>
-        </div>
-
-        <div class="relative mt-16 overflow-hidden border border-line bg-panel" data-reveal>
-          <div class="relative grid min-h-[440px] place-items-center p-6 md:aspect-[21/9] md:min-h-0">
-            <canvas data-dither="wave" data-cell="3" data-fps="24" class="absolute inset-0 opacity-50" aria-hidden="true"></canvas>
-            <div class="glass relative w-full max-w-md p-5">
-              <div class="flex items-center gap-4">
-                <div class="grid size-12 shrink-0 place-items-center border border-line-strong bg-ink font-mono text-[10px] text-white">GLB</div>
-                <div class="min-w-0">
-                  <p class="truncate text-white">vintage-camera.glb</p>
-                  <p class="font-mono text-[11px] text-dim">2.4 MB · just now</p>
+          <!-- 04 GLB delivery -->
+          <article id="glb" class="bento-cell relative flex flex-col overflow-hidden bg-ink lg:col-span-5" data-reveal>
+            <canvas data-dither="wave" data-cell="3" data-fps="24" class="pointer-events-none absolute inset-0 opacity-30 [mask-image:linear-gradient(to_bottom,transparent_35%,#000_100%)]" aria-hidden="true"></canvas>
+            <header class="relative p-6 md:p-8">
+              <p class="font-mono text-[12px] text-dim">04</p>
+              <h3 class="mt-4 text-2xl text-white">GLB delivery</h3>
+              <p class="mt-2 max-w-sm text-base text-muted">One self-contained file, textures embedded, ready for your 3D tools.</p>
+            </header>
+            <div class="relative mt-auto px-6 pb-6 md:px-8 md:pb-8">
+              <div class="glass p-4">
+                <div class="flex items-center gap-4">
+                  <div class="grid size-11 shrink-0 place-items-center border border-line-strong bg-ink font-mono text-[10px] text-white">GLB</div>
+                  <div class="min-w-0">
+                    <p class="truncate text-white">vintage-camera.glb</p>
+                    <p class="font-mono text-[11px] text-dim">2.4 MB · just now</p>
+                  </div>
+                  <span class="ml-auto font-mono text-[11px] text-white">ready</span>
                 </div>
-                <span class="ml-auto font-mono text-[11px] text-mint">ready</span>
-              </div>
-              <dl class="mt-5 grid grid-cols-2 gap-y-2 border-t border-line pt-4 font-mono text-[12px]">
-                <dt class="text-muted">format</dt><dd class="text-right text-white">glTF binary</dd>
-                <dt class="text-muted">textures</dt><dd class="text-right text-white">embedded</dd>
-                <dt class="text-muted">parts</dt><dd class="text-right text-white">6 named</dd>
-                <dt class="text-muted">units</dt><dd class="text-right text-white">meters</dd>
-              </dl>
-              <div class="mt-5 flex gap-2">
-                <a href="#" class="btn btn-primary btn-sm">Download</a>
-                <a href="#" class="btn btn-secondary btn-sm">Open in My Assets</a>
+                <dl class="mt-4 grid grid-cols-2 gap-y-1.5 border-t border-line pt-3 font-mono text-[12px]">
+                  <dt class="text-muted">textures</dt><dd class="text-right text-white">embedded</dd>
+                  <dt class="text-muted">parts</dt><dd class="text-right text-white">6 named</dd>
+                  <dt class="text-muted">units</dt><dd class="text-right text-white">meters</dd>
+                </dl>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- =====================================================================
-         05 — Agents (MCP)
-         ===================================================================== -->
-    <section id="agents" class="border-t border-line">
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="grid gap-8 lg:grid-cols-12">
-          <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">05</span>Agents</p>
-          <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
-            <h2 class="text-3xl font-normal leading-tight text-white md:text-4xl">
-              3D, requested by your agent<br />
-              <span class="text-muted">from prompt to production over MCP</span>
-            </h2>
-            <p class="mt-8 max-w-xl">Paste one setup prompt and your agent can make models on its own. You confirm the quality tier and the credit cap, it ships the GLB.</p>
-          </div>
-        </div>
-
-        <div class="relative mt-16 grid overflow-hidden border border-line bg-panel lg:grid-cols-2" data-dither-reveal="8">
-          <!-- terminal -->
-          <div class="relative z-10 border-b border-line p-5 md:p-8 lg:border-b-0 lg:border-r">
-            <div class="flex items-center justify-between">
-              <div class="flex gap-1.5"><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span><span class="size-2.5 rounded-full bg-line-strong"></span></div>
-              <span class="font-mono text-[11px] text-dim">agent · mint mcp</span>
+          <!-- 05 Agents over MCP -->
+          <article id="agents" class="bento-cell flex flex-col bg-ink lg:col-span-7" data-reveal>
+            <header class="p-6 md:p-8">
+              <p class="font-mono text-[12px] text-dim">05</p>
+              <h3 class="mt-4 text-2xl text-white">Requested by your agent</h3>
+              <p class="mt-2 max-w-md text-base text-muted">Over MCP, your agent makes models on its own. You confirm the quality tier and the credit cap.</p>
+            </header>
+            <div class="mt-auto px-6 pb-6 md:px-8 md:pb-8">
+              <div class="border border-line bg-panel p-4 md:p-5">
+                <div class="flex items-center justify-between">
+                  <div class="flex gap-1.5"><span class="size-2 rounded-full bg-line-strong"></span><span class="size-2 rounded-full bg-line-strong"></span><span class="size-2 rounded-full bg-line-strong"></span></div>
+                  <span class="font-mono text-[11px] text-dim">agent · mint mcp</span>
+                </div>
+                <ol data-terminal class="mt-4 space-y-1 font-mono text-[12px] leading-6 md:text-[12.5px]">
+                  <li class="term-line flex gap-4" data-at="0"><span class="w-3 select-none text-right text-dim">1</span><span class="text-white">› Make a mid-century lounge chair, walnut and leather</span></li>
+                  <li class="term-line flex gap-4" data-at="700"><span class="w-3 select-none text-right text-dim">2</span><span class="text-muted">mint.create_model&nbsp;&nbsp;quality <span class="text-white">low</span>&nbsp;&nbsp;max_credits <span class="text-white">2000</span></span></li>
+                  <li class="term-line flex gap-4" data-at="1500"><span class="w-3 select-none text-right text-dim">3</span><span class="text-muted">✓ topology&nbsp;&nbsp;✓ scale&nbsp;&nbsp;✓ parts&nbsp;&nbsp;✓ materials</span></li>
+                  <li class="term-line flex gap-4" data-at="2300"><span class="w-3 select-none text-right text-dim">4</span><span class="text-white">→ lounge-chair.glb <span class="text-dim">saved to My Assets</span></span></li>
+                  <li class="term-line flex gap-4" data-at="2700"><span class="w-3 select-none text-right text-dim">5</span><span><span class="caret"></span></span></li>
+                </ol>
+              </div>
             </div>
-            <ol data-terminal class="mt-6 space-y-1.5 font-mono text-[12.5px] leading-6 md:text-[13px]">
-              <li class="term-line flex gap-4" data-at="0"><span class="w-4 select-none text-right text-dim">1</span><span class="text-white"><span class="text-mint">›</span> Make a mid-century lounge chair, walnut and leather</span></li>
-              <li class="term-line flex gap-4" data-at="700"><span class="w-4 select-none text-right text-dim">2</span><span class="text-muted">mint.create_model</span></li>
-              <li class="term-line flex gap-4" data-at="1100"><span class="w-4 select-none text-right text-dim">3</span><span class="text-muted">&nbsp;&nbsp;quality&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-white">low</span></span></li>
-              <li class="term-line flex gap-4" data-at="1400"><span class="w-4 select-none text-right text-dim">4</span><span class="text-muted">&nbsp;&nbsp;max_credits <span class="text-white">2000</span>&nbsp;&nbsp;<span class="text-dim">// confirmed</span></span></li>
-              <li class="term-line flex gap-4" data-at="2200"><span class="w-4 select-none text-right text-dim">5</span><span class="text-muted">✓ topology&nbsp;&nbsp;✓ scale&nbsp;&nbsp;✓ parts&nbsp;&nbsp;✓ materials</span></li>
-              <li class="term-line flex gap-4" data-at="3000"><span class="w-4 select-none text-right text-dim">6</span><span class="text-white">→ lounge-chair.glb <span class="text-dim">saved to My Assets</span></span></li>
-              <li class="term-line flex gap-4" data-at="3400"><span class="w-4 select-none text-right text-dim">7</span><span><span class="caret"></span></span></li>
-            </ol>
-          </div>
-          <!-- orbit visual -->
-          <div class="relative min-h-[320px]">
-            <canvas data-dither="orbit" data-cell="3" data-accent="#f2412e" class="absolute inset-0" aria-hidden="true"></canvas>
-          </div>
+          </article>
         </div>
-
-        <ol class="mt-px grid gap-px border-x border-b border-line bg-line md:grid-cols-3">
-          <li class="bg-ink p-6 md:p-8" data-reveal>
-            <p class="font-mono text-[12px] text-dim">1</p>
-            <h3 class="mt-6 text-lg text-white">Connect</h3>
-            <p class="mt-1 text-sm">Paste the setup prompt into your agent and connect your Mint account.</p>
-          </li>
-          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="80">
-            <p class="font-mono text-[12px] text-dim">2</p>
-            <h3 class="mt-6 text-lg text-white">Prompt</h3>
-            <p class="mt-1 text-sm">Describe what to make, then confirm the quality tier and maximum credits.</p>
-          </li>
-          <li class="bg-ink p-6 md:p-8" data-reveal data-reveal-delay="160">
-            <p class="font-mono text-[12px] text-dim">3</p>
-            <h3 class="mt-6 text-lg text-white">Ship</h3>
-            <p class="mt-1 text-sm">Get production-ready 3D. Finished models appear in My Assets.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
