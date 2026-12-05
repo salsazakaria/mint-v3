@@ -22,6 +22,7 @@ assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (do not edit)
 assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo dither, marquee
 assets/js/dither.js           dither engine + all scenes
+assets/js/pixel-field.js      cursor-reactive pixel grid (closing CTA), ported from the mint.gg v2 hero
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
 assets/img/                   logo mark + favicon
 assets/video/                 hero films (muted H.264, faststart) + poster frames

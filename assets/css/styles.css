@@ -266,3 +266,17 @@ details[open] .plus { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   .agent-switch, .agent-trigger, .agent-item, .agent-menu, .agent-mitem, .agent-chev { transition: none !important; }
 }
+
+/* ---------- pixel field (closing CTA) ----------
+   Quietens the grid behind the headline so the text stays crisp,
+   and fades it out toward the bottom edge, as on the mint.gg hero. */
+.pixel-field-mask {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%),
+    radial-gradient(ellipse 34% 26% at 50% 48%, rgb(0 0 0 / 0.3), #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%),
+    radial-gradient(ellipse 34% 26% at 50% 48%, rgb(0 0 0 / 0.3), #000 100%);
+  mask-composite: intersect;
+}
