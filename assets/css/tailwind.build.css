@@ -218,6 +218,9 @@
   .inset-y-0 {
     inset-block: 0px;
   }
+  .-top-\[73px\] {
+    top: calc(73px * -1);
+  }
   .top-0 {
     top: 0px;
   }
@@ -233,6 +236,9 @@
   .right-5 {
     right: calc(var(--spacing) * 5);
   }
+  .bottom-0 {
+    bottom: 0px;
+  }
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
   }
@@ -244,6 +250,12 @@
   }
   .left-5 {
     left: calc(var(--spacing) * 5);
+  }
+  .isolate {
+    isolation: isolate;
+  }
+  .-z-10 {
+    z-index: calc(10 * -1);
   }
   .z-10 {
     z-index: 10;
@@ -453,6 +465,9 @@
   }
   .w-max {
     width: max-content;
+  }
+  .w-screen {
+    width: 100vw;
   }
   .max-w-\[85vw\] {
     max-width: 85vw;

@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Mint — cursor ring field (hero background)
+   --------------------------------------------------------------------------
+   Inspired by the particle ring on antigravity.google, rebuilt from scratch
+   for Mint in plain Canvas 2D:
+
+   - A field of evenly scattered particles (jittered grid ~ Poisson spacing).
+   - A large ring follows the cursor with a soft, lagging ease.
+   - Particles near the ring wake up: they grow, brighten, point outward
+     (radially) and get pushed out a little, with slow noise so the band
+     breathes instead of looking like a perfect circle.
+   - Mint version: every particle is a small RECTANGLE (not an oval), in
+     white / Mint red / warm orange, swept around the ring by angle.
+
+   No cursor (touch, or pointer outside): the ring drifts on a slow path.
+   Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
+   frame with the ring centred.
+
+   Usage: <div data-ring-field></div>   (fills its box; absolutely position it)
+   Optional: data-spacing (px between particles, default 20)
+             data-radius  (ring radius as a share of the shorter side, default 0.36)
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = window.matchMedia('(pointer: fine)').matches;
+
+  // Mint palette, swept around the ring
+  const PALETTE = [
+    [255, 255, 255], // white
+    [242, 65, 46],   // Mint red  #f2412e
+    [255, 138, 76],  // warm orange
+    [255, 255, 255], // back to white
+  ];
+
+  const hash = (i) => {
+    let x = (i * 2654435761) >>> 0;
+    x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13;
+    return (x >>> 0) / 4294967295;
+  };
+  // cheap smooth value noise (2D)
+  const h2 = (x, y) => hash((x * 73856093) ^ (y * 19349663));
+  function noise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = h2(xi, yi), b = h2(xi + 1, yi), c = h2(xi, yi + 1), d = h2(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function paletteAt(t) {
+    const n = PALETTE.length - 1;
+    const f = ((t % 1) + 1) % 1 * n;
+    const i = Math.floor(f), k = f - i;
+    const a = PALETTE[i], b = PALETTE[Math.min(i + 1, n)];
+    return [lerp(a[0], b[0], k) | 0, lerp(a[1], b[1], k) | 0, lerp(a[2], b[2], k) | 0];
+  }
+
+  function field(root) {
+    const SPACING = parseFloat(root.dataset.spacing || '20');
+    const RADIUS_SHARE = parseFloat(root.dataset.radius || '0.36');
+
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'display:block;width:100%;height:100%';
+    root.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+
+    let w = 0, h = 0, dpr = 1, R = 300;
+    let px, py, seed; // particle base positions + per-particle random
+    let running = false, visible = false, raf = 0, t0 = performance.now();
+    const ring = { x: 0, y: 0 };
+    const target = { x: 0, y: 0 };
+    const pointer = { x: 0, y: 0, active: false };
+
+    function resize() {
+      const r = root.getBoundingClientRect();
+      w = Math.max(1, Math.round(r.width));
+      h = Math.max(1, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      R = Math.min(w, h) * RADIUS_SHARE + Math.max(w, h) * 0.08;
+
+      // jittered grid gives even, Poisson-like spacing without clumps
+      const s = w < 640 ? SPACING * 0.9 : SPACING;
+      const cols = Math.ceil(w / s) + 1, rows = Math.ceil(h / s) + 1;
+      const n = cols * rows;
+      px = new Float32Array(n); py = new Float32Array(n); seed = new Float32Array(n);
+      let k = 0;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++) {
+        px[k] = (i + 0.15 + hash(k * 3 + 1) * 0.7) * s - s * 0.5;
+        py[k] = (j + 0.15 + hash(k * 3 + 2) * 0.7) * s - s * 0.5;
+        seed[k] = hash(k * 3 + 3);
+      }
+      if (!ring.x && !ring.y) { ring.x = target.x = w * 0.5; ring.y = target.y = h * 0.45; }
+      draw(performance.now());
+    }
+
+    function draw(now) {
+      const t = (now - t0) / 1000;
+
+      // where the ring wants to be
+      if (pointer.active) {
+        target.x = pointer.x; target.y = pointer.y;
+      } else {
+        // slow ambient drift around the middle
+        target.x = w * (0.5 + 0.12 * Math.sin(t * 0.21));
+        target.y = h * (0.45 + 0.10 * Math.cos(t * 0.17));
+      }
+      const ease = pointer.active ? 0.045 : 0.012;
+      ring.x += (target.x - ring.x) * ease;
+      ring.y += (target.y - ring.y) * ease;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const band = 0.24;           // ring thickness, as a share of R
+      const push = R * 0.06;       // outward displacement at the band
+      const n = px.length;
+      for (let k = 0; k < n; k++) {
+        const x0 = px[k], y0 = py[k];
+        const dx = x0 - ring.x, dy = y0 - ring.y;
+        const d = Math.sqrt(dx * dx + dy * dy) || 1;
+
+        // wobble the ring's radius with noise so it breathes
+        const wob = noise(x0 * 0.006 + t * 0.25, y0 * 0.006 - t * 0.2);
+        const nd = d / (R * (0.92 + wob * 0.16));
+        const g = (nd - 1) / band;
+        let vis = Math.exp(-g * g);                       // the bright band
+        vis += Math.max(0, 0.55 - nd) * 0.12;             // faint glow inside
+        const sparkle = noise(x0 * 0.03 + 50, y0 * 0.03 + t * 0.6);
+        vis *= 0.55 + sparkle * 0.9;
+        vis *= 0.65 + seed[k] * 0.5;
+        if (vis < 0.06) continue;
+
+        const ux = dx / d, uy = dy / d;
+        const out = push * Math.exp(-g * g) * (0.6 + wob);
+        const x = x0 + ux * out, y = y0 + uy * out;
+
+        // rectangle, pointing away from the ring's centre
+        const len = 2 + vis * 6.5;
+        const wid = vis > 0.55 ? 2 : 1.5;
+        const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
+        const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
+        const a = Math.min(0.8, vis * 0.95);   // capped so text over the field stays crisp
+
+        ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
+        ctx.fillStyle = `rgba(${r},${gg},${b},${a.toFixed(3)})`;
+        ctx.fillRect(-len / 2, -wid / 2, len, wid);
+      }
+    }
+
+    function frame(now) { draw(now); raf = requestAnimationFrame(frame); }
+    function start() {
+      if (running || REDUCED || !visible || document.hidden) return;
+      running = true; raf = requestAnimationFrame(frame);
+    }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    // the field sits behind content, so track the pointer on window
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' && FINE) return;
+      const r = root.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      pointer.active = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+      pointer.x = x; pointer.y = y;
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { pointer.active = false; });
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(root);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    let rt;
+    new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(resize, 120); }).observe(root);
+    resize();
+  }
+
+  const boot = () => document.querySelectorAll('[data-ring-field]').forEach(field);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

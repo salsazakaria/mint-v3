@@ -22,6 +22,8 @@ html {
   html { scroll-behavior: auto; }
 }
 
+html, body { overflow-x: clip; } /* full-bleed backgrounds use 100vw */
+
 body {
   font-feature-settings: 'ss01' 1, 'cv11' 1;
   letter-spacing: 0.01em;
@@ -279,4 +281,10 @@ details[open] .plus { transform: rotate(45deg); }
     linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%),
     radial-gradient(ellipse 34% 26% at 50% 48%, rgb(0 0 0 / 0.3), #000 100%);
   mask-composite: intersect;
+}
+
+/* ---------- ring field (hero) ---------- */
+.ring-field-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
 }
