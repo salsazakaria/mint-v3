@@ -333,6 +333,29 @@
     sync();
   }
 
+  /* ---------- footer language menu ----------
+     Click toggles; outside click or Escape closes and returns focus to the trigger. */
+  function initLangMenu() {
+    const root = document.querySelector('[data-lang]');
+    if (!root) return;
+    const trigger = root.querySelector('[data-lang-trigger]');
+    const menu = root.querySelector('[data-lang-menu]');
+    const set = (open) => {
+      root.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        menu.removeAttribute('inert');
+        const cur = menu.querySelector('[aria-current]');
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+      } else menu.setAttribute('inert', '');
+    };
+    trigger.addEventListener('click', (e) => { e.stopPropagation(); set(!root.classList.contains('is-open')); });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && root.classList.contains('is-open')) { set(false); trigger.focus(); }
+    });
+  }
+
   /* ---------- agent bar: "Add Mint to [your agent]" ----------
      Desktop (>=768px): hover or focus morphs the pill into the agent row;
      the wrapper's width animates between the two so the line re-centres smoothly.
@@ -478,6 +501,7 @@
     initHeroVideos();
     initDitherClips();
     initBenchList();
+    initLangMenu();
     initAgentBar();
     initAgentSlot();
     initYear();

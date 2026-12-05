@@ -425,3 +425,12 @@ details[open] .plus { transform: rotate(45deg); }
   .faq[open]::details-content { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
+
+/* ---------- footer: language menu ----------
+   Opens upward from the trigger; fades and lifts in. */
+.lang-menu { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
+[data-lang].is-open .lang-menu { opacity: 1; transform: none; pointer-events: auto; }
+[data-lang].is-open .lang-chev { transform: rotate(180deg); }
+[data-lang].is-open [data-lang-trigger] { color: #fff; border-color: #3a3a3a; }
+.lang-menu ul { scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
+@media (prefers-reduced-motion: reduce) { .lang-menu { transition: none; } }

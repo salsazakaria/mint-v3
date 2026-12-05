@@ -142,9 +142,22 @@ highlights the row on screen. If the film is re-cut, update the rows and their `
 After the library. Six questions copied word for word from mint.gg; native `<details>` (no JS),
 first one open. Keep it in sync with mint.gg when their FAQ changes.
 
+## Footer
+
+Polar / Spline-style layout: brand + "Works with your agent" + language menu on the left, link
+columns on the right, a "Get started" link and the copyright row underneath.
+- Agent symbols (OpenAI, Cursor, Codex, OpenClaw, Claude, Gemini, Devin, Grok Bot, Nebula, Grok)
+  come from the Figma "Partner Logos" frame with the wordmarks removed. They live once in an SVG
+  sprite at the top of the footer (`<symbol id="agent-…">`) and are drawn with `<use>`, in
+  `currentColor` (grey, white on hover). Gemini's mark in Figma is a blurred gradient; the sprite
+  uses a flat four-point sparkle instead.
+- Language menu (`initLangMenu` in main.js): the 25 locales mint.gg lists. Each item links to that
+  locale's free-model library on mint.gg until localized versions of this page exist.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
 - **Images.** The free-model thumbnails (the 12 newest on mint.gg, linked to their pages; refresh them as the library grows) load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
 - **Mock UI copy.** The hero prompt card, file card, scene outline, bounds table and agent terminal are illustrative. Check the numbers (file size, part counts, 0.240 m sphere) and the tool name `mint.create_model` against the real product, or keep them generic.
+- **Language links.** Point the footer language menu at localized versions of this page once they exist.
 - **OG image.** Add `og:image` once there's a share card.
