@@ -396,3 +396,12 @@ details[open] .plus { transform: rotate(45deg); }
 .corner-card:hover { z-index: 1; }   /* keep the brackets above the neighbouring cells */   /* -1px: brackets sit on the hairlines */
 .kind-card:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .kind-card::after, .corner-card::after { transition: opacity 150ms linear; } }
+
+/* ---------- benchmark ranking (beside the film) ----------
+   The row the film is showing gets a raised fill and a white bar on its left edge. */
+.bench-row { position: relative; transition: background-color 300ms var(--ease-out); }
+.bench-row::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #fff; transform: scaleY(0); transition: transform 300ms var(--ease-out); }
+.bench-row.is-on { background: #111111; }
+.bench-row.is-on::before { transform: scaleY(1); }
+.bench-row .bench-rank { transition: color 300ms var(--ease-out); }
+.bench-row.is-on .bench-rank { color: #fff; }

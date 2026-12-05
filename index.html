@@ -20,15 +20,15 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=487684" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=487684" />
-  <script src="assets/js/dither.js?v=487684" defer></script>
-  <script src="assets/js/dot-icons.js?v=487684" defer></script>
-  <script src="assets/js/ring-field.js?v=487684" defer></script>
-  <script src="assets/js/topo-field.js?v=487684" defer></script>
-  <script src="assets/js/glow-field.js?v=487684" defer></script>
-  <script src="assets/js/m-field.js?v=487684" defer></script>
-  <script src="assets/js/main.js?v=487684" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=487830" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=487830" />
+  <script src="assets/js/dither.js?v=487830" defer></script>
+  <script src="assets/js/dot-icons.js?v=487830" defer></script>
+  <script src="assets/js/ring-field.js?v=487830" defer></script>
+  <script src="assets/js/topo-field.js?v=487830" defer></script>
+  <script src="assets/js/glow-field.js?v=487830" defer></script>
+  <script src="assets/js/m-field.js?v=487830" defer></script>
+  <script src="assets/js/main.js?v=487830" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -474,28 +474,70 @@
           </a>
         </div>
 
-        <!-- 16:9 film, uncropped; dither intro on first view, then loops (muted) -->
-        <div class="relative mt-12 aspect-video overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel" data-dither-clip>
-          <video class="absolute inset-0 size-full object-cover" src="assets/video/benchmark.mp4" poster="assets/video/benchmark-poster.jpg"
-            muted loop playsinline preload="metadata" aria-label="Mini Cooper benchmark: each model's build of the same car, ranked by score out of 100. Mint Lab ranks first with 79.39."></video>
-          <canvas class="pointer-events-none absolute inset-0 size-full bg-ink [image-rendering:pixelated]" aria-hidden="true"></canvas>
-        </div>
+        <!-- film (left) + full ranking (right). The row on screen in the film is highlighted (initBenchList). -->
+        <div class="mt-12 grid gap-4 lg:grid-cols-12">
+          <div class="relative aspect-video overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel lg:col-span-8" data-dither-clip data-bench-video>
+            <video class="absolute inset-0 size-full object-cover" src="assets/video/benchmark.mp4" poster="assets/video/benchmark-poster.jpg"
+              muted loop playsinline preload="metadata" aria-label="Mini Cooper benchmark: each model's build of the same car, ranked by score out of 100. Mint Lab ranks first with 79.39."></video>
+            <canvas class="pointer-events-none absolute inset-0 size-full bg-ink [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          </div>
 
-        <!-- top results, as shown in the film -->
-        <dl class="mt-4 grid gap-px overflow-hidden rounded-[7.6px] border border-line bg-line sm:grid-cols-3" data-reveal>
-          <div class="bg-ink p-6 md:p-8">
-            <dt class="font-mono text-[12px] text-dim">01 · Mint Lab</dt>
-            <dd class="mt-4 text-3xl text-white">79.39<span class="ml-1 font-mono text-[12px] text-dim">/ 100</span></dd>
+          <!-- on desktop the list is pinned to the film's height -->
+          <div class="relative lg:col-span-4" data-reveal>
+          <div class="flex flex-col overflow-hidden rounded-[7.6px] border border-line lg:absolute lg:inset-0">
+            <div class="flex items-center justify-between border-b border-line px-5 py-3 font-mono text-[11px] text-dim">
+              <span>MINI COOPER · RANK</span><span>SCORE</span>
+            </div>
+            <ol class="flex flex-1 flex-col" data-bench-list>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="0">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">01</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Mint Lab</span><span class="mt-0.5 block truncate text-[12px] text-dim">Research best</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">79.39<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="1.67">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">02</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Mint Lab</span><span class="mt-0.5 block truncate text-[12px] text-dim">Best eight-image delivery</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">77.99<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="3.0">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">03</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Meshy 7.1</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">58.27<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="5.0">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">04</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Tripo H3.1</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">56.95<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="6.33">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">05</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">AnyMachine-style</span><span class="mt-0.5 block truncate text-[12px] text-dim">One-hour build</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">54.09<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="7.67">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">06</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Rodin Gen-2.5</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">51.99<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="9.67">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">07</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">AnyMachine-style</span><span class="mt-0.5 block truncate text-[12px] text-dim">Initial build</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">50.52<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="11.0">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">08</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Community A369EF98</span><span class="mt-0.5 block truncate text-[12px] text-dim">Mint Modeler Low tier</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">44.86<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+              <li class="bench-row flex min-h-0 flex-1 items-center gap-4 border-b border-line px-5 py-1.5 leading-tight last:border-b-0" data-from="12.33">
+                <span class="bench-rank w-6 shrink-0 font-mono text-[12px] text-dim">09</span>
+                <span class="min-w-0 flex-1"><span class="block truncate text-[15px] text-white">Mint Modeler</span><span class="mt-0.5 block truncate text-[12px] text-dim">Medium tier · 7,062 Credits</span></span>
+                <span class="shrink-0 font-mono text-[15px] text-white">44.35<span class="ml-1 text-[11px] text-dim">/ 100</span></span>
+              </li>
+            </ol>
           </div>
-          <div class="bg-ink p-6 md:p-8">
-            <dt class="font-mono text-[12px] text-dim">03 · Meshy 7.1</dt>
-            <dd class="mt-4 text-3xl text-muted">58.27<span class="ml-1 font-mono text-[12px] text-dim">/ 100</span></dd>
           </div>
-          <div class="bg-ink p-6 md:p-8">
-            <dt class="font-mono text-[12px] text-dim">06 · Rodin Gen-2.5</dt>
-            <dd class="mt-4 text-3xl text-muted">51.99<span class="ml-1 font-mono text-[12px] text-dim">/ 100</span></dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
 

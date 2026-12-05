@@ -310,6 +310,29 @@
     });
   }
 
+  /* ---------- benchmark: highlight the row the film is showing ----------
+     Each row carries data-from (seconds into benchmark.mp4 where that entry appears). */
+  function initBenchList() {
+    const list = document.querySelector('[data-bench-list]');
+    const video = document.querySelector('[data-bench-video] video');
+    if (!list || !video) return;
+    const rows = [...list.querySelectorAll('[data-from]')];
+    const at = rows.map((r) => parseFloat(r.dataset.from));
+    let cur = -1;
+    const sync = () => {
+      const t = video.currentTime;
+      let i = 0;
+      for (let k = 0; k < at.length; k++) if (t >= at[k]) i = k;
+      if (i === cur) return;
+      if (cur >= 0) rows[cur].classList.remove('is-on');
+      rows[i].classList.add('is-on');
+      cur = i;
+    };
+    video.addEventListener('timeupdate', sync);
+    video.addEventListener('seeked', sync);
+    sync();
+  }
+
   /* ---------- agent bar: "Add Mint to [your agent]" ----------
      Desktop (>=768px): hover or focus morphs the pill into the agent row;
      the wrapper's width animates between the two so the line re-centres smoothly.
@@ -454,6 +477,7 @@
     initCounters();
     initHeroVideos();
     initDitherClips();
+    initBenchList();
     initAgentBar();
     initAgentSlot();
     initYear();

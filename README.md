@@ -130,16 +130,12 @@ main.js, reusing the hero intro). Re-cut:
 
 ## Benchmark (`#benchmark`)
 
-Replaces the old showcase marquee. Plays `assets/video/benchmark.mp4` (the full Mini Cooper
-ranking film, 1600px, no audio) uncropped at 16:9 with the dither intro, then three result tiles
-taken from the film. "See the full benchmark" goes to https://mint.gg/benchmark; the nav's
-Benchmark link scrolls here. Update the tiles if the film changes.
-
-## Agents section ring field
-
-`data-hover-reveal` on the ring field keeps it hidden on desktop until the cursor is over the
-section; it appears around the cursor and fades out when the cursor leaves. Phones keep the
-always-on ring centred on the agent name.
+Replaces the old showcase marquee. The film `assets/video/benchmark.mp4` (Mini Cooper ranking,
+1600px, no audio, dither intro) takes 8 of 12 columns; the full ranking (01–09, copied from the
+film) sits on the right, pinned to the film's height on desktop and stacked below it on phones.
+Each row has `data-from` = the second the film reaches that entry; `initBenchList` (main.js)
+highlights the row on screen. If the film is re-cut, update the rows and their `data-from` times.
+"See the full benchmark" goes to https://mint.gg/benchmark; the nav's Benchmark link scrolls here.
 
 ## Before launch (TODO)
 
