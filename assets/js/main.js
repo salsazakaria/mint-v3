@@ -283,6 +283,61 @@
     requestAnimationFrame(frame);
   }
 
+  /* ---------- agent bar: "Add Mint to [your agent]" ----------
+     Desktop (>=768px): hover or focus morphs the pill into the agent row;
+     the wrapper's width animates between the two so the line re-centres smoothly.
+     Phone: tap toggles a dropdown. Escape / outside tap closes. */
+  function initAgentBar() {
+    const bar = document.querySelector('[data-agentbar]');
+    if (!bar) return;
+    const sw = bar.querySelector('[data-agents]');
+    const trigger = bar.querySelector('[data-agents-trigger]');
+    const row = bar.querySelector('[data-agents-row]');
+    const menu = bar.querySelector('[data-agents-menu]');
+    const desktop = window.matchMedia('(min-width: 768px)');
+    let open = false;
+    let closeTimer = 0;
+
+    const widths = () => ({ closed: trigger.offsetWidth, open: row.scrollWidth });
+    const sizeTo = () => {
+      if (!desktop.matches) { sw.style.width = ''; return; }
+      const w = widths();
+      sw.style.width = (open ? w.open : w.closed) + 'px';
+    };
+    const set = (v) => {
+      if (open === v) return;
+      open = v;
+      bar.classList.toggle('agents-open', v);
+      trigger.setAttribute('aria-expanded', String(v));
+      if (menu) { if (v && !desktop.matches) menu.removeAttribute('inert'); else menu.setAttribute('inert', ''); }
+      sizeTo();
+    };
+
+    // desktop: hover intent
+    sw.addEventListener('mouseenter', () => { if (desktop.matches) { clearTimeout(closeTimer); set(true); } });
+    sw.addEventListener('mouseleave', () => { if (desktop.matches) { closeTimer = setTimeout(() => set(false), 220); } });
+    sw.addEventListener('focusin', () => { if (desktop.matches) { clearTimeout(closeTimer); set(true); } });
+    sw.addEventListener('focusout', (e) => { if (desktop.matches && !sw.contains(e.relatedTarget)) set(false); });
+    // when the pill disappears on open, keep keyboard focus inside the row
+    trigger.addEventListener('keydown', (e) => {
+      if (desktop.matches && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight')) {
+        e.preventDefault(); set(true);
+        const first = row.querySelector('a'); first && first.focus();
+      }
+    });
+
+    // phone: tap to toggle
+    trigger.addEventListener('click', () => { if (!desktop.matches) set(!open); });
+    document.addEventListener('click', (e) => { if (open && !bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); trigger.focus(); } });
+    menu && menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+
+    desktop.addEventListener('change', () => { set(false); sizeTo(); });
+    window.addEventListener('resize', sizeTo);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(sizeTo);
+    sizeTo();
+  }
+
   /* ---------- year ---------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -296,6 +351,7 @@
     initCopy();
     initCounters();
     initHeroVideos();
+    initAgentBar();
     initYear();
   });
 })();

@@ -20,22 +20,63 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=465294" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=465294" />
-  <script src="assets/js/dither.js?v=465294" defer></script>
-  <script src="assets/js/main.js?v=465294" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=465870" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=465870" />
+  <script src="assets/js/dither.js?v=465870" defer></script>
+  <script src="assets/js/main.js?v=465870" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
 
   <!-- =====================================================================
-       Announcement bar
+       Agent bar: "Add to [your agent]"
+       Desktop: hovering/focusing "your agent" morphs it into a row of every
+       supported agent. Phone: tapping opens a dropdown list.
+       TODO: point each agent link at its connector / setup prompt.
        ===================================================================== -->
-  <div class="border-b border-line">
-    <div class="mx-auto flex h-10 max-w-[1312px] items-center justify-center gap-2 px-6 text-[13px] md:px-10">
-      <span class="dot-live inline-block size-1.5 rounded-full bg-mint text-mint"></span>
-      <p class="text-white">AI agents can connect to Mint on their own</p>
-      <a href="https://docs.mint.gg" class="hidden text-muted transition-colors hover:text-white sm:inline">Read the MCP setup&nbsp;→</a>
+  <div data-agentbar class="relative z-[55] border-b border-line bg-ink">
+    <div class="mx-auto flex h-10 max-w-[1376px] items-center justify-center px-6 text-[13px] md:px-12">
+      <span class="dot-live mr-2.5 inline-block size-1.5 shrink-0 rounded-full bg-mint text-mint"></span>
+      <span class="mr-1.5 text-muted">Add Mint to</span>
+      <div data-agents class="agent-switch">
+        <button type="button" data-agents-trigger class="agent-trigger" aria-expanded="false" aria-controls="agent-row agent-menu">
+          <span>your agent</span>
+          <svg viewBox="0 0 16 16" class="agent-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <ul id="agent-row" data-agents-row class="agent-row" aria-label="Supported AI agents">
+          <li class="agent-item" style="--i:0"><a href="#" class="agent-link">Claude</a></li>
+          <li class="agent-item" style="--i:1"><a href="#" class="agent-link">Claude Code</a></li>
+          <li class="agent-item" style="--i:2"><a href="#" class="agent-link">ChatGPT</a></li>
+          <li class="agent-item" style="--i:3"><a href="#" class="agent-link">Codex</a></li>
+          <li class="agent-item" style="--i:4"><a href="#" class="agent-link">Cursor</a></li>
+          <li class="agent-item" style="--i:5"><a href="#" class="agent-link">Gemini</a></li>
+          <li class="agent-item" style="--i:6"><a href="#" class="agent-link">Devin</a></li>
+          <li class="agent-item" style="--i:7"><a href="#" class="agent-link">Grok Bot</a></li>
+          <li class="agent-item" style="--i:8"><a href="#" class="agent-link">Nebula</a></li>
+          <li class="agent-item" style="--i:9"><a href="#" class="agent-link">Instinct</a></li>
+          <li class="agent-item" style="--i:10"><a href="#" class="agent-link">OpenClaw</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- phone dropdown -->
+    <div id="agent-menu" data-agents-menu class="agent-menu md:hidden" inert>
+      <div class="px-6 pb-4 pt-1">
+        <p class="agent-mitem pb-1 text-[12px] text-dim" style="--i:0">Supported agents</p>
+        <ul class="divide-y divide-line text-[15px]">
+          <li class="agent-mitem" style="--i:0"><a href="#" class="flex items-center justify-between py-2.5 text-white">Claude<span class="text-[12px] text-dim">Add connector</span></a></li>
+          <li class="agent-mitem" style="--i:1"><a href="#" class="flex items-center justify-between py-2.5 text-white">Claude Code<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:2"><a href="#" class="flex items-center justify-between py-2.5 text-white">ChatGPT<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:3"><a href="#" class="flex items-center justify-between py-2.5 text-white">Codex<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:4"><a href="#" class="flex items-center justify-between py-2.5 text-white">Cursor<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:5"><a href="#" class="flex items-center justify-between py-2.5 text-white">Gemini<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:6"><a href="#" class="flex items-center justify-between py-2.5 text-white">Devin<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:7"><a href="#" class="flex items-center justify-between py-2.5 text-white">Grok Bot<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:8"><a href="#" class="flex items-center justify-between py-2.5 text-white">Nebula<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:9"><a href="#" class="flex items-center justify-between py-2.5 text-white">Instinct<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:10"><a href="#" class="flex items-center justify-between py-2.5 text-white">OpenClaw<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -43,7 +84,7 @@
        Navigation
        ===================================================================== -->
   <header data-nav class="nav-blur sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex h-16 max-w-[1312px] items-center justify-between px-6 md:px-10" aria-label="Main">
+    <nav class="mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-6 md:px-12" aria-label="Main">
       <a href="#" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
         <span class="grid size-7 place-items-center rounded-md bg-mint">
           <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto invert-0" style="filter:brightness(0) invert(1)" />
@@ -121,7 +162,7 @@
     <!-- =====================================================================
          Hero
          ===================================================================== -->
-    <section class="mx-auto max-w-[1312px] px-6 pt-20 md:px-10 md:pt-28">
+    <section class="mx-auto max-w-[1376px] px-6 pt-12 md:px-12">
       <h1 class="text-4xl font-normal leading-[1.1] text-white md:text-5xl" data-reveal>
         Meet Mint<br />
         <span class="text-muted">Production-ready 3D, made in your browser</span>
@@ -162,7 +203,7 @@
         <aside class="flex flex-col justify-end lg:col-span-4" data-reveal data-reveal-delay="200">
           <p class="text-2xl leading-8 text-white md:text-[28px] md:leading-9">
             Ship 3D today.
-            <span class="text-muted">Text or image in, GLB out. Clean topology, true scale and named parts, built in.</span>
+            <span class="text-muted">Modeled the way an artist would, with clean topology, true scale and every part named.</span>
           </p>
           <div class="mt-10">
             <p class="text-[13px] text-dim">Features</p>
@@ -181,7 +222,7 @@
     <!-- =====================================================================
          Works with your agent
          ===================================================================== -->
-    <section class="mx-auto mt-28 max-w-[1312px] px-6 md:mt-40 md:px-10">
+    <section class="mx-auto mt-28 max-w-[1376px] px-6 md:mt-40 md:px-12">
       <div class="grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-5" data-reveal>
           <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">
@@ -216,7 +257,7 @@
          Everything you need (card rail)
          ===================================================================== -->
     <section id="features" class="mt-28 md:mt-40">
-      <div class="mx-auto flex max-w-[1312px] items-end justify-between gap-6 px-6 md:px-10">
+      <div class="mx-auto flex max-w-[1376px] items-end justify-between gap-6 px-6 md:px-12">
         <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
           Everything you need to build in 3D<br />
           <span class="text-muted">Models, worlds, materials and media</span>
@@ -231,7 +272,7 @@
         </div>
       </div>
 
-      <div class="mx-auto mt-12 max-w-[1312px] md:px-10">
+      <div class="mx-auto mt-12 max-w-[1376px] md:px-12">
         <div data-rail="kinds" class="rail flex overflow-x-auto border-y border-line md:border-x">
           <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
             <div class="p-6"><h3 class="text-xl text-white">3D Models</h3><p class="mt-1 text-sm">Products, objects, props, characters and studio renders.</p></div>
@@ -261,7 +302,7 @@
          01 — Clean topology
          ===================================================================== -->
     <section id="topology" class="mt-28 border-t border-line md:mt-40">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">01</span>Clean topology</p>
           <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
@@ -293,7 +334,7 @@
          02 — True to scale
          ===================================================================== -->
     <section id="scale" class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">02</span>True to scale</p>
           <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
@@ -343,7 +384,7 @@
          03 — Separate parts & materials
          ===================================================================== -->
     <section id="parts" class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">03</span>Separate parts</p>
           <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
@@ -391,7 +432,7 @@
          04 — GLB delivery
          ===================================================================== -->
     <section id="glb" class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">04</span>GLB delivery</p>
           <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
@@ -435,7 +476,7 @@
          05 — Agents (MCP)
          ===================================================================== -->
     <section id="agents" class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <p class="text-xl text-white md:text-2xl lg:col-span-5" data-reveal><span class="mr-3 text-dim">05</span>Agents</p>
           <div class="lg:col-span-7" data-reveal data-reveal-delay="100">
@@ -494,7 +535,7 @@
          Showcase marquee
          ===================================================================== -->
     <section id="showcase" class="border-t border-line py-24 md:py-32">
-      <div class="mx-auto max-w-[1312px] px-6 md:px-10">
+      <div class="mx-auto max-w-[1376px] px-6 md:px-12">
         <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
           See what's possible<br />
           <span class="text-muted">Made with Mint</span>
@@ -532,7 +573,7 @@
          Use cases
          ===================================================================== -->
     <section class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
           Built for you<br />
           <span class="text-muted">From robots to racing games</span>
@@ -552,7 +593,7 @@
          Free library
          ===================================================================== -->
     <section id="free" class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
             New free 3D models<br />
@@ -586,7 +627,7 @@
          Start free (credits)
          ===================================================================== -->
     <section class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="grid gap-8 lg:grid-cols-12">
           <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10 lg:col-span-7" data-reveal>
             Start free<br />
@@ -621,7 +662,7 @@
          Closing CTA
          ===================================================================== -->
     <section class="border-t border-line">
-      <div class="mx-auto max-w-[1312px] px-6 py-24 md:px-10 md:py-32">
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
         <div class="relative overflow-hidden border border-line bg-panel" data-dither-reveal="8" data-reveal-duration="1400">
           <canvas data-dither="wave" data-cell="3" data-fps="24" class="absolute inset-0 opacity-80" aria-hidden="true"></canvas>
           <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,9,9,0.85)_0%,rgba(9,9,9,0.4)_45%,transparent_75%)]"></div>
@@ -647,7 +688,7 @@
        Footer
        ===================================================================== -->
   <footer class="border-t border-line">
-    <div class="mx-auto grid max-w-[1312px] gap-12 px-6 py-16 md:grid-cols-12 md:px-10 md:py-20">
+    <div class="mx-auto grid max-w-[1376px] gap-12 px-6 py-16 md:grid-cols-12 md:px-12 md:py-20">
       <div class="md:col-span-5">
         <a href="#" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
           <span class="grid size-7 place-items-center rounded-md bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" /></span>
@@ -684,7 +725,7 @@
       </nav>
     </div>
     <div class="border-t border-line">
-      <div class="mx-auto flex max-w-[1312px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-[13px] md:px-10">
+      <div class="mx-auto flex max-w-[1376px] flex-wrap items-center justify-between gap-4 px-6 py-6 text-[13px] md:px-12">
         <p>© Mint <span data-year>2026</span></p>
         <p class="font-mono text-[11px] text-dim">rendered in 1-bit</p>
       </div>
