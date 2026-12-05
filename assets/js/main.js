@@ -204,6 +204,73 @@
 
     if (REDUCED) vids[0].pause();
     show(0);
+    heroIntro(vids[0], wrap.querySelector('[data-hero-dither]'));
+  }
+
+  /* ---------- hero intro: live dither -> grayscale video -> colour ----------
+     Timeline (seconds of the first film):
+       0.0 - 1.6  video drawn as 1-bit ordered dither; pixel size eases 14px -> 3px
+       1.2 - 2.4  dither layer dissolves (Bayer pattern) into the real video
+       0.0 - 4.0  video stays black & white
+       4.0 - 5.2  colour fades in
+     Runs once per page load. Reduced motion: no dither, plain colour video. */
+  function heroIntro(video, canvas) {
+    const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+    const setGray = (g) => { video.style.filter = g > 0.001 ? `grayscale(${g})` : ''; };
+    if (!canvas) { setGray(0); return; }
+    if (REDUCED) { canvas.remove(); setGray(0); return; }
+
+    const B8 = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
+      3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map((v) => (v + 0.5) / 64);
+    const ctx = canvas.getContext('2d');
+    const src = document.createElement('canvas');
+    const sctx = src.getContext('2d', { willReadFrequently: true });
+    let done = false;
+
+    const frame = () => {
+      if (done) return;
+      const t = video.currentTime || 0;
+
+      // grayscale hold, then ease into colour
+      setGray(1 - ease((t - 4.0) / 1.2));
+
+      // dither layer
+      const fade = ease((t - 1.2) / 1.2);           // 0 = fully dithered, 1 = gone
+      if (fade < 1 && video.readyState >= 2) {
+        const box = canvas.getBoundingClientRect();
+        const cell = 14 - 11 * ease(t / 1.6);       // CSS px per dither pixel
+        const W = Math.max(16, Math.round(box.width / cell));
+        const H = Math.max(9, Math.round(box.height / cell));
+        if (src.width !== W || src.height !== H) { src.width = canvas.width = W; src.height = canvas.height = H; }
+        sctx.drawImage(video, 0, 0, W, H);
+        let img;
+        try { img = sctx.getImageData(0, 0, W, H); } catch (_) { finish(); return; }
+        const d = img.data;
+        for (let j = 0; j < H; j++) {
+          for (let i = 0; i < W; i++) {
+            const k = (j * W + i) << 2;
+            const b = B8[((j & 7) << 3) + (i & 7)];
+            // luminance with a touch of contrast so 1-bit reads well
+            let l = (0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]) / 255;
+            l = Math.min(1, Math.max(0, (l - 0.5) * 1.35 + 0.5));
+            const v = l > b ? 255 : 9;                // white or page ink (#090909)
+            // dissolve: pixels drop out in Bayer order as `fade` rises
+            const alpha = b * 0.85 + 0.15 > fade ? 255 : 0;
+            d[k] = d[k + 1] = d[k + 2] = v; d[k + 3] = alpha;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        canvas.classList.remove('bg-ink');
+      }
+      if (fade >= 1 && t > 5.2) return finish();
+      if (fade >= 1) canvas.style.opacity = '0';
+      requestAnimationFrame(frame);
+    };
+    const finish = () => { done = true; setGray(0); canvas.remove(); };
+
+    // if the first film is skipped (progress bar), end the intro cleanly
+    video.addEventListener('pause', () => { if (video.ended || video.style.opacity === '0') finish(); });
+    requestAnimationFrame(frame);
   }
 
   /* ---------- year ---------- */

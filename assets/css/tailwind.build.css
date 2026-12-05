@@ -247,6 +247,9 @@
   .z-50 {
     z-index: 50;
   }
+  .z-\[5\] {
+    z-index: 5;
+  }
   .z-\[6\] {
     z-index: 6;
   }
@@ -833,6 +836,10 @@
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
   }
+  .grayscale {
+    --tw-grayscale: grayscale(100%);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
   .invert-0 {
     --tw-invert: invert(0%);
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
@@ -863,6 +870,9 @@
   .select-none {
     -webkit-user-select: none;
     user-select: none;
+  }
+  .\[image-rendering\:pixelated\] {
+    image-rendering: pixelated;
   }
   @media (hover: hover) {
     .group-hover\:text-mint:is(:where(.group):hover *) {

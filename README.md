@@ -54,7 +54,9 @@ Buttons: `.btn .btn-primary` (white pill), `.btn .btn-secondary` (dark pill), `.
 
 ## Hero films
 
-The hero plays `assets/video/hero-01.mp4` then `hero-02.mp4` on a loop with a crossfade (`initHeroVideos` in `main.js`). The frame is `aspect-video` (16:9) to match the 1920×1080 sources, so nothing is cropped. Audio was stripped. Films pause when the hero is off-screen, the small bars bottom-right show progress and jump between films, and `prefers-reduced-motion` shows the first poster frame instead. To add or swap films, encode with:
+The hero plays `assets/video/hero-01.mp4` then `hero-02.mp4` on a loop with a crossfade (`initHeroVideos` in `main.js`). The frame is `aspect-video` (16:9) to match the 1920×1080 sources, so nothing is cropped. Audio was stripped. Films pause when the hero is off-screen, the small bars bottom-right show progress and jump between films, and `prefers-reduced-motion` shows the first poster frame instead. **Intro:** on first load the opening film is drawn live as 1-bit Bayer dither (pixels resolve from 14px to 3px), dissolves into the real video by ~2.4s, stays black & white until 4s, then fades to colour by ~5.2s (`heroIntro` in `main.js`; timings are at the top of that function).
+
+To add or swap films, encode with:
 
 ```bash
 ffmpeg -i in.mp4 -an -c:v libx264 -crf 24 -pix_fmt yuv420p -movflags +faststart assets/video/hero-0N.mp4
