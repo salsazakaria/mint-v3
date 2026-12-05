@@ -35,25 +35,34 @@
     els.forEach((el) => io.observe(el));
   }
 
-  /* ---------- nav: mobile menu + border on scroll ---------- */
+  /* ---------- nav: mobile drawer (from the right) + border on scroll ---------- */
   function initNav() {
     const nav = document.querySelector('[data-nav]');
     const btn = document.querySelector('[data-menu-btn]');
     const menu = document.querySelector('[data-menu]');
+    const overlay = document.querySelector('[data-menu-overlay]');
+    const closeBtn = document.querySelector('[data-menu-close]');
+    const root = document.documentElement;
+
     if (btn && menu) {
-      btn.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        menu.classList.toggle('hidden', open);
-        document.body.classList.toggle('overflow-hidden', !open);
-      });
-      menu.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => {
-          btn.setAttribute('aria-expanded', 'false');
-          menu.classList.add('hidden');
-          document.body.classList.remove('overflow-hidden');
-        })
-      );
+      const setOpen = (open) => {
+        root.classList.toggle('menu-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        if (open) menu.removeAttribute('inert');
+        else menu.setAttribute('inert', '');
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (open) (closeBtn || menu).focus({ preventScroll: true });
+        else btn.focus({ preventScroll: true });
+      };
+      const isOpen = () => root.classList.contains('menu-open');
+
+      btn.addEventListener('click', () => setOpen(!isOpen()));
+      closeBtn && closeBtn.addEventListener('click', () => setOpen(false));
+      overlay && overlay.addEventListener('click', () => setOpen(false));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => isOpen() && setOpen(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false); });
+      // close if the viewport grows past the mobile breakpoint
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false); });
     }
     if (nav) {
       const onScroll = () => nav.classList.toggle('border-line', window.scrollY > 8);

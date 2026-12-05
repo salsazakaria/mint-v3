@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=462282" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=462282" />
-  <script src="assets/js/dither.js?v=462282" defer></script>
-  <script src="assets/js/main.js?v=462282" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=463739" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=463739" />
+  <script src="assets/js/dither.js?v=463739" defer></script>
+  <script src="assets/js/main.js?v=463739" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -66,27 +66,56 @@
       </ul>
 
       <div class="flex items-center gap-2">
-        <a href="#" class="btn btn-primary">
+        <a href="#" class="btn btn-primary hidden md:inline-flex">
           Sign in
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
         </a>
-        <button data-menu-btn aria-expanded="false" aria-controls="mobile-menu" class="ml-1 grid size-10 place-items-center rounded-full border border-line text-white md:hidden" aria-label="Open menu">
-          <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5h12M2 11h12"/></svg>
+        <!-- mobile: sidebar toggle (Polar-style), opens the drawer from the right -->
+        <button data-menu-btn type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+          class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70 md:hidden">
+          <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12.5 3.5v13"/>
+          </svg>
         </button>
       </div>
     </nav>
 
-    <!-- mobile menu -->
-    <div id="mobile-menu" data-menu class="hidden border-t border-line bg-ink md:hidden">
-      <ul class="flex flex-col px-6 py-4 text-lg text-white">
-        <li><a class="block py-2" href="#features">Features</a></li>
-        <li><a class="block py-2" href="#showcase">Showcase</a></li>
-        <li><a class="block py-2" href="#free">Free 3D</a></li>
-        <li><a class="block py-2" href="#agents">Agents</a></li>
-        <li><a class="block py-2" href="https://docs.mint.gg">Docs</a></li>
-      </ul>
-    </div>
   </header>
+
+  <!-- =====================================================================
+       Mobile drawer (Polar-style sidebar, slides in from the right).
+       Lives outside <header>: the header's backdrop-filter would otherwise
+       trap position:fixed children inside the header box.
+       ===================================================================== -->
+  <div data-menu-overlay class="menu-overlay fixed inset-0 z-[60] bg-black/80 md:hidden" aria-hidden="true"></div>
+  <aside id="mobile-menu" data-menu class="menu-drawer fixed inset-y-0 right-0 z-[70] flex w-[288px] max-w-[85vw] flex-col border-l border-line bg-ink md:hidden"
+    role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="flex h-16 items-center justify-between px-6">
+      <a href="#" class="grid size-7 place-items-center rounded-md bg-mint" aria-label="Mint home">
+        <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" />
+      </a>
+      <button data-menu-close type="button" aria-label="Close menu" class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70">
+        <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12.5 3.5v13"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-1 flex-col px-6 pt-2 pb-8" aria-label="Mobile">
+      <ul class="flex flex-col gap-2 text-base">
+        <li class="menu-item"><a class="block py-1 text-white" href="#features" aria-current="page">Features</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="#showcase">Showcase</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="#free">Free 3D</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="#agents">Agents</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://docs.mint.gg">Docs</a></li>
+      </ul>
+      <div class="menu-item mt-10">
+        <a href="#" class="btn btn-primary">
+          Sign in
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </nav>
+  </aside>
 
   <main>
     <!-- =====================================================================
