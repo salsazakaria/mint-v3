@@ -10,7 +10,7 @@
      (radially) and get pushed out a little, with slow noise so the band
      breathes instead of looking like a perfect circle.
    - Mint version: every particle is a small RECTANGLE (not an oval), in
-     white / Mint red / warm orange, swept around the ring by angle.
+     white / dark grey / mid grey (black & white), swept around the ring by angle.
 
    No cursor (touch, or pointer outside): the ring drifts on a slow path.
    Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
@@ -30,8 +30,8 @@
   // Mint palette, swept around the ring
   const PALETTE = [
     [255, 255, 255], // white
-    [242, 65, 46],   // Mint red  #f2412e
-    [255, 138, 76],  // warm orange
+    [92, 92, 92],    // dark grey  (was Mint red)
+    [160, 160, 160], // mid grey   (was warm orange)
     [255, 255, 255], // back to white
   ];
 
