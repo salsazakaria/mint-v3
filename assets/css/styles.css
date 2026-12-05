@@ -220,15 +220,14 @@ details[open] .plus { transform: rotate(45deg); }
 }
 .agent-switch > * { grid-area: 1 / 1; justify-self: start; width: max-content; }
 .agent-trigger {
-  display: inline-flex; align-items: center; gap: 0.25rem;
-  height: 1.75rem; padding: 0 0.625rem 0 0.75rem; white-space: nowrap;
-  border-radius: 9999px; border: 1px solid #262626; background: #111;
-  color: #fff; cursor: pointer;
-  transition: opacity 260ms var(--ease-out), transform 420ms var(--ease-out), filter 320ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
+  display: inline-flex; align-items: center; gap: 0.2rem;
+  height: 1.75rem; padding: 0; white-space: nowrap;
+  color: #858585; cursor: pointer;
+  transition: opacity 260ms var(--ease-out), transform 420ms var(--ease-out), filter 320ms var(--ease-out), color 160ms ease;
 }
-.agent-trigger:hover { border-color: #333; background: #161616; }
-.agent-trigger:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.agent-chev { color: #858585; transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1); }
+.agent-trigger:hover { color: #fff; }
+.agent-trigger:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.agent-chev { color: currentColor; transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1); }
 
 /* desktop row (hidden on phones) */
 .agent-row { display: none; }

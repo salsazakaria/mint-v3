@@ -207,18 +207,16 @@
     heroIntro(vids[0], wrap.querySelector('[data-hero-dither]'));
   }
 
-  /* ---------- hero intro: live dither -> grayscale video -> colour ----------
+  /* ---------- hero intro: live dither -> black & white video ----------
      Timeline (seconds of the first film):
        0.0 - 1.6  video drawn as 1-bit ordered dither; pixel size eases 14px -> 3px
        1.2 - 2.4  dither layer dissolves (Bayer pattern) into the real video
-       0.0 - 4.0  video stays black & white
-       4.0 - 5.2  colour fades in
-     Runs once per page load. Reduced motion: no dither, plain colour video. */
+     The first film itself stays black & white throughout (CSS grayscale on
+     the <video>). Runs once per page load. Reduced motion: no dither. */
   function heroIntro(video, canvas) {
     const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
-    const setGray = (g) => { video.style.filter = g > 0.001 ? `grayscale(${g})` : ''; };
-    if (!canvas) { setGray(0); return; }
-    if (REDUCED) { canvas.remove(); setGray(0); return; }
+    if (!canvas) return;
+    if (REDUCED) { canvas.remove(); return; }
 
     const B8 = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
       3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map((v) => (v + 0.5) / 64);
@@ -230,9 +228,6 @@
     const frame = () => {
       if (done) return;
       const t = video.currentTime || 0;
-
-      // grayscale hold, then ease into colour
-      setGray(1 - ease((t - 4.0) / 1.2));
 
       // dither layer
       const fade = ease((t - 1.2) / 1.2);           // 0 = fully dithered, 1 = gone
@@ -262,20 +257,19 @@
         ctx.putImageData(img, 0, 0);
         canvas.classList.remove('bg-ink');
       }
-      if (fade >= 1 && t > 5.2) return finish();
+      if (fade >= 1 && t > 2.6) return finish();
       if (fade >= 1) canvas.style.opacity = '0';
       requestAnimationFrame(frame);
     };
-    const finish = () => { done = true; setGray(0); canvas.remove(); };
+    const finish = () => { done = true; canvas.remove(); };
 
     // backup driven by the video clock: requestAnimationFrame is throttled in
     // background tabs, timeupdate still fires, so the intro always completes
     video.addEventListener('timeupdate', () => {
       if (done) return;
       const t = video.currentTime;
-      setGray(1 - ease((t - 4.0) / 1.2));
       if (t > 2.4) canvas.style.opacity = '0';
-      if (t > 5.2) finish();
+      if (t > 2.6) finish();
     });
 
     // if the first film is skipped (progress bar), end the intro cleanly

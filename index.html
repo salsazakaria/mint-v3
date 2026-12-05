@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=465870" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=465870" />
-  <script src="assets/js/dither.js?v=465870" defer></script>
-  <script src="assets/js/main.js?v=465870" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=466120" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=466120" />
+  <script src="assets/js/dither.js?v=466120" defer></script>
+  <script src="assets/js/main.js?v=466120" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -37,7 +37,7 @@
   <div data-agentbar class="relative z-[55] border-b border-line bg-ink">
     <div class="mx-auto flex h-10 max-w-[1376px] items-center justify-center px-6 text-[13px] md:px-12">
       <span class="dot-live mr-2.5 inline-block size-1.5 shrink-0 rounded-full bg-mint text-mint"></span>
-      <span class="mr-1.5 text-muted">Add Mint to</span>
+      <span class="mr-1.5 text-white">Add Mint to</span>
       <div data-agents class="agent-switch">
         <button type="button" data-agents-trigger class="agent-trigger" aria-expanded="false" aria-controls="agent-row agent-menu">
           <span>your agent</span>
@@ -180,7 +180,7 @@
              The frame is 16:9 to match the 1920x1080 sources, so nothing is cropped. -->
         <div class="relative overflow-hidden border border-line bg-panel lg:col-span-8">
           <div class="relative aspect-video" data-hero-videos>
-            <!-- first film starts in black & white; main.js eases it to colour after 4s -->
+            <!-- first film plays fully in black & white -->
             <video data-hero-video class="absolute inset-0 size-full object-cover transition-opacity duration-700" style="filter: grayscale(1)"
               src="assets/video/hero-01.mp4" poster="assets/video/hero-01-poster.jpg"
               muted playsinline autoplay preload="auto" aria-label="AirPods models made with Mint, assembling and exploding into parts"></video>
