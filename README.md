@@ -165,10 +165,18 @@ Every agent in the top "Add Mint to" bar (row and phone menu) and every footer a
 and shows a small tooltip by the item: "Setup prompt copied / Paste it into Name to connect Mint."
 Claude opens `CLAUDE_URL` (its connector dialog) and says so instead.
 
+## Sign-in dialog (`#signin`)
+
+Every "Sign in" button has `data-signin` and opens a native `<dialog>` with mint.gg's sign-in
+content: Mint mark, "Welcome to Mint", Continue with Google, or, email + Continue. Escape, the ×
+and a click on the backdrop close it; focus returns to the button. A faint pixel field sits behind
+the top of the card. Email is checked for a valid format; nothing is sent yet (see TODO).
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
 - **Images.** The free-model thumbnails (the 12 newest on mint.gg, linked to their pages; refresh them as the library grows) load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
 - **Mock UI copy.** The hero prompt card, file card, scene outline, bounds table and agent terminal are illustrative. Check the numbers (file size, part counts, 0.240 m sphere) and the tool name `mint.create_model` against the real product, or keep them generic.
+- **Sign in.** Wire the dialog's Continue with Google to Mint's OAuth start and the email form to Mint's sign-in endpoint (`initSignin` in main.js).
 - **Language links.** Point the footer language menu at localized versions of this page once they exist.
 - **OG image.** Add `og:image` once there's a share card.

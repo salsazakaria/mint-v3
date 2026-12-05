@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490738" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=490738" />
-  <script src="assets/js/dither.js?v=490738" defer></script>
-  <script src="assets/js/dot-icons.js?v=490738" defer></script>
-  <script src="assets/js/ring-field.js?v=490738" defer></script>
-  <script src="assets/js/topo-field.js?v=490738" defer></script>
-  <script src="assets/js/glow-field.js?v=490738" defer></script>
-  <script src="assets/js/m-field.js?v=490738" defer></script>
-  <script src="assets/js/pixel-field.js?v=490738" defer></script>
-  <script src="assets/js/main.js?v=490738" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=490899" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=490899" />
+  <script src="assets/js/dither.js?v=490899" defer></script>
+  <script src="assets/js/dot-icons.js?v=490899" defer></script>
+  <script src="assets/js/ring-field.js?v=490899" defer></script>
+  <script src="assets/js/topo-field.js?v=490899" defer></script>
+  <script src="assets/js/glow-field.js?v=490899" defer></script>
+  <script src="assets/js/m-field.js?v=490899" defer></script>
+  <script src="assets/js/pixel-field.js?v=490899" defer></script>
+  <script src="assets/js/main.js?v=490899" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -113,7 +113,7 @@
       </ul>
 
       <div class="flex items-center gap-2">
-        <a href="#" class="btn btn-primary hidden md:inline-flex">Sign in</a>
+        <button type="button" class="btn btn-primary hidden md:inline-flex" data-signin aria-haspopup="dialog">Sign in</button>
         <!-- mobile: sidebar toggle (Polar-style), opens the drawer from the right -->
         <button data-menu-btn type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
           class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70 md:hidden">
@@ -154,7 +154,7 @@
         <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://docs.mint.gg">Docs</a></li>
       </ul>
       <div class="menu-item mt-10">
-        <a href="#" class="btn btn-primary">Sign in</a>
+        <button type="button" class="btn btn-primary" data-signin aria-haspopup="dialog">Sign in</button>
       </div>
     </nav>
   </aside>
@@ -722,6 +722,47 @@
   <!-- =====================================================================
        Footer
        ===================================================================== -->
+  <!-- =====================================================================
+       Sign in (content as on mint.gg). Native <dialog>: Escape closes,
+       focus is trapped, the page behind is inert. TODO: wire Google + email to Mint auth.
+       ===================================================================== -->
+  <dialog id="signin" class="signin" aria-labelledby="signin-title">
+    <div class="signin-card relative w-[min(420px,calc(100vw-32px))] overflow-hidden rounded-[12px] border border-line-strong bg-panel">
+      <div data-pixel-field data-cell="8" data-radius="120" data-red="0.4" data-accent="110,110,110" data-strength="0.4" class="signin-field pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <button type="button" class="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-raised hover:text-white" data-signin-close aria-label="Close">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+
+      <div class="relative p-8 pt-10">
+        <span class="grid size-12 place-items-center rounded-[12px] bg-mint shadow-[0_12px_32px_-12px_rgba(242,65,46,0.7)]"><img src="assets/img/logo-m.svg" alt="" class="h-[18px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+        <h2 id="signin-title" class="mt-7 text-[28px] font-normal leading-tight text-white">Welcome to Mint</h2>
+        <p class="mt-2 text-[15px] text-muted">Sign in or create an account to get started.</p>
+
+        <button type="button" class="btn btn-secondary mt-8 h-11 w-full justify-center gap-2.5" data-signin-google>
+          <svg viewBox="0 0 18 18" class="size-[18px]" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="my-6 flex items-center gap-3 text-[12px] text-dim" aria-hidden="true">
+          <span class="h-px flex-1 bg-line"></span>or<span class="h-px flex-1 bg-line"></span>
+        </div>
+
+        <form data-signin-form novalidate>
+          <label for="signin-email" class="text-[14px] text-white">Email address</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="Enter your email address"
+            class="mt-2 h-11 w-full rounded-lg border border-line-strong bg-ink px-3.5 text-[15px] text-white placeholder:text-dim outline-none transition-colors focus:border-[#5c5c5c]" />
+          <p class="mt-2 hidden text-[13px] text-[#ff8a7a]" data-signin-error role="alert">Enter a valid email address.</p>
+          <button type="submit" class="btn btn-primary mt-4 h-11 w-full justify-center">
+            Continue
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-[12px] text-dim">New accounts get 5,000 free Credits, once per email address.</p>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="relative isolate overflow-hidden border-t border-line">
     <!-- cursor-reactive pixel grid (mint.gg v2 hero, assets/js/pixel-field.js): small cells, B&W, subtle -->
     <div data-pixel-field data-cell="8" data-radius="150" data-red="0.4" data-accent="110,110,110" data-strength="0.5" class="footer-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>

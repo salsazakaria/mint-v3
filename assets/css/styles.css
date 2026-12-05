@@ -471,3 +471,17 @@ details[open] .plus { transform: rotate(45deg); }
   .faq-scroll { height: calc(100svh + 6 * 34svh); }
   .faq-stage { position: sticky; top: 72px; height: calc(100svh - 72px); display: flex; align-items: flex-start; padding-top: max(48px, 11svh); }   /* top-aligned so the list doesn't shift as answers change */
 }
+
+/* ---------- sign-in dialog ---------- */
+.signin { margin: auto; padding: 0; border: 0; background: transparent; color: inherit; max-width: none; max-height: none; overflow: visible; }
+.signin::backdrop { background: rgb(0 0 0 / 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.signin[open] .signin-card { animation: signin-in 260ms var(--ease-out); }
+.signin[open]::backdrop { animation: signin-fade 200ms ease-out; }
+.signin.is-closing .signin-card { animation: signin-out 160ms ease-in forwards; }
+.signin.is-closing::backdrop { animation: signin-fade 160ms ease-in reverse forwards; }
+@keyframes signin-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes signin-out { to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes signin-fade { from { opacity: 0; } }
+.signin-field { -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%); mask-image: linear-gradient(to bottom, #000, transparent 70%); }
+html:has(.signin[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .signin-card, .signin::backdrop { animation: none !important; } }

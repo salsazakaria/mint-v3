@@ -486,6 +486,53 @@
     });
   }
 
+  /* ---------- sign-in dialog ----------
+     [data-signin] opens #signin. Close: × button, Escape (native), or a click on
+     the backdrop. Google and email are placeholders for Mint's auth.
+     TODO: point Google at Mint's OAuth start URL and post the email to Mint's sign-in endpoint. */
+  function initSignin() {
+    const dlg = document.getElementById('signin');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const form = dlg.querySelector('[data-signin-form]');
+    const email = dlg.querySelector('#signin-email');
+    const err = dlg.querySelector('[data-signin-error]');
+    let opener = null;
+
+    const open = (from) => {
+      opener = from;
+      // opened from the phone drawer: close the drawer first, return focus to the menu button later
+      if (document.documentElement.classList.contains('menu-open')) {
+        const c = document.querySelector('[data-menu-close]'); if (c) c.click();
+        opener = document.querySelector('[data-menu-btn]') || from;
+      }
+      dlg.classList.remove('is-closing');
+      dlg.showModal();
+      setTimeout(() => email.focus({ preventScroll: true }), 60);
+    };
+    const close = () => {
+      if (!dlg.open) return;
+      if (REDUCED) { dlg.close(); return; }
+      dlg.classList.add('is-closing');
+      setTimeout(() => { dlg.classList.remove('is-closing'); dlg.close(); }, 160);
+    };
+    dlg.addEventListener('close', () => { err.classList.add('hidden'); if (opener) opener.focus({ preventScroll: true }); });
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });          // Escape: animate out
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });       // backdrop
+    dlg.querySelector('[data-signin-close]').addEventListener('click', close);
+
+    document.querySelectorAll('[data-signin]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b); }));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      err.classList.toggle('hidden', ok);
+      email.setAttribute('aria-invalid', String(!ok));
+      if (!ok) { email.focus(); return; }
+      // TODO: send the email to Mint's sign-in flow.
+    });
+    email.addEventListener('input', () => { err.classList.add('hidden'); email.removeAttribute('aria-invalid'); });
+  }
+
   /* ---------- FAQ: scroll opens one question at a time (desktop) ----------
      The section is several screens tall with a pinned panel; progress through it
      picks the open question. Clicking a question scrolls to its slot. Phones and
@@ -597,6 +644,7 @@
     initLangMenu();
     initAgentSetup();
     initFaqScroll();
+    initSignin();
     initAgentBar();
     initAgentSlot();
     initYear();
