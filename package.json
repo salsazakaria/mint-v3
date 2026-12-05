@@ -2,7 +2,7 @@
   "name": "mint-v3",
   "version": "0.1.0",
   "private": true,
-  "description": "Mint (mint.gg) marketing site — static HTML, Tailwind v4, vanilla JS dither engine",
+  "description": "Mint (mint.gg) landing page — static HTML, Tailwind v4, vanilla JS canvas effects",
   "scripts": {
     "build:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --minify",
     "watch:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/tailwind.build.css --watch",

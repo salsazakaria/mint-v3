@@ -1,0 +1,27 @@
+# Notes for coding agents
+
+Read `README.md` first: it has the page map (section → markup hook → script), the design tokens and the launch TODOs.
+
+## Stack and workflow
+
+- Static site: `index.html` + Tailwind v4 + vanilla JS. No framework, no bundler, no runtime dependencies.
+- Tailwind classes are compiled from `assets/css/tailwind.css` into the committed `assets/css/tailwind.build.css`. After adding or changing classes in `index.html` or `assets/js/`, run `npm run build:css` and commit the output.
+- After changing any CSS or JS, bump the `?v=` query on every `<link>`/`<script>` in `index.html`:
+  `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html`
+- Netlify deploys `main` as-is (`netlify.toml`: publish `.`, no build).
+- Test over HTTP (`npm run dev`), not `file://`: the video dither intros read pixels from the video and skip on `file://`.
+
+## Conventions
+
+- **Hooks:** JS finds elements by `data-*` attributes, never by Tailwind classes. Each `init*` in `main.js` and each standalone script exits quietly if its hook is missing. Keep it that way.
+- **One file per canvas effect:** `ring-field`, `topo-field`, `glow-field`, `m-field`, `pixel-field`, `dot-icons`, `dither`. Each has a header comment listing its attributes. Every effect pauses off-screen (IntersectionObserver), resizes with ResizeObserver, and respects `prefers-reduced-motion` (a still frame or nothing).
+- **Palette is black & white.** Particles and pixels use white `#ffffff`/`#f0f0f0`, light grey `#d9d9d9` and grey `#646464`. Mint red `#f2412e` is reserved for the logo mark and the live dot in the agent bar. Don't reintroduce red into the effects.
+- **Type:** headlines are two-tone (white line, then `text-muted`), `font-normal`, `letter-spacing: -0.04em` (set globally for h1–h3).
+- **Containers:** `mx-auto max-w-[1376px] px-6 md:px-12`. Media gets `rounded-[7.6px] border border-[#181818]`.
+- **Buttons:** `.btn.btn-primary` / `.btn.btn-secondary` live in `@layer components` so utilities (e.g. `hidden md:inline-flex`) override them.
+- **Copy** in the FAQ, sign-in dialog, credit numbers and library is taken from mint.gg. Change it there first, or keep the two in sync.
+- **Videos:** muted, `playsinline`, H.264 `yuv420p` + `faststart`, with a poster JPG. Black & white clips have the grayscale baked in with ffmpeg (commands in README).
+
+## Placeholders still to wire (search for `TODO`)
+
+`CLAUDE_URL` and `AGENT_PROMPT` (main.js), the auth calls in `initSignin` (main.js), and the `href="#"` links listed in README → "Before launch".

@@ -11,7 +11,7 @@
        <div data-m-field-quiet>…</div>       ← optional: pixels behind it are dimmed
      </div>
 
-   The M is the 5 × 4 block grid from assets/img/logo.svg.
+   The M is the 5 × 4 block grid of the Mint logo (assets/img/logo-m.svg).
    On touch screens the mark forms on its own when the panel is in view.
    With reduced motion the mark is drawn once, fully formed.
    ========================================================================= */
@@ -23,7 +23,7 @@
 
   // Colours
   const GREY  = [110, 110, 110];   // loose pixels
-  const MINT  = [100, 100, 100];   // formed mark, grey half (same grey as the feature icons)
+  const DARK  = [100, 100, 100];   // formed mark, grey half (same grey as the feature icons)
   const WHITE = [240, 240, 240];   // formed mark, white half
   const AMBIENT = [92, 92, 92];    // background field
 
@@ -60,13 +60,13 @@
     let presence = 0;                       // eases 0→1 while the cursor is in the panel
     let inView = false, raf = 0, last = 0, t = 0;
 
-    // fill styles for each formation level, per colour family
-    const styles = { mint: [], white: [] };
+    // fill styles for each formation level, per colour family (grey / white)
+    const styles = { grey: [], white: [] };
     for (let i = 0; i < BUCKETS; i++) {
       const f = i / (BUCKETS - 1);
       const a = 0.16 + 0.8 * f;
-      const m = mix(GREY, MINT, f), w = mix(GREY, WHITE, f);
-      styles.mint.push(`rgba(${m[0] | 0},${m[1] | 0},${m[2] | 0},${a.toFixed(3)})`);
+      const m = mix(GREY, DARK, f), w = mix(GREY, WHITE, f);
+      styles.grey.push(`rgba(${m[0] | 0},${m[1] | 0},${m[2] | 0},${a.toFixed(3)})`);
       styles.white.push(`rgba(${w[0] | 0},${w[1] | 0},${w[2] | 0},${a.toFixed(3)})`);
     }
 
@@ -217,8 +217,8 @@
     }
 
     // batched draw: one fillStyle per formation level
-    const batches = { mint: [], white: [] };
-    for (let i = 0; i < BUCKETS; i++) { batches.mint.push([]); batches.white.push([]); }
+    const batches = { grey: [], white: [] };
+    for (let i = 0; i < BUCKETS; i++) { batches.grey.push([]); batches.white.push([]); }
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
@@ -229,15 +229,15 @@
         ctx.fillRect(Math.round(a.x), Math.round(a.y), px, px);
       }
 
-      for (let i = 0; i < BUCKETS; i++) { batches.mint[i].length = 0; batches.white[i].length = 0; }
+      for (let i = 0; i < BUCKETS; i++) { batches.grey[i].length = 0; batches.white[i].length = 0; }
       for (const p of parts) {
         let f = p.f;
         if (f > 0.9) f -= 0.12 * (0.5 + 0.5 * Math.sin(t * 1.6 + p.ph));   // gentle shimmer once formed
         f *= p.kind === 2 ? 0.75 : 1;                                      // fill quieter than outline
         const b = Math.min(BUCKETS - 1, Math.max(0, Math.round(f * p.dq * (BUCKETS - 1))));
-        (p.white ? batches.white : batches.mint)[b].push(p);
+        (p.white ? batches.white : batches.grey)[b].push(p);
       }
-      for (const fam of ['mint', 'white']) {
+      for (const fam of ['grey', 'white']) {
         for (let i = 0; i < BUCKETS; i++) {
           const list = batches[fam][i];
           if (!list.length) continue;

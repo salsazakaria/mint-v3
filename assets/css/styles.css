@@ -85,10 +85,6 @@ canvas[data-dither] {
   .btn-secondary { background: #141414; color: #fff; border: 1px solid #262626; }
   .btn-secondary:hover { background: #1c1c1c; border-color: #333; }
 
-  .btn-ghost { color: #fff; padding: 0 0.25rem; height: auto; }
-  .btn-ghost:hover { opacity: 0.7; }
-
-  .btn-sm { height: 2rem; padding: 0 0.875rem; font-size: 0.8125rem; }
 }
 
 /* ---------- link with animated arrow ---------- */
@@ -158,13 +154,6 @@ canvas[data-dither] {
 .photo-dither:hover img { filter: none; transform: scale(1.035); }
 .photo-dither:hover::after { opacity: 0; }
 
-/* ---------- marquee ---------- */
-.marquee { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee-track { animation: marquee 80s linear infinite; }  /* large 16:9 frames: slower so the pace stays the same */
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-
 /* ---------- horizontal card rail ---------- */
 .rail { scrollbar-width: none; scroll-snap-type: x mandatory; overflow-y: hidden; overscroll-behavior-x: contain; }  /* x only: the wheel always scrolls the page */
 .rail::-webkit-scrollbar { display: none; }
@@ -184,16 +173,10 @@ canvas[data-dither] {
 }
 @keyframes ping { 0% { transform: scale(0.6); opacity: 0.8; } 100% { transform: scale(1.8); opacity: 0; } }
 
-/* ---------- dimension lines (True to scale) ---------- */
-.dim { stroke: #5a5a5a; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-.dim-draw { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.6s var(--ease-out); }
-.is-in .dim-draw { stroke-dashoffset: 0; }
 
 /* ---------- FAQ / details ---------- */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details[open] .plus { transform: rotate(45deg); }
-.plus { transition: transform 250ms var(--ease-out); }
 
 /* ---------- mobile drawer ---------- */
 .menu-overlay { opacity: 0; pointer-events: none; transition: opacity 400ms var(--ease-out); }

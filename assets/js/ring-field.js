@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mint — cursor ring field (hero background)
+   Mint — cursor ring field ("Connect to your [agent]" section, sign-in popup)
    --------------------------------------------------------------------------
    Inspired by the particle ring on antigravity.google, rebuilt from scratch
    for Mint in plain Canvas 2D:

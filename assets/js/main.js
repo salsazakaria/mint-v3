@@ -1,10 +1,26 @@
 /* ==========================================================================
-   Mint — page interactions
-   - scroll reveals ([data-reveal], stagger with data-reveal-delay)
-   - mobile menu
-   - horizontal card rail arrows
-   - agent terminal playback
-   - copy-to-clipboard buttons ([data-copy])
+   Mint — page interactions (vanilla JS, no dependencies)
+   Each init* function below is self-contained and looks up its own
+   data-* hooks; if a hook isn't on the page it simply does nothing.
+
+     initReveal       scroll reveals ([data-reveal], data-reveal-delay)
+     initNav          phone drawer ([data-menu-btn]) + header border on scroll
+     initRails        arrows for the horizontal feature-card rail ([data-rail])
+     initTerminal     agent terminal playback in the bento ([data-terminal])
+     initCounters     count-up numbers ([data-count])
+     initHeroVideos   hero film playlist, progress segments, next arrow
+     heroIntro        live Bayer-dither intro over a video (hero + clips)
+     initDitherClips  bento / benchmark clips: play in view, dither intro
+     initBenchList    benchmark ranking row synced to the film
+     initLangMenu     footer language menu
+     initAgentBar     top "Add Mint to [your agent]" bar
+     initAgentSlot    "Connect to your [agent]" scroll section
+     initAgentSetup   click an agent: copy setup prompt + tooltip
+     initFaqScroll    FAQ opens one question at a time as you scroll (desktop)
+     initSignin       sign-in dialog
+
+   Placeholders to replace before launch: CLAUDE_URL, AGENT_PROMPT (below),
+   and the auth calls in initSignin.
    ========================================================================== */
 (function () {
   'use strict';
@@ -110,25 +126,6 @@
     };
     const io = new IntersectionObserver((e) => e[0].isIntersecting && play(), { threshold: 0.35 });
     io.observe(term);
-  }
-
-  /* ---------- copy buttons ---------- */
-  function initCopy() {
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const target = document.querySelector(btn.getAttribute('data-copy'));
-        const text = target ? target.innerText.trim() : btn.getAttribute('data-copy-text') || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const label = btn.querySelector('[data-copy-label]');
-          if (label) {
-            const prev = label.textContent;
-            label.textContent = 'Copied';
-            setTimeout(() => (label.textContent = prev), 1400);
-          }
-        } catch (_) { /* clipboard unavailable — ignore */ }
-      });
-    });
   }
 
   /* ---------- live counter (credits / models) ---------- */
@@ -626,17 +623,11 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.remove('is-on'); });
   }
 
-  /* ---------- year ---------- */
-  function initYear() {
-    document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initNav();
     initRails();
     initTerminal();
-    initCopy();
     initCounters();
     initHeroVideos();
     initDitherClips();
@@ -647,6 +638,5 @@
     initSignin();
     initAgentBar();
     initAgentSlot();
-    initYear();
   });
 })();
