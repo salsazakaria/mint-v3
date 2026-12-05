@@ -123,7 +123,9 @@ Touch screens get a drifting brush; reduced motion shows a still, clean mesh.
 black & white baked in, no audio). Any `[data-dither-clip]` wrapper (a `<video>` + `<canvas>`)
 starts when it scrolls into view (02 scale and 03 parts both use one) and opens with a quick dither intro (`initDitherClips` in
 main.js, reusing the hero intro). Re-cut:
-03 Separate parts plays `assets/video/parts.mp4` (0:02–0:06 of its source, same settings).
+03 Separate parts plays `assets/video/parts.mp4`: the HomePod (0:02–0:06 of its source) then the drone
+(0:05–0:11 of its source), joined with a 0.4 s crossfade, 9.6 s loop, black & white:
+`ffmpeg -ss 2 -to 6 -i homepod.mp4 -ss 5 -to 11 -i drone.mp4 -an -filter_complex "[0:v]scale=1280:-2,fps=30,format=yuv420p,setpts=PTS-STARTPTS[a];[1:v]scale=1280:-2,fps=30,format=yuv420p,setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=0.4:offset=3.6,hue=s=0[v]" -map "[v]" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/parts.mp4`
 `ffmpeg -ss 3.52 -to 7 -i source.mp4 -an -vf "scale=1280:-2,hue=s=0,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/scale.mp4`
 
 ## Before launch (TODO)
