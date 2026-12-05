@@ -485,3 +485,5 @@ details[open] .plus { transform: rotate(45deg); }
 .signin-field { -webkit-mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35) 100%); mask-image: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.35) 100%); }   /* quieter behind the form fields */
 html:has(.signin[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .signin-card, .signin::backdrop { animation: none !important; } }
+/* no cursor on touch screens, so the popup's ring field stays hidden there */
+@media (hover: none) { .signin-field { display: none; } }
