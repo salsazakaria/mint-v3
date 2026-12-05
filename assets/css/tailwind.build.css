@@ -1033,10 +1033,6 @@
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
-    .md\:text-4xl {
-      font-size: var(--text-4xl);
-      line-height: var(--tw-leading, var(--text-4xl--line-height));
-    }
     .md\:text-5xl {
       font-size: var(--text-5xl);
       line-height: var(--tw-leading, var(--text-5xl--line-height));
@@ -1051,6 +1047,9 @@
     }
     .md\:text-\[12\.5px\] {
       font-size: 12.5px;
+    }
+    .md\:text-\[42px\] {
+      font-size: 42px;
     }
     .md\:leading-8 {
       --tw-leading: calc(var(--spacing) * 8);

@@ -270,13 +270,11 @@ details[open] .plus { transform: rotate(45deg); }
   .agent-switch, .agent-trigger, .agent-item, .agent-menu, .agent-mitem, .agent-chev { transition: none !important; }
 }
 
-/* ---------- cursor swarm (hero, top-right) ----------
-   Soft edges so pixels fade out instead of being clipped at the area's border. */
-.swarm-mask {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
-  mask-composite: intersect;
+/* ---------- cursor glow (hero, top-right) ----------
+   Covers the whole hero; only the top edge fades so the glow never meets the header in a hard line. */
+.glow-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 120px);
+  mask-image: linear-gradient(to bottom, transparent, #000 120px);
 }
 
 /* ---------- M field (closing CTA) ----------

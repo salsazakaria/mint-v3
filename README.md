@@ -25,7 +25,7 @@ assets/js/dither.js           dither engine + all scenes
 assets/js/dot-icons.js        feature-card icons: square-pixel diagrams (straight lines = gapped pixels, 45° = corner-touching stairs, light/grey alternating), slow subtle motion
 assets/js/ring-field.js       'Connect to your [agent]' background: a ring of small rectangles that follows the cursor (inspired by antigravity.google)
 assets/js/topo-field.js       bento 01: torus wireframe that snaps from raw scan to clean quad loops under the cursor
-assets/js/swarm-field.js      hero: tiny pixels swarm around the cursor in the open space top-right (desktop)
+assets/js/glow-field.js       hero: soft light-grey glow follows the cursor in the open space top-right (desktop)
 assets/js/m-field.js          closing CTA: tiny pixels that swarm into the Mint M as the cursor nears
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
 assets/img/                   logo mark + favicon
