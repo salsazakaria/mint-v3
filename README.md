@@ -143,7 +143,7 @@ always-on ring centred on the agent name.
 
 ## Before launch (TODO)
 
-- **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
-- **Images.** The free-model thumbnails load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
+- **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
+- **Images.** The free-model thumbnails (the 12 newest on mint.gg, linked to their pages; refresh them as the library grows) load from `https://mint.gg/...`. Copy them into `assets/img/` (or keep them on the same origin). Same-origin images also let you switch the CSS photo treatment (`.photo-dither`) to true canvas dithering.
 - **Mock UI copy.** The hero prompt card, file card, scene outline, bounds table and agent terminal are illustrative. Check the numbers (file size, part counts, 0.240 m sphere) and the tool name `mint.create_model` against the real product, or keep them generic.
 - **OG image.** Add `og:image` once there's a share card.
