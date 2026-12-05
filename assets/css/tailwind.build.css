@@ -611,6 +611,9 @@
   .rounded {
     border-radius: 0.25rem;
   }
+  .rounded-\[7\.6px\] {
+    border-radius: 7.6px;
+  }
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
@@ -644,6 +647,9 @@
   .border-l {
     border-left-style: var(--tw-border-style);
     border-left-width: 1px;
+  }
+  .border-\[\#181818\] {
+    border-color: #181818;
   }
   .border-line {
     border-color: var(--color-line);
