@@ -370,7 +370,7 @@ details[open] .plus { transform: rotate(45deg); }
    the card to the corners as they fade in. */
 .kind-card { position: relative; }
 .kind-card::after {
-  --c: #f2412e;              /* bracket colour (Mint red) */
+  --c: #ffffff;              /* bracket colour (white) */
   --l: 22px;                 /* arm length */
   --w: 2px;                  /* stroke */
   content: '';
