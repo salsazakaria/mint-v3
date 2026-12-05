@@ -12,7 +12,7 @@
    Desktop with a mouse only (≥1024px). Off with reduced motion.
    ========================================================================= */
 (() => {
-  const COUNT = 170;
+  const COUNT = 90;
   const OPACITY = 0.78;
   const WHITE = '240,240,240';
   const GREY = '100,100,100';
