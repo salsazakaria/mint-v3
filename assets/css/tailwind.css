@@ -5,10 +5,10 @@
 @source "../js";
 
 @theme {
-  --color-ink: #000000;
-  --color-panel: #070707;
-  --color-raised: #0e0e0e;
-  --color-line: #1f1f1f;
+  --color-ink: #090909;
+  --color-panel: #0d0d0d;
+  --color-raised: #111111;
+  --color-line: #212121;
   --color-line-strong: #2a2a2a;
   --color-muted: #858585;
   --color-dim: #5c5c5c;

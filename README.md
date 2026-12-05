@@ -1,6 +1,6 @@
 # Mint — site v3
 
-A rebuild of the mint.gg landing page in a Polar-inspired system: black canvas, Geist at regular weight, white headline + gray continuation line, white pill buttons, 1px `#1f1f1f` hairlines, numbered feature sections. Polar's monochrome photography and line art are replaced by one visual language: **1-bit ordered dither**, drawn live in `<canvas>`.
+A rebuild of the mint.gg landing page in a Polar-inspired system: near-black `#090909` canvas, Geist at regular weight, white headline + gray continuation line, white pill buttons, 1px `#1f1f1f` hairlines, numbered feature sections. Polar's monochrome photography and line art are replaced by one visual language: **1-bit ordered dither**, drawn live in `<canvas>`.
 
 Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies.
 
@@ -30,9 +30,9 @@ assets/img/                   logo mark + favicon
 
 | Token | Value | Use |
 |---|---|---|
-| `ink` | `#000000` | page background |
-| `panel` / `raised` | `#070707` / `#0e0e0e` | visual panels, hover fills |
-| `line` / `line-strong` | `#1f1f1f` / `#2a2a2a` | hairlines, borders |
+| `ink` | `#090909` | page background (Polar's) |
+| `panel` / `raised` | `#0d0d0d` / `#111111` | visual panels, hover fills |
+| `line` / `line-strong` | `#212121` / `#2a2a2a` | hairlines, borders |
 | `white` | `#ffffff` | headlines, primary text |
 | `muted` | `#858585` | continuation lines, body |
 | `dim` | `#5c5c5c` | numbers, meta, labels |

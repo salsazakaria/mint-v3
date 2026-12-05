@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --color-ink: #000000;
-  --color-line: #1f1f1f;
+  --color-ink: #090909;
+  --color-line: #212121;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -96,7 +96,7 @@ canvas[data-dither] {
 
 /* ---------- nav ---------- */
 .nav-blur {
-  background: color-mix(in oklab, #000 72%, transparent);
+  background: color-mix(in oklab, #090909 72%, transparent);
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
 }
