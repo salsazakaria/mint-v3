@@ -364,12 +364,13 @@ details[open] .plus { transform: rotate(45deg); }
 /* ---------- feature-card icons (ring-field style, canvas) ---------- */
 .dot-icon { display: block; }
 
-/* ---------- feature cards: corner brackets on hover (Polar-style) ----------
+/* ---------- corner brackets on hover (Polar-style) ----------
+   Used by the feature cards (.kind-card) and the "Built for you" grid (.corner-card).
    Four L-shaped brackets sit on the card's corners, drawn with one pseudo
    element and eight gradient strokes. They glide out from slightly inside
    the card to the corners as they fade in. */
-.kind-card { position: relative; }
-.kind-card::after {
+.kind-card, .corner-card { position: relative; }
+.kind-card::after, .corner-card::after {
   --c: #ffffff;              /* bracket colour (white) */
   --l: 22px;                 /* arm length */
   --w: 2px;                  /* stroke */
@@ -390,6 +391,8 @@ details[open] .plus { transform: rotate(45deg); }
   transition: inset 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms var(--ease-out);
 }
 .kind-card:hover::after,
-.kind-card:focus-visible::after { inset: 0 -1px; opacity: 1; }   /* -1px: brackets sit on the hairlines */
+.kind-card:focus-visible::after,
+.corner-card:hover::after { inset: 0 -1px; opacity: 1; }
+.corner-card:hover { z-index: 1; }   /* keep the brackets above the neighbouring cells */   /* -1px: brackets sit on the hairlines */
 .kind-card:focus-visible { outline: none; }
-@media (prefers-reduced-motion: reduce) { .kind-card::after { transition: opacity 150ms linear; } }
+@media (prefers-reduced-motion: reduce) { .kind-card::after, .corner-card::after { transition: opacity 150ms linear; } }
