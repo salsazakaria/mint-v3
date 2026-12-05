@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472051" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=472051" />
-  <script src="assets/js/dither.js?v=472051" defer></script>
-  <script src="assets/js/ring-field.js?v=472051" defer></script>
-  <script src="assets/js/pixel-field.js?v=472051" defer></script>
-  <script src="assets/js/main.js?v=472051" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472284" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=472284" />
+  <script src="assets/js/dither.js?v=472284" defer></script>
+  <script src="assets/js/ring-field.js?v=472284" defer></script>
+  <script src="assets/js/pixel-field.js?v=472284" defer></script>
+  <script src="assets/js/main.js?v=472284" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -220,23 +220,26 @@
     </section>
 
     <!-- =====================================================================
-         Connect your agent
-         One sentence: "Connect your" + every supported agent in grey. Hovering
-         (or tapping) a name lights it up and reveals its action beside it:
-         "Add to Claude" for Claude, "Copy setup prompt" for the rest.
-         The hero's cursor ring runs behind it (desktop only).
+         Connect your agent (scroll-driven)
+         The section is tall; its content is sticky and centred in the viewport.
+         As the visitor scrolls through it, the agents appear one by one in
+         reading order. Hover / tap a name for its action ("Add to Claude" /
+         "Copy setup prompt"). The hero's cursor ring runs behind it (desktop).
+         Reduced motion: everything is shown at once, no tall scroll.
          TODO: real Claude connector URL + per-agent setup prompts (main.js: AGENT_PROMPT).
          ===================================================================== -->
-    <section class="relative isolate mt-28 md:mt-40">
-      <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 md:block" aria-hidden="true"></div>
-      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-36">
-        <p class="agents-sentence max-w-[1000px] text-3xl font-normal leading-[1.25] tracking-[-0.02em] text-white md:text-[40px]" data-reveal data-agents-sentence>
-          Connect your <span class="agent-list"><span class="agent-name" tabindex="0">Claude<a href="#" class="agent-cta" data-agent-cta>Add to Claude</a></span>, <span class="agent-name" tabindex="0">Claude Code<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Claude Code"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">ChatGPT<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="ChatGPT"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Codex<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Codex"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Cursor<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Cursor"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Gemini<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Gemini"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Devin<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Devin"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Grok Bot<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Grok Bot"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Nebula<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Nebula"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Instinct<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Instinct"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">OpenClaw<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="OpenClaw"><span data-label>Copy setup prompt</span></button></span> or any MCP&#8209;ready agent</span>.
-        </p>
-        <a href="https://docs.mint.gg/integrations/mcp" class="link-arrow mt-10 text-sm" data-reveal data-reveal-delay="120">
-          <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
-          Read the setup guide
-        </a>
+    <section class="agents-scroll relative mt-16 md:mt-24" data-agents-scroll>
+      <div class="sticky top-0 isolate flex h-[100svh] items-center overflow-hidden pt-[73px]">
+        <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 md:block" aria-hidden="true"></div>
+        <div class="mx-auto w-full max-w-[1376px] px-6 text-center md:px-12">
+          <p class="agents-sentence mx-auto max-w-[1040px] text-[32px] font-normal leading-[1.25] tracking-[-0.02em] text-white md:text-5xl md:leading-[1.2]" data-agents-sentence>
+            Connect your <span class="agent-list"><span class="agent-step" data-step><span class="agent-name" tabindex="0">Claude<a href="#" class="agent-cta" data-agent-cta>Add to Claude</a></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Claude Code<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Claude Code"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">ChatGPT<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="ChatGPT"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Codex<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Codex"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Cursor<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Cursor"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Gemini<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Gemini"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Devin<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Devin"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Grok Bot<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Grok Bot"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Nebula<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Nebula"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">Instinct<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Instinct"><span data-label>Copy setup prompt</span></button></span>,</span> <span class="agent-step" data-step><span class="agent-name" tabindex="0">OpenClaw<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="OpenClaw"><span data-label>Copy setup prompt</span></button></span></span> <span class="agent-step whitespace-normal" data-step>or any MCP&#8209;ready agent<span class="text-white">.</span></span></span>
+          </p>
+          <a href="https://docs.mint.gg/integrations/mcp" class="agents-guide link-arrow mt-12 text-sm" data-agents-guide>
+            <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
+            Read the setup guide
+          </a>
+        </div>
       </div>
     </section>
     <!-- =====================================================================

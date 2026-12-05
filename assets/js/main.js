@@ -390,6 +390,35 @@
     });
   }
 
+  /* ---------- scroll-driven reveal for the agents sentence ---------- */
+  function initAgentsScroll() {
+    const sec = document.querySelector('[data-agents-scroll]');
+    if (!sec) return;
+    const steps = [...sec.querySelectorAll('[data-step]')];
+    const guide = sec.querySelector('[data-agents-guide]');
+    if (REDUCED) { steps.forEach((s) => s.classList.add('is-shown')); guide && guide.classList.add('is-shown'); return; }
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const travel = Math.max(1, r.height - window.innerHeight);
+      // 0 when the sticky panel locks in, 1 just before it releases (leave a short hold at the end)
+      const p = Math.min(1, Math.max(0, -r.top / (travel * 0.82)));
+      const n = steps.length;
+      steps.forEach((s, i) => {
+        const v = Math.min(1, Math.max(0, (p * n - i) * 1.6));
+        s.style.setProperty('--r', v.toFixed(3));
+        s.classList.toggle('is-shown', v > 0.6);
+      });
+      guide && guide.classList.toggle('is-shown', p >= 0.98);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
   /* ---------- year ---------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -405,6 +434,7 @@
     initHeroVideos();
     initAgentBar();
     initAgentSentence();
+    initAgentsScroll();
     initYear();
   });
 })();

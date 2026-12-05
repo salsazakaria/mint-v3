@@ -346,3 +346,26 @@ details[open] .plus { transform: rotate(45deg); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
+
+/* ---------- scroll-driven agents section ---------- */
+.agents-scroll { height: 280vh; }                 /* scroll distance for the reveal */
+@media (max-width: 767px) { .agents-scroll { height: 220vh; } }
+.agent-step {
+  --r: 0;                                          /* 0 hidden -> 1 shown, set by main.js */
+  display: inline;
+  white-space: nowrap;                             /* keep each name with its comma */
+  opacity: var(--r);
+  filter: blur(calc((1 - var(--r)) * 6px));
+  transition: opacity 120ms linear, filter 120ms linear;
+}
+.agent-step .agent-name { display: inline-block; transform: translateX(calc((1 - var(--r)) * 14px)); transition: transform 120ms linear, color 220ms ease; }
+.agent-step:not(.is-shown) .agent-name { pointer-events: none; }
+.agents-guide { opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); }
+.agents-guide.is-shown { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .agents-scroll { height: auto; }
+  .agents-scroll > .sticky { position: relative; height: auto; padding: 8rem 0; }
+  .agent-step { --r: 1 !important; }
+  .agents-guide { opacity: 1; transform: none; }
+}
