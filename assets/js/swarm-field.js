@@ -12,11 +12,11 @@
    Desktop with a mouse only (≥1024px). Off with reduced motion.
    ========================================================================= */
 (() => {
-  const COUNT = 90;
+  const COUNT = 170;
   const OPACITY = 0.78;
   const WHITE = '240,240,240';
   const GREY = '100,100,100';
-  const PX = 2;
+  const PX = 1.25;             // tiny pixels
 
   const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -36,7 +36,7 @@
     let inside = false, presence = 0, t = 0, raf = 0, last = 0;
 
     const parts = Array.from({ length: COUNT }, () => {
-      const r = 10 + Math.pow(Math.random(), 1.6) * 120;   // most stay close, a few roam
+      const r = 18 + Math.pow(Math.random(), 1.15) * 210;  // wide, loose spread around the cursor
       return {
         x: 0, y: 0, vx: 0, vy: 0,
         a: Math.random() * 6.2832,
@@ -78,7 +78,7 @@
         // arriving fresh: burst out from the cursor
         const x = mouse.cx - zone.left, y = mouse.cy - zone.top;
         for (const p of parts) {
-          p.x = x + gauss() * 14; p.y = y + gauss() * 14;
+          p.x = x + gauss() * 30; p.y = y + gauss() * 30;
           p.vx = gauss() * 1.5; p.vy = gauss() * 1.5;
         }
       }
