@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=466120" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=466120" />
-  <script src="assets/js/dither.js?v=466120" defer></script>
-  <script src="assets/js/main.js?v=466120" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=466253" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=466253" />
+  <script src="assets/js/dither.js?v=466253" defer></script>
+  <script src="assets/js/main.js?v=466253" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -84,7 +84,7 @@
        Navigation
        ===================================================================== -->
   <header data-nav class="nav-blur sticky top-0 z-50 border-b border-transparent transition-colors">
-    <nav class="mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-6 md:px-12" aria-label="Main">
+    <nav class="relative mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-6 md:px-12" aria-label="Main">
       <a href="#" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
         <span class="grid size-7 place-items-center rounded-md bg-mint">
           <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto invert-0" style="filter:brightness(0) invert(1)" />
@@ -98,7 +98,8 @@
         </svg>
       </a>
 
-      <ul class="hidden items-center gap-7 text-base md:flex">
+      <!-- links are centred on the viewport, independent of logo / button widths -->
+      <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-base md:flex">
         <li><a class="nav-link" href="#showcase">Showcase</a></li>
         <li><a class="nav-link" href="https://mint.gg/benchmark">Benchmark</a></li>
         <li><a class="nav-link" href="#free">Library</a></li>
