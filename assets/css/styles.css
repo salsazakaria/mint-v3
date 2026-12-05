@@ -470,3 +470,5 @@ html:has(.signin[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .signin-card, .signin::backdrop { animation: none !important; } }
 /* no cursor on touch screens, so the popup's ring field stays hidden there */
 @media (hover: none) { .signin-field { display: none; } }
+/* phones: no pointer arrow on the setup tooltip (the tooltip is clamped to the screen edge, so the arrow lands off-target) */
+@media (max-width: 767px) { .setup-tip::before { display: none; } }
