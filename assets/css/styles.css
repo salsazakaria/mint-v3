@@ -354,3 +354,9 @@ details[open] .plus { transform: rotate(45deg); }
   .slot, .slot-track, .slot-item, .agent-cta { transition: none; }
   .agents-guide { opacity: 1; transform: none; }
 }
+
+/* full-bleed rail: cards start on the content edge (1280px column, 24px / 48px gutters) */
+.rail-bleed { padding-inline: max(24px, calc((100vw - 1280px) / 2)); scroll-padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
+@media (min-width: 768px) {
+  .rail-bleed { padding-inline: max(48px, calc((100vw - 1280px) / 2)); scroll-padding-inline: max(48px, calc((100vw - 1280px) / 2)); }
+}

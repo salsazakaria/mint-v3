@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=474506" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=474506" />
-  <script src="assets/js/dither.js?v=474506" defer></script>
-  <script src="assets/js/ring-field.js?v=474506" defer></script>
-  <script src="assets/js/pixel-field.js?v=474506" defer></script>
-  <script src="assets/js/main.js?v=474506" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=474796" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=474796" />
+  <script src="assets/js/dither.js?v=474796" defer></script>
+  <script src="assets/js/ring-field.js?v=474796" defer></script>
+  <script src="assets/js/pixel-field.js?v=474796" defer></script>
+  <script src="assets/js/main.js?v=474796" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -260,45 +260,65 @@
       </div>
     </section>
     <!-- =====================================================================
-         Everything you need (card rail)
+         Everything you need (card rail) — Polar's "Everything you need to sell"
+         pattern: 30px two-tone heading, plain chevrons, full-bleed rail with
+         hairlines, 400x484 cards (32px padding, 40px gap), 24px title / 20px copy.
          ===================================================================== -->
-    <section id="features" class="mt-28 md:mt-40">
-      <div class="mx-auto flex max-w-[1376px] items-end justify-between gap-6 px-6 md:px-12">
-        <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>
-          Everything you need to build in 3D<br />
-          <span class="text-muted">Models, worlds, materials and media</span>
-        </h2>
-        <div class="hidden gap-2 md:flex">
-          <button data-rail-prev="kinds" class="grid size-9 place-items-center rounded-full border border-line text-white transition hover:bg-raised disabled:opacity-30" aria-label="Previous">
-            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 4L6 8l4 4"/></svg>
-          </button>
-          <button data-rail-next="kinds" class="grid size-9 place-items-center rounded-full border border-line text-white transition hover:bg-raised disabled:opacity-30" aria-label="Next">
-            <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
-          </button>
+    <section id="features">
+      <div class="mx-auto max-w-[1376px] px-6 md:px-12">
+        <div class="flex items-end justify-between gap-6 border-t border-line pt-24">
+          <h2 class="text-[30px] font-normal leading-[41.25px] text-white" data-reveal>
+            Everything you need to build in 3D<br />
+            <span class="text-muted">Models, worlds, materials and media</span>
+          </h2>
+          <div class="hidden gap-1 md:flex">
+            <button data-rail-prev="kinds" class="grid size-10 place-items-center text-muted transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-muted" aria-label="Previous">
+              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>
+            </button>
+            <button data-rail-next="kinds" class="grid size-10 place-items-center text-muted transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-muted" aria-label="Next">
+              <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="mx-auto mt-12 max-w-[1376px] md:px-12">
-        <div data-rail="kinds" class="rail flex overflow-x-auto border-y border-line md:border-x">
-          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
-            <div class="p-6"><h3 class="text-xl text-white">3D Models</h3><p class="mt-1 text-sm">Products, objects, props, characters and studio renders.</p></div>
-            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="torus" data-cell="3" aria-hidden="true"></canvas></div>
+      <!-- full-bleed rail: hairlines run edge to edge, cards start on the content edge -->
+      <div class="mt-12 border-y border-line">
+        <div data-rail="kinds" class="rail rail-bleed flex overflow-x-auto">
+          <a href="#" class="kind-card group flex h-[440px] w-[82vw] max-w-[400px] shrink-0 flex-col gap-10 border-r border-line p-8 border-l transition-colors hover:bg-raised md:h-[484px] md:w-[400px]">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-normal leading-[33px] text-white">3D Models</h3>
+              <p class="text-xl leading-[27.5px] text-muted">Products, objects, props, characters and studio renders.</p>
+            </div>
+            <div class="grid flex-1 place-items-center"><div class="size-[200px] md:size-[220px]"><canvas data-dither="torus" data-cell="3" aria-hidden="true"></canvas></div></div>
           </a>
-          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
-            <div class="p-6"><h3 class="text-xl text-white">3D Asset Packs</h3><p class="mt-1 text-sm">Coordinated sets that belong in the same scene.</p></div>
-            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="pack" data-cell="3" aria-hidden="true"></canvas></div>
+          <a href="#" class="kind-card group flex h-[440px] w-[82vw] max-w-[400px] shrink-0 flex-col gap-10 border-r border-line p-8 transition-colors hover:bg-raised md:h-[484px] md:w-[400px]">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-normal leading-[33px] text-white">3D Asset Packs</h3>
+              <p class="text-xl leading-[27.5px] text-muted">Coordinated sets that belong in the same scene.</p>
+            </div>
+            <div class="grid flex-1 place-items-center"><div class="size-[200px] md:size-[220px]"><canvas data-dither="pack" data-cell="3" aria-hidden="true"></canvas></div></div>
           </a>
-          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
-            <div class="p-6"><h3 class="text-xl text-white">3D Worlds</h3><p class="mt-1 text-sm">Walkable spaces, generated end to end.</p></div>
-            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="terrain" data-cell="3" aria-hidden="true"></canvas></div>
+          <a href="#" class="kind-card group flex h-[440px] w-[82vw] max-w-[400px] shrink-0 flex-col gap-10 border-r border-line p-8 transition-colors hover:bg-raised md:h-[484px] md:w-[400px]">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-normal leading-[33px] text-white">3D Worlds</h3>
+              <p class="text-xl leading-[27.5px] text-muted">Walkable spaces, generated end to end.</p>
+            </div>
+            <div class="grid flex-1 place-items-center"><div class="size-[200px] md:size-[220px]"><canvas data-dither="terrain" data-cell="3" aria-hidden="true"></canvas></div></div>
           </a>
-          <a href="#" class="group flex w-[82vw] shrink-0 flex-col border-r border-line sm:w-[340px]">
-            <div class="p-6"><h3 class="text-xl text-white">Materials</h3><p class="mt-1 text-sm">PBR surfaces and textures, ready to apply.</p></div>
-            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="material" data-cell="3" aria-hidden="true"></canvas></div>
+          <a href="#" class="kind-card group flex h-[440px] w-[82vw] max-w-[400px] shrink-0 flex-col gap-10 border-r border-line p-8 transition-colors hover:bg-raised md:h-[484px] md:w-[400px]">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-normal leading-[33px] text-white">Materials</h3>
+              <p class="text-xl leading-[27.5px] text-muted">PBR surfaces and textures, ready to apply.</p>
+            </div>
+            <div class="grid flex-1 place-items-center"><div class="size-[200px] md:size-[220px]"><canvas data-dither="material" data-cell="3" aria-hidden="true"></canvas></div></div>
           </a>
-          <a href="#" class="group flex w-[82vw] shrink-0 flex-col sm:w-[340px]">
-            <div class="p-6"><h3 class="text-xl text-white">Image, Audio, Video</h3><p class="mt-1 text-sm">Images, sound effects, music, ambience and video scenes.</p></div>
-            <div class="mt-auto h-56 px-6 pb-6"><canvas data-dither="media" data-cell="3" aria-hidden="true"></canvas></div>
+          <a href="#" class="kind-card group flex h-[440px] w-[82vw] max-w-[400px] shrink-0 flex-col gap-10 border-r border-line p-8 transition-colors hover:bg-raised md:h-[484px] md:w-[400px]">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-normal leading-[33px] text-white">Image, Audio, Video</h3>
+              <p class="text-xl leading-[27.5px] text-muted">Images, sound effects, music, ambience and video scenes.</p>
+            </div>
+            <div class="grid flex-1 place-items-center"><div class="size-[200px] md:size-[220px]"><canvas data-dither="media" data-cell="3" aria-hidden="true"></canvas></div></div>
           </a>
         </div>
       </div>
