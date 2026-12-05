@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=471656" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=471656" />
-  <script src="assets/js/dither.js?v=471656" defer></script>
-  <script src="assets/js/ring-field.js?v=471656" defer></script>
-  <script src="assets/js/pixel-field.js?v=471656" defer></script>
-  <script src="assets/js/main.js?v=471656" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=472051" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=472051" />
+  <script src="assets/js/dither.js?v=472051" defer></script>
+  <script src="assets/js/ring-field.js?v=472051" defer></script>
+  <script src="assets/js/pixel-field.js?v=472051" defer></script>
+  <script src="assets/js/main.js?v=472051" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -220,39 +220,25 @@
     </section>
 
     <!-- =====================================================================
-         Works with your agent
+         Connect your agent
+         One sentence: "Connect your" + every supported agent in grey. Hovering
+         (or tapping) a name lights it up and reveals its action beside it:
+         "Add to Claude" for Claude, "Copy setup prompt" for the rest.
+         The hero's cursor ring runs behind it (desktop only).
+         TODO: real Claude connector URL + per-agent setup prompts (main.js: AGENT_PROMPT).
          ===================================================================== -->
-    <section class="mx-auto mt-28 max-w-[1376px] px-6 md:mt-40 md:px-12">
-      <div class="grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-5" data-reveal>
-          <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">
-            Works with your agent<br />
-            <span class="text-muted">Connect once, prompt from anywhere</span>
-          </h2>
-          <a href="https://docs.mint.gg" class="link-arrow mt-8 text-sm">
-            <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
-            Read the setup guide
-          </a>
-        </div>
-
-        <ul class="grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:col-span-7 lg:grid-cols-4" data-reveal data-reveal-delay="120">
-          <!-- TODO: wire each item to its setup prompt / connector link -->
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Claude</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Add connector →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Claude Code</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">ChatGPT</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Codex</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Cursor</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Gemini</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Devin</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Grok Bot</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Nebula</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">Instinct</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-white">OpenClaw</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-          <li><a href="#" class="group flex h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-raised"><span class="text-muted">Another AI tool</span><span class="text-[12px] text-dim transition-colors group-hover:text-mint">Copy prompt →</span></a></li>
-        </ul>
+    <section class="relative isolate mt-28 md:mt-40">
+      <div data-ring-field class="ring-field-mask-y pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 md:block" aria-hidden="true"></div>
+      <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-36">
+        <p class="agents-sentence max-w-[1000px] text-3xl font-normal leading-[1.25] tracking-[-0.02em] text-white md:text-[40px]" data-reveal data-agents-sentence>
+          Connect your <span class="agent-list"><span class="agent-name" tabindex="0">Claude<a href="#" class="agent-cta" data-agent-cta>Add to Claude</a></span>, <span class="agent-name" tabindex="0">Claude Code<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Claude Code"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">ChatGPT<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="ChatGPT"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Codex<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Codex"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Cursor<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Cursor"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Gemini<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Gemini"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Devin<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Devin"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Grok Bot<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Grok Bot"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Nebula<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Nebula"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">Instinct<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="Instinct"><span data-label>Copy setup prompt</span></button></span>, <span class="agent-name" tabindex="0">OpenClaw<button type="button" class="agent-cta" data-agent-cta data-copy-prompt="OpenClaw"><span data-label>Copy setup prompt</span></button></span> or any MCP&#8209;ready agent</span>.
+        </p>
+        <a href="https://docs.mint.gg/integrations/mcp" class="link-arrow mt-10 text-sm" data-reveal data-reveal-delay="120">
+          <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4l4 4-4 4"/></svg></span>
+          Read the setup guide
+        </a>
       </div>
     </section>
-
     <!-- =====================================================================
          Everything you need (card rail)
          ===================================================================== -->

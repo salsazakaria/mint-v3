@@ -332,6 +332,64 @@
     sizeTo();
   }
 
+  /* ---------- "Connect your [agents]" sentence ----------
+     Hover / focus (desktop) or tap (touch) a name to reveal its action.
+     The button flips to the left side if it would run off the screen. */
+  // TODO: replace with each agent's real setup prompt.
+  const AGENT_PROMPT = (agent) =>
+    `Connect Mint (https://mint.gg) to ${agent} using the Mint MCP server. ` +
+    `Setup guide: https://docs.mint.gg/integrations/mcp`;
+
+  function initAgentSentence() {
+    const box = document.querySelector('[data-agents-sentence]');
+    if (!box) return;
+    const names = [...box.querySelectorAll('.agent-name')];
+
+    const place = (name) => {
+      const cta = name.querySelector('[data-agent-cta]');
+      if (!cta) return;
+      cta.classList.remove('flip');
+      const r = cta.getBoundingClientRect();
+      // measure where it WOULD sit on the right; flip if it overflows
+      const nr = name.getBoundingClientRect();
+      if (nr.right + 12 + r.width > document.documentElement.clientWidth - 12) cta.classList.add('flip');
+    };
+    const activate = (name) => {
+      names.forEach((n) => n !== name && n.classList.remove('is-active'));
+      if (name) { place(name); name.classList.add('is-active'); }
+      box.classList.toggle('has-active', !!name);
+    };
+
+    names.forEach((name) => {
+      name.addEventListener('mouseenter', () => place(name));
+      name.addEventListener('focus', () => place(name));
+      // touch: first tap reveals, the button itself then acts
+      name.addEventListener('click', (e) => {
+        if (e.target.closest('[data-agent-cta]')) return;
+        activate(name.classList.contains('is-active') ? null : name);
+      });
+      name.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { const c = name.querySelector('[data-agent-cta]'); c && c.click(); }
+      });
+    });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target)) activate(null); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') activate(null); });
+
+    box.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const label = btn.querySelector('[data-label]');
+        try {
+          await navigator.clipboard.writeText(AGENT_PROMPT(btn.dataset.copyPrompt));
+          if (label) {
+            label.textContent = 'Copied';
+            setTimeout(() => (label.textContent = 'Copy setup prompt'), 1400);
+          }
+        } catch (_) { /* clipboard blocked: ignore */ }
+      });
+    });
+  }
+
   /* ---------- year ---------- */
   function initYear() {
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -346,6 +404,7 @@
     initCounters();
     initHeroVideos();
     initAgentBar();
+    initAgentSentence();
     initYear();
   });
 })();
