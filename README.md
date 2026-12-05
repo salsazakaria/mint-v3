@@ -116,7 +116,7 @@ links still land on it. On phones the cells stack in order.
 01 Clean topology is `assets/js/topo-field.js`: a turning torus wireframe (`U` × `V` quads) that
 starts as a raw scan (jittered vertices, stray triangle diagonals). The cursor works like a
 retopology brush: vertices near it snap onto clean quad edge loops, the two loops under it light
-up, and cleaned areas slowly relax back. The readout shows the share of the mesh that is clean.
+up, and cleaned areas hold for `HOLD` seconds (2.5) before slowly relaxing back. The readout shows the share of the mesh that is clean.
 Touch screens get a drifting brush; reduced motion shows a still, clean mesh.
 
 02 True to scale plays `assets/video/scale.mp4` (3.5 s loop cut from 0:03.52–0:07 of the source, skipping the "PS5" title card;

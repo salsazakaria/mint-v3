@@ -19,7 +19,8 @@
 (() => {
   const U = 32, V = 14;           // segments around the ring / around the tube
   const R = 1, r = 0.42;          // torus radii
-  const MESSY = 0.085;            // how far raw vertices wander off the surface
+  const MESSY = 0.085;
+  const HOLD = 2.5;               // seconds a cleaned vertex stays clean before it starts to relax            // how far raw vertices wander off the surface
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const noHover = matchMedia('(hover: none)').matches;
@@ -39,6 +40,7 @@
     const sx = new Float32Array(N), sy = new Float32Array(N), sz = new Float32Array(N);
     const diag = new Uint8Array(N);                   // which diagonal each quad has
     const ph = new Float32Array(N);
+    const touched = new Float32Array(N);              // last time the brush cleaned each vertex
     for (let i = 0; i < U; i++) for (let j = 0; j < V; j++) {
       const k = i * V + j, u = (i / U) * 6.2832, v = (j / V) * 6.2832;
       base[k * 3] = (R + r * Math.cos(v)) * Math.cos(u);
@@ -156,8 +158,8 @@
           goal = (1 - smooth(rad * 0.45, rad, d)) * smooth(0.15, 0.5, front(k));
           if (d < bestD && front(k) > 0.45) { bestD = d; best = k; }
         }
-        if (goal > f[k]) f[k] += (goal - f[k]) * 0.14 * k60;        // snaps clean quickly
-        else f[k] = Math.max(0, f[k] - 0.0025 * k60);                // relaxes back slowly
+        if (goal > f[k]) { f[k] += (goal - f[k]) * 0.14 * k60; touched[k] = t; }   // snaps clean quickly
+        else if (t - touched[k] > HOLD) f[k] = Math.max(0, f[k] - 0.0025 * k60);   // holds, then relaxes slowly
         clean += f[k];
       }
       // edge-loop selection under the cursor
