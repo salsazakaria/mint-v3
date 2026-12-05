@@ -9,8 +9,9 @@
    - Particles near the ring wake up: they grow, brighten, point outward
      (radially) and get pushed out a little, with slow noise so the band
      breathes instead of looking like a perfect circle.
-   - Mint version: every particle is a small RECTANGLE (not an oval), in
-     white / Mint red / warm orange, swept around the ring by angle.
+   - Mint version: every particle is a small square 1:1 pixel (not an oval),
+     in white / Mint red / warm orange, swept around the ring by angle.
+     (The earlier version drew radial rectangles: see git history, commit 628b51a.)
 
    No cursor (touch, or pointer outside): the ring drifts on a slow path.
    Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
@@ -138,16 +139,15 @@
         const out = push * Math.exp(-g * g) * (0.6 + wob);
         const x = x0 + ux * out, y = y0 + uy * out;
 
-        // rectangle, pointing away from the ring's centre
-        const len = 2 + vis * 6.5;
-        const wid = vis > 0.55 ? 2 : 1.5;
+        // square 1:1 pixel, axis-aligned and snapped to whole pixels so it reads as a pixel
+        const size = Math.max(2, Math.round(1.5 + vis * 3));      // 2..4 px
         const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
         const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
         const a = Math.min(0.8, vis * 0.95);   // capped so text over the field stays crisp
 
-        ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.fillStyle = `rgba(${r},${gg},${b},${a.toFixed(3)})`;
-        ctx.fillRect(-len / 2, -wid / 2, len, wid);
+        ctx.fillRect(Math.round(x - size / 2), Math.round(y - size / 2), size, size);
       }
     }
 
