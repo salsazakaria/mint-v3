@@ -1081,9 +1081,6 @@
     .lg\:col-span-8 {
       grid-column: span 8 / span 8;
     }
-    .lg\:mt-0 {
-      margin-top: 0px;
-    }
     .lg\:mt-20 {
       margin-top: calc(var(--spacing) * 20);
     }
@@ -1101,9 +1098,6 @@
     }
     .lg\:grid-cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-    .lg\:justify-between {
-      justify-content: space-between;
     }
     .lg\:justify-end {
       justify-content: flex-end;
