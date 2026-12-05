@@ -270,18 +270,11 @@ details[open] .plus { transform: rotate(45deg); }
   .agent-switch, .agent-trigger, .agent-item, .agent-menu, .agent-mitem, .agent-chev { transition: none !important; }
 }
 
-/* ---------- pixel field (closing CTA) ----------
-   Quietens the grid behind the headline so the text stays crisp,
-   and fades it out toward the bottom edge, as on the mint.gg hero. */
-.pixel-field-mask {
-  -webkit-mask-image:
-    linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%),
-    radial-gradient(ellipse 34% 26% at 50% 48%, rgb(0 0 0 / 0.3), #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%),
-    radial-gradient(ellipse 34% 26% at 50% 48%, rgb(0 0 0 / 0.3), #000 100%);
-  mask-composite: intersect;
+/* ---------- M field (closing CTA) ----------
+   Softens the pixel swarm toward the panel edges so the mark sits in the middle. */
+.m-field-mask {
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 55%, transparent 100%);
 }
 
 /* ring field in a mid-page section: fade in and out at top and bottom */

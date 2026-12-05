@@ -24,7 +24,7 @@ assets/css/styles.css         custom CSS: buttons, reveals, glass cards, photo d
 assets/js/dither.js           dither engine + all scenes
 assets/js/dot-icons.js        feature-card icons: square-pixel diagrams (straight lines = gapped pixels, 45° = corner-touching stairs, light/grey alternating), slow subtle motion
 assets/js/ring-field.js       'Connect to your [agent]' background: a ring of small rectangles that follows the cursor (inspired by antigravity.google)
-assets/js/pixel-field.js      cursor-reactive pixel grid (closing CTA), ported from the mint.gg v2 hero
+assets/js/m-field.js          closing CTA: tiny pixels that swarm into the Mint M as the cursor nears
 assets/js/main.js             reveals, mobile menu, card rail, terminal playback, counters
 assets/img/                   logo mark + favicon
 assets/video/                 hero films (muted H.264, faststart) + poster frames
@@ -90,6 +90,19 @@ Performance: one shared `requestAnimationFrame` loop, canvases pause off-screen 
 **Dither dissolve reveal.** Add `data-dither-reveal="8"` (cell size) to any block and it dissolves in through a Bayer pattern when scrolled into view. `data-reveal-delay` and `data-reveal-duration` (ms) tune it.
 
 **Text/blocks reveal.** `data-reveal` fades, unblurs and lifts an element, with an optional `data-reveal-delay`.
+
+## Closing CTA M field (`assets/js/m-field.js`)
+
+The panel carries `data-m-field-host`; inside it, `data-m-field` is the canvas layer and
+`data-m-field-quiet` wraps the copy (pixels behind it are dimmed). The M is the 5 × 4 block
+grid from the logo (`BLOCKS` at the top of the file). Each block edge that faces empty space
+becomes a line of lattice pixels, with a sparse fill inside.
+
+- Desktop: pixels nearest the cursor form first; the whole mark resolves near the centre and
+  dissolves when the cursor leaves the panel.
+- Touch: the mark forms on its own while the panel is in view.
+- Reduced motion: drawn once, fully formed.
+- Colours: `MINT`, `WHITE`, `GREY`, `AMBIENT` at the top of the file.
 
 ## Before launch (TODO)
 

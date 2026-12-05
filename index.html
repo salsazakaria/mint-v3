@@ -20,13 +20,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=479034" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=479034" />
-  <script src="assets/js/dither.js?v=479034" defer></script>
-  <script src="assets/js/dot-icons.js?v=479034" defer></script>
-  <script src="assets/js/ring-field.js?v=479034" defer></script>
-  <script src="assets/js/pixel-field.js?v=479034" defer></script>
-  <script src="assets/js/main.js?v=479034" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=480524" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=480524" />
+  <script src="assets/js/dither.js?v=480524" defer></script>
+  <script src="assets/js/dot-icons.js?v=480524" defer></script>
+  <script src="assets/js/ring-field.js?v=480524" defer></script>
+  <script src="assets/js/m-field.js?v=480524" defer></script>
+  <script src="assets/js/main.js?v=480524" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -702,14 +702,11 @@
          ===================================================================== -->
     <section class="border-t border-line">
       <div class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
-        <div class="relative overflow-hidden border border-line bg-ink" data-dither-reveal="8" data-reveal-duration="1400">
-          <!-- cursor-reactive pixel grid from the mint.gg hero (assets/js/pixel-field.js) -->
-          <div data-pixel-field class="pixel-field-mask pointer-events-none absolute inset-0" aria-hidden="true"></div>
-          <div class="relative flex min-h-[380px] flex-col items-center justify-center px-6 py-16 text-center md:min-h-[440px]">
-            <!-- Mint mark -->
-            <span class="mb-6 grid size-14 place-items-center rounded-[14px] bg-mint shadow-[0_12px_40px_-12px_rgba(242,65,46,0.6)] md:mb-7 md:size-16 md:rounded-2xl" data-reveal aria-hidden="true">
-              <img src="assets/img/logo-m.svg" alt="" class="h-[22px] w-auto md:h-[26px]" style="filter:brightness(0) invert(1)" />
-            </span>
+        <div class="relative overflow-hidden border border-line bg-ink" data-m-field-host data-dither-reveal="8" data-reveal-duration="1400">
+          <!-- pixel swarm that forms the Mint M as the cursor gets close (assets/js/m-field.js) -->
+          <div data-m-field class="m-field-mask pointer-events-none absolute inset-0" aria-hidden="true"></div>
+          <div class="relative flex min-h-[600px] flex-col items-center justify-end px-6 pb-14 pt-20 text-center md:min-h-[640px] md:justify-center md:py-20">
+            <div data-m-field-quiet class="flex flex-col items-center">
             <h2 class="text-4xl font-normal leading-[1.1] text-white md:text-5xl" data-reveal data-reveal-delay="80">
               From prompt to production<br />
               <span class="text-muted">Make your first 3D model</span>
@@ -720,6 +717,7 @@
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
               </a>
               <a href="#agents" class="btn btn-secondary">Connect your agent</a>
+            </div>
             </div>
           </div>
         </div>
