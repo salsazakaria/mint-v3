@@ -137,6 +137,11 @@ Each row has `data-from` = the second the film reaches that entry; `initBenchLis
 highlights the row on screen. If the film is re-cut, update the rows and their `data-from` times.
 "See the full benchmark" goes to https://mint.gg/benchmark; the nav's Benchmark link scrolls here.
 
+## FAQ (`#faq`)
+
+After the library. Six questions copied word for word from mint.gg; native `<details>` (no JS),
+first one open. Keep it in sync with mint.gg when their FAQ changes.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.

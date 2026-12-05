@@ -405,3 +405,23 @@ details[open] .plus { transform: rotate(45deg); }
 .bench-row.is-on::before { transform: scaleY(1); }
 .bench-row .bench-rank { transition: color 300ms var(--ease-out); }
 .bench-row.is-on .bench-rank { color: #fff; }
+
+/* ---------- FAQ accordion ----------
+   Native <details>. The + turns into − when open; where the browser supports it
+   (::details-content), the answer slides open instead of snapping. */
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover .faq-icon { color: #fff; }
+.faq-icon::before, .faq-icon::after {
+  content: ''; position: absolute; left: 50%; top: 50%; background: currentColor;
+  width: 14px; height: 1.5px; transform: translate(-50%, -50%);
+  transition: transform 300ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+.faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); opacity: 0; }
+.faq[open] .faq-icon { color: #fff; }
+@supports selector(::details-content) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height 380ms var(--ease-out), content-visibility 380ms allow-discrete; }
+  .faq[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }
