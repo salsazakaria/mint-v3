@@ -323,6 +323,9 @@
   .mr-3 {
     margin-right: calc(var(--spacing) * 3);
   }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
   .mb-8 {
     margin-bottom: calc(var(--spacing) * 8);
   }
@@ -436,11 +439,11 @@
   .min-h-\[320px\] {
     min-height: 320px;
   }
+  .min-h-\[380px\] {
+    min-height: 380px;
+  }
   .min-h-\[440px\] {
     min-height: 440px;
-  }
-  .min-h-\[460px\] {
-    min-height: 460px;
   }
   .w-0 {
     width: 0px;
@@ -763,9 +766,6 @@
   .py-16 {
     padding-block: calc(var(--spacing) * 16);
   }
-  .py-20 {
-    padding-block: calc(var(--spacing) * 20);
-  }
   .py-24 {
     padding-block: calc(var(--spacing) * 24);
   }
@@ -1059,6 +1059,9 @@
     .md\:mt-40 {
       margin-top: calc(var(--spacing) * 40);
     }
+    .md\:mb-7 {
+      margin-bottom: calc(var(--spacing) * 7);
+    }
     .md\:mb-10 {
       margin-bottom: calc(var(--spacing) * 10);
     }
@@ -1093,8 +1096,8 @@
     .md\:min-h-0 {
       min-height: 0px;
     }
-    .md\:min-h-\[540px\] {
-      min-height: 540px;
+    .md\:min-h-\[440px\] {
+      min-height: 440px;
     }
     .md\:w-\[264px\] {
       width: 264px;
