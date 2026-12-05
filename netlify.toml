@@ -1,10 +1,6 @@
 # Static site: the compiled Tailwind CSS is committed, so no build is required.
 # To build CSS on Netlify instead, set: command = "npm install && npm run build:css"
+# Caching uses Netlify's defaults (revalidate on every request), so updates show immediately.
 [build]
   publish = "."
   command = ""
-
-[[headers]]
-  for = "/assets/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
