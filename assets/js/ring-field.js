@@ -18,6 +18,7 @@
    frame with the ring centred.
 
    Usage: <div data-ring-field></div>   (fills its box; absolutely position it)
+   Optional: data-hover-reveal  (desktop: hidden until the cursor is over the field, fades out when it leaves)
    Optional: data-anchor  (selector: on touch / phones the ring centres on it, as if the cursor were there)
              data-spacing (px between particles, default 20)
              data-radius  (ring radius as a share of the shorter side, default 0.36)
@@ -65,6 +66,9 @@
     // optional: element the ring centres on when there is no cursor (touch / small screens)
     const anchor = root.dataset.anchor ? document.querySelector(root.dataset.anchor) : null;
     const touchLike = window.matchMedia('(max-width: 767px), (hover: none)');
+    // optional: data-hover-reveal — on desktop the field stays hidden until the cursor is over it
+    const hoverReveal = 'hoverReveal' in root.dataset;
+    let presence = 0;
 
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'display:block;width:100%;height:100%';
@@ -132,6 +136,12 @@
         target.x = w * (0.5 + 0.12 * Math.sin(t * 0.21));
         target.y = h * (0.45 + 0.10 * Math.cos(t * 0.17));
       }
+      const reveal = hoverReveal && !touchLike.matches;
+      if (reveal) {
+        // appear where the cursor is (no slide-in from the middle), fade with presence
+        if (pointer.active && presence < 0.02) { ring.x = pointer.x; ring.y = pointer.y; }
+        presence += ((pointer.active ? 1 : 0) - presence) * (pointer.active ? 0.06 : 0.035);
+      } else presence = 1;
       const ease = pointer.active ? 0.045 : (anchor && touchLike.matches ? 0.06 : 0.012);
       ring.x += (target.x - ring.x) * ease;
       ring.y += (target.y - ring.y) * ease;
@@ -140,6 +150,7 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       // drop finished ripples
       for (let q = ripples.length - 1; q >= 0; q--) if ((now - ripples[q].start) / 1000 > RIPPLE_LIFE) ripples.splice(q, 1);
+      if (presence < 0.004) return;   // hidden until hovered (data-hover-reveal, desktop)
 
       const band = 0.24;           // ring thickness, as a share of R
       const push = R * 0.06;       // outward displacement at the band
@@ -180,7 +191,7 @@
         const wid = vis > 0.55 ? 2 : 1.5;
         const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
         const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
-        const a = Math.min(0.8, vis * 0.95);   // capped so text over the field stays crisp
+        const a = Math.min(0.8, vis * 0.95) * presence;   // capped so text over the field stays crisp
 
         ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
         ctx.fillStyle = `rgba(${r},${gg},${b},${a.toFixed(3)})`;

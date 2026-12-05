@@ -135,6 +135,12 @@ ranking film, 1600px, no audio) uncropped at 16:9 with the dither intro, then th
 taken from the film. "See the full benchmark" goes to https://mint.gg/benchmark; the nav's
 Benchmark link scrolls here. Update the tiles if the film changes.
 
+## Agents section ring field
+
+`data-hover-reveal` on the ring field keeps it hidden on desktop until the cursor is over the
+section; it appears around the cursor and fades out when the cursor leaves. Phones keep the
+always-on ring centred on the agent name.
+
 ## Before launch (TODO)
 
 - **Links.** Most product links are `#` placeholders: Create a model, Sign in, agent setup cards (Claude connector + "Copy prompt" per agent), free-model pages, Guides, Tools, Explore, Benchmark, Brandkit, X. `https://docs.mint.gg` is wired.
