@@ -655,9 +655,6 @@
   .bg-panel {
     background-color: var(--color-panel);
   }
-  .bg-raised {
-    background-color: var(--color-raised);
-  }
   .bg-white {
     background-color: var(--color-white);
   }
@@ -738,9 +735,6 @@
   }
   .pb-14 {
     padding-bottom: calc(var(--spacing) * 14);
-  }
-  .pl-4 {
-    padding-left: calc(var(--spacing) * 4);
   }
   .text-center {
     text-align: center;

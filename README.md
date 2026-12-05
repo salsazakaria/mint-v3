@@ -121,8 +121,9 @@ Touch screens get a drifting brush; reduced motion shows a still, clean mesh.
 
 02 True to scale plays `assets/video/scale.mp4` (3.5 s loop cut from 0:03.52–0:07 of the source, skipping the "PS5" title card;
 black & white baked in, no audio). Any `[data-dither-clip]` wrapper (a `<video>` + `<canvas>`)
-starts when it scrolls into view and opens with a quick dither intro (`initDitherClips` in
+starts when it scrolls into view (02 scale and 03 parts both use one) and opens with a quick dither intro (`initDitherClips` in
 main.js, reusing the hero intro). Re-cut:
+03 Separate parts plays `assets/video/parts.mp4` (0:02–0:06 of its source, same settings).
 `ffmpeg -ss 3.52 -to 7 -i source.mp4 -an -vf "scale=1280:-2,hue=s=0,fps=30" -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart assets/video/scale.mp4`
 
 ## Before launch (TODO)
