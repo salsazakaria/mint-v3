@@ -77,48 +77,53 @@
   }
 
   const ICONS = {
-    /* 3D Models — a wireframe cube: visible edges white, hidden edges grey */
+    /* 3D Models: a true isometric wireframe cube, mirrored on the centre line.
+       Visible edges white; hidden edges grey; marker on the top vertex. */
     models(c) {
-      const f = [16, 16, 22], o = [10, -8];                    // front square x,y,size · back offset
-      const [x, y, s] = f, [dx, dy] = o;
-      c.rect(x, y, s, s);                                       // front face
-      c.line(x + dx, y + dy, x + s + dx, y + dy);               // back top
-      c.line(x + s + dx, y + dy, x + s + dx, y + s + dy);       // back right
-      c.line(x, y, x + dx, y + dy);                             // top-left connector
-      c.line(x + s, y, x + s + dx, y + dy);                     // top-right connector
-      c.line(x + s, y + s, x + s + dx, y + s + dy);             // bottom-right connector
-      c.line(x + dx, y + dy, x + dx, y + s + dy, 'g');          // hidden back left
-      c.line(x + dx, y + s + dy, x + s + dx, y + s + dy, 'g');  // hidden back bottom
-      c.line(x, y + s, x + dx, y + s + dy, 'g');                // hidden connector
-      c.fill(x + s + dx - 1, y + dy - 1, 2, 2);                 // vertex marker
+      const cx = 32, top = 5, w = 16, h = 9, d = 17;            // half-width, iso rise, edge height
+      const T = [cx, top], L = [cx - w, top + h], R = [cx + w, top + h], C = [cx, top + 2 * h];
+      const L2 = [L[0], L[1] + d], R2 = [R[0], R[1] + d], B = [cx, C[1] + d];
+      c.poly([T, R, C, L], 'w', true);                           // top face
+      c.line(...L, ...L2); c.line(...R, ...R2); c.line(...C, ...B); // front verticals
+      c.line(...L2, ...B); c.line(...R2, ...B);                  // bottom front edges
+      // hidden back corner sits behind the front corner: grey edges up and out
+      c.line(cx, C[1] + d - 2 * h + 0, cx, top + 2, 'g');        // hidden vertical (up to the top)
+      c.line(cx, C[1] + d - 2 * h, L2[0] + 1, L2[1] - 1, 'g');   // hidden bottom-left
+      c.line(cx, C[1] + d - 2 * h, R2[0] - 1, R2[1] - 1, 'g');   // hidden bottom-right
+      c.fill(cx - 1, top - 1, 2, 2);                             // vertex marker
     },
 
-    /* 3D Asset Packs — three coordinated objects on one ground line, grouped */
+    /* 3D Asset Packs: a set of three on one ground line, mirrored:
+       sphere · cube · sphere, grouped by a bracket with a centre marker. */
     packs(c) {
       c.line(4, 37, 60, 37, 'g');                                // ground
-      // small cube
-      c.rect(9, 27, 9, 9); c.line(9, 27, 13, 23); c.line(18, 27, 22, 23); c.line(13, 23, 22, 23); c.line(22, 23, 22, 32); c.line(18, 36, 22, 32);
-      // sphere
-      c.circle(32, 29, 7); c.circle(32, 29, 7, 'g', Math.PI * 0.15, Math.PI * 0.85);
-      // cylinder
-      c.ellipse(47, 19, 5, 2);                                   // top cap
-      c.line(42, 19, 42, 35); c.line(52, 19, 52, 35);
-      c.ellipse(47, 35, 5, 2, 'w', 0, Math.PI);                  // front of the base
-      c.ellipse(47, 35, 5, 2, 'g', Math.PI, Math.PI * 2);        // hidden back of the base
-      // grouping bracket
-      c.line(9, 12, 52, 12, 'g'); c.line(9, 12, 9, 16, 'g'); c.line(52, 12, 52, 16, 'g');
-      c.fill(30, 11, 2, 2);
+      // centre cube (iso)
+      const cx = 32, t = 18, w = 8, h = 4.5, d = 9;            // sits on the ground line
+      const T = [cx, t], L = [cx - w, t + h], R = [cx + w, t + h], C = [cx, t + 2 * h];
+      c.poly([T, R, C, L], 'w', true);
+      c.line(...L, L[0], L[1] + d); c.line(...R, R[0], R[1] + d); c.line(...C, cx, C[1] + d);
+      c.line(L[0], L[1] + d, cx, C[1] + d); c.line(R[0], R[1] + d, cx, C[1] + d);
+      // spheres either side, with a grey equator
+      for (const sx of [12, 52]) {
+        c.circle(sx, 30, 6);
+        c.ellipse(sx, 30, 6, 2, 'g', 0, Math.PI);
+      }
+      // bracket
+      c.line(8, 9, 56, 9, 'g'); c.line(8, 9, 8, 13, 'g'); c.line(56, 9, 56, 13, 'g');
+      c.fill(cx - 1, 8, 2, 2);
     },
 
-    /* 3D Worlds — a perspective ground grid with a path into the distance */
+    /* 3D Worlds: one-point perspective, mirrored on the vanishing point:
+       white horizon and road edges, grey ground grid and centre line. */
     worlds(c) {
-      const vx = 32, vy = 14;
+      const vx = 32, vy = 13;
       c.line(2, vy, 62, vy);                                     // horizon
-      for (const bx of [-30, -8, 12, 32, 52, 72, 94]) c.line(vx, vy, bx, 43, 'g');
-      for (const yy of [18, 23, 30, 40]) c.line(2, yy, 62, yy, 'g');
-      c.curve([vx, vy], [30, 22], [44, 28], [36, 43]);            // path
-      c.curve([vx + 1, vy], [33, 24], [50, 30], [44, 43]);
-      c.fill(vx - 1, vy - 1, 2, 2);
+      for (const o of [-62, -40, -22, 22, 40, 62]) c.line(vx, vy, vx + o, 43, 'g');   // grid rays
+      for (const yy of [17, 22, 29, 39]) c.line(2, yy, 62, yy, 'g');                    // grid rows
+      c.line(vx - 1, vy + 1, vx - 10, 43);                       // road edges
+      c.line(vx + 1, vy + 1, vx + 10, 43);
+      c.line(vx, vy + 3, vx, 43, 'g');                           // centre line
+      c.fill(vx - 1, vy - 1, 2, 2);                              // vanishing point
     },
 
     /* Materials — a shaded sphere plus a column of swatches */
