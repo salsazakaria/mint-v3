@@ -388,10 +388,6 @@
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
   }
-  .size-\[200px\] {
-    width: 200px;
-    height: 200px;
-  }
   .size-full {
     width: 100%;
     height: 100%;
@@ -446,6 +442,9 @@
   }
   .w-\[82vw\] {
     width: 82vw;
+  }
+  .w-\[232px\] {
+    width: 232px;
   }
   .w-\[288px\] {
     width: 288px;
@@ -1041,10 +1040,6 @@
     .md\:aspect-\[21\/9\] {
       aspect-ratio: 21/9;
     }
-    .md\:size-\[220px\] {
-      width: 220px;
-      height: 220px;
-    }
     .md\:h-\[484px\] {
       height: 484px;
     }
@@ -1053,6 +1048,9 @@
     }
     .md\:min-h-\[540px\] {
       min-height: 540px;
+    }
+    .md\:w-\[264px\] {
+      width: 264px;
     }
     .md\:w-\[400px\] {
       width: 400px;
