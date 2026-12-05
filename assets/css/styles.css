@@ -68,8 +68,8 @@ canvas[data-dither] {
     border-radius: 9999px;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    font-weight: 600;           /* semibold on every button */
+    letter-spacing: -0.01em;    /* slightly tight, applied to every button */
     white-space: nowrap;
     user-select: none;
     transition: opacity 120ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
