@@ -27,6 +27,7 @@
   const WHITE = [240, 240, 240];   // formed mark, white half
   const AMBIENT = [92, 92, 92];    // background field
 
+  const OPACITY = 0.78;            // overall strength of the whole field
   const BUCKETS = 12;              // formation levels drawn in batches
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,7 +48,7 @@
     const host = root.closest('[data-m-field-host]') || root.parentElement;
     const quietEl = host.querySelector('[data-m-field-quiet]');
     const canvas = document.createElement('canvas');
-    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;opacity:' + OPACITY;
     root.appendChild(canvas);
     const ctx = canvas.getContext('2d');
 
