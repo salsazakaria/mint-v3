@@ -12,7 +12,7 @@ npm run build:css     # compiles assets/css/tailwind.css -> assets/css/tailwind.
 npm run dev           # serves the folder at http://localhost:3000
 ```
 
-Use `npm run watch:css` while editing markup. A compiled `tailwind.build.css` is already checked in, so `index.html` works straight away.
+Use `npm run watch:css` while editing markup. When you ship changed CSS or JS, bump the `?v=` on its `<link>`/`<script>` tag in `index.html` so returning visitors get the new file. A compiled `tailwind.build.css` is already checked in, so `index.html` works straight away.
 
 ## Structure
 
