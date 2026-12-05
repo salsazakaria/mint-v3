@@ -57,7 +57,7 @@ Buttons: `.btn .btn-primary` (white pill), `.btn .btn-secondary` (dark pill), `.
 
 ## Hero films
 
-The hero plays `assets/video/hero-01.mp4` then `hero-02.mp4` on a loop with a crossfade (`initHeroVideos` in `main.js`). The frame is `aspect-video` (16:9) to match the 1920×1080 sources, so nothing is cropped. Audio was stripped. Films pause when the hero is off-screen, the small bars bottom-right show progress and jump between films, and `prefers-reduced-motion` shows the first poster frame instead. **Intro:** on first load the opening film is drawn live as 1-bit Bayer dither (pixels resolve from 14px to 3px), dissolves into the real video by ~2.4s (`heroIntro` in `main.js`; timings are at the top of that function). The first film plays fully in black & white via `style="filter: grayscale(1)"` on its `<video>` tag; the second film is in colour.
+The hero plays `assets/video/hero-01.mp4`, `hero-02.mp4` then `hero-03.mp4` (13s cut, black & white baked in) on a loop with a crossfade (`initHeroVideos` in `main.js`). The frame is `aspect-video` (16:9) to match the 1920×1080 sources, so nothing is cropped. Audio was stripped. Films pause when the hero is off-screen, the small bars bottom-right show progress and jump between films, and `prefers-reduced-motion` shows the first poster frame instead. **Intro:** on first load the opening film is drawn live as 1-bit Bayer dither (pixels resolve from 14px to 3px), dissolves into the real video by ~2.4s (`heroIntro` in `main.js`; timings are at the top of that function). The first film plays fully in black & white via `style="filter: grayscale(1)"` on its `<video>` tag; the second film is in colour.
 
 To add or swap films, encode with:
 

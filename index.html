@@ -20,13 +20,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=477394" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=477394" />
-  <script src="assets/js/dither.js?v=477394" defer></script>
-  <script src="assets/js/dot-icons.js?v=477394" defer></script>
-  <script src="assets/js/ring-field.js?v=477394" defer></script>
-  <script src="assets/js/pixel-field.js?v=477394" defer></script>
-  <script src="assets/js/main.js?v=477394" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=477911" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=477911" />
+  <script src="assets/js/dither.js?v=477911" defer></script>
+  <script src="assets/js/dot-icons.js?v=477911" defer></script>
+  <script src="assets/js/ring-field.js?v=477911" defer></script>
+  <script src="assets/js/pixel-field.js?v=477911" defer></script>
+  <script src="assets/js/main.js?v=477911" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -115,8 +115,9 @@
         <!-- mobile: sidebar toggle (Polar-style), opens the drawer from the right -->
         <button data-menu-btn type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
           class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70 md:hidden">
-          <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12.5 3.5v13"/>
+          <!-- three lines, flat (square) ends -->
+          <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
           </svg>
         </button>
       </div>
@@ -137,8 +138,9 @@
         <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" />
       </a>
       <button data-menu-close type="button" aria-label="Close menu" class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70">
-        <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12.5 3.5v13"/>
+        <!-- close: an X with flat (square) ends, matching the menu icon -->
+        <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true">
+          <path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/>
         </svg>
       </button>
     </div>
@@ -162,7 +164,7 @@
          ===================================================================== -->
     <section class="relative isolate mx-auto max-w-[1376px] px-6 pt-12 md:px-12">
       <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-4xl" data-reveal>
-        Production-ready 3D,<br />
+        Production-ready <span class="text-muted">3D,</span><br />
         <span class="text-muted">made in your browser</span>
       </h1>
       <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="120">
@@ -185,6 +187,9 @@
             <video data-hero-video class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700"
               src="assets/video/hero-02.mp4" poster="assets/video/hero-02-poster.jpg"
               muted playsinline preload="metadata" aria-label="Persona Band models made with Mint in knit, suede and liquid finishes"></video>
+            <video data-hero-video class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700"
+              src="assets/video/hero-03.mp4" poster="assets/video/hero-03-poster.jpg"
+              muted playsinline preload="metadata" aria-label="Console model made with Mint, shown in black and white"></video>
 
             <!-- intro: the first film is drawn live as 1-bit Bayer dither, pixels resolve finer, then it dissolves into the real video -->
             <canvas data-hero-dither class="pointer-events-none absolute inset-0 z-[5] size-full bg-ink [image-rendering:pixelated]" aria-hidden="true"></canvas>
@@ -193,13 +198,19 @@
             <div class="absolute bottom-3 right-3 z-[6] flex gap-1.5 md:bottom-4 md:right-4" role="tablist" aria-label="Hero films">
               <button type="button" data-hero-seg role="tab" aria-label="Play film 1" class="h-1 w-8 overflow-hidden rounded-full bg-white/25"><span class="block h-full w-0 bg-white"></span></button>
               <button type="button" data-hero-seg role="tab" aria-label="Play film 2" class="h-1 w-8 overflow-hidden rounded-full bg-white/25"><span class="block h-full w-0 bg-white"></span></button>
+              <button type="button" data-hero-seg role="tab" aria-label="Play film 3" class="h-1 w-8 overflow-hidden rounded-full bg-white/25"><span class="block h-full w-0 bg-white"></span></button>
             </div>
           </div>
         </div>
 
         <!-- Hero aside -->
         <!-- copy + Features sit together at the bottom, flush with the video (desktop) -->
-        <aside class="flex flex-col justify-start lg:col-span-4 lg:justify-end" data-reveal data-reveal-delay="200">
+        <aside class="flex flex-col justify-start lg:col-span-4 lg:justify-between" data-reveal data-reveal-delay="200">
+          <!-- minimal arrow, top-left beside the video (desktop); click = next film -->
+          <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:block" aria-label="Next film">
+            <svg viewBox="0 0 24 14" class="block h-[14px] w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true"><path d="M0 7h22.5M16.5 1l6 6-6 6"/></svg>
+          </button>
+          <div>
           <p class="text-lg leading-7 text-white md:text-xl md:leading-8">
             Ship 3D.
             <span class="text-muted">Modeled the way an artist would, with clean topology, true scale and every part named.</span>
@@ -213,6 +224,7 @@
               <li><a href="#glb" class="transition-opacity hover:opacity-60">GLB delivery</a></li>
               <li><a href="#agents" class="transition-opacity hover:opacity-60">MCP for agents</a></li>
             </ul>
+          </div>
           </div>
         </aside>
       </div>

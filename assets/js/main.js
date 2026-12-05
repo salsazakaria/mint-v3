@@ -193,6 +193,8 @@
       });
     });
     segs.forEach((s, i) => s.addEventListener('click', () => play(i)));
+    const nextBtn = document.querySelector('[data-hero-next]');
+    nextBtn && nextBtn.addEventListener('click', () => play((current + 1) % vids.length));
 
     // pause when the hero scrolls out of view, resume when it returns
     new IntersectionObserver((entries) => {
