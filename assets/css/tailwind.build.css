@@ -473,6 +473,9 @@
   .h-\[18px\] {
     height: 18px;
   }
+  .h-\[19px\] {
+    height: 19px;
+  }
   .h-\[72px\] {
     height: 72px;
   }
@@ -1140,6 +1143,9 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:inline {
+      display: inline;
+    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
