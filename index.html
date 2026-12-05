@@ -20,13 +20,14 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=481233" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=481233" />
-  <script src="assets/js/dither.js?v=481233" defer></script>
-  <script src="assets/js/dot-icons.js?v=481233" defer></script>
-  <script src="assets/js/ring-field.js?v=481233" defer></script>
-  <script src="assets/js/m-field.js?v=481233" defer></script>
-  <script src="assets/js/main.js?v=481233" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=481575" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=481575" />
+  <script src="assets/js/dither.js?v=481575" defer></script>
+  <script src="assets/js/dot-icons.js?v=481575" defer></script>
+  <script src="assets/js/ring-field.js?v=481575" defer></script>
+  <script src="assets/js/swarm-field.js?v=481575" defer></script>
+  <script src="assets/js/m-field.js?v=481575" defer></script>
+  <script src="assets/js/main.js?v=481575" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -163,6 +164,8 @@
          Hero
          ===================================================================== -->
     <section class="relative isolate mx-auto max-w-[1376px] px-6 pt-12 md:px-12">
+      <!-- cursor swarm in the open space top-right (assets/js/swarm-field.js); desktop only -->
+      <canvas data-swarm-zone class="swarm-mask pointer-events-none absolute -z-10 hidden lg:block" aria-hidden="true"></canvas>
       <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-4xl" data-reveal>
         Production-ready <span class="text-muted">3D,</span><br />
         <span class="text-muted">made in your browser</span>
@@ -178,7 +181,7 @@
       <div class="mt-16 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-12">
         <!-- Hero visual: two Mint showcase films, played back to back (muted, no audio track).
              The frame is 16:9 to match the 1920x1080 sources, so nothing is cropped. -->
-        <div class="relative overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel lg:col-span-8">
+        <div class="relative overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel lg:col-span-8" data-swarm-avoid>
           <div class="relative aspect-video" data-hero-videos>
             <!-- first film plays fully in black & white -->
             <video data-hero-video class="absolute inset-0 size-full object-cover transition-opacity duration-700" style="filter: grayscale(1)"
@@ -210,7 +213,7 @@
           <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:block" aria-label="Next film">
             <svg viewBox="0 0 24 14" class="block h-[14px] w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true"><path d="M0 7h22.5M16.5 1l6 6-6 6"/></svg>
           </button>
-          <div>
+          <div data-swarm-stop>
           <p class="text-lg leading-7 text-white md:text-xl md:leading-8">
             Ship 3D.
             <span class="text-muted">Modeled the way an artist would, with clean topology, true scale and every part named.</span>

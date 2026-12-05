@@ -270,6 +270,15 @@ details[open] .plus { transform: rotate(45deg); }
   .agent-switch, .agent-trigger, .agent-item, .agent-menu, .agent-mitem, .agent-chev { transition: none !important; }
 }
 
+/* ---------- cursor swarm (hero, top-right) ----------
+   Soft edges so pixels fade out instead of being clipped at the area's border. */
+.swarm-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+
 /* ---------- M field (closing CTA) ----------
    Softens the pixel swarm toward the panel edges so the mark sits in the middle. */
 .m-field-mask {
