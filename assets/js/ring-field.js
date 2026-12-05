@@ -144,7 +144,7 @@
         const wid = vis > 0.55 ? 2 : 1.5;
         const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
         const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
-        const a = Math.min(0.62, vis * 0.75);  // softened + capped so text over the field stays crisp
+        const a = Math.min(0.8, vis * 0.95);   // capped so text over the field stays crisp
 
         ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
         ctx.fillStyle = `rgba(${r},${gg},${b},${a.toFixed(3)})`;
