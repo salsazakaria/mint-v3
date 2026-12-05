@@ -13,6 +13,7 @@
      white / dark grey / mid grey (black & white), swept around the ring by angle.
 
    No cursor (touch, or pointer outside): the ring drifts on a slow path.
+   Click / tap: a soft ripple travels out from the point and nudges particles.
    Pauses off-screen and in hidden tabs. prefers-reduced-motion: one still
    frame with the ring centred.
 
@@ -76,6 +77,12 @@
     const ring = { x: 0, y: 0 };
     const target = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0, active: false };
+    // click / tap ripples
+    const ripples = [];
+    const RIPPLE_SPEED = 520;   // px per second
+    const RIPPLE_WIDTH = 50;    // thickness of the wave, px
+    const RIPPLE_PUSH = 9;      // max outward nudge, px
+    const RIPPLE_LIFE = 1.6;    // seconds
 
     function resize() {
       const r = root.getBoundingClientRect();
@@ -131,6 +138,8 @@
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // drop finished ripples
+      for (let q = ripples.length - 1; q >= 0; q--) if ((now - ripples[q].start) / 1000 > RIPPLE_LIFE) ripples.splice(q, 1);
 
       const band = 0.24;           // ring thickness, as a share of R
       const push = R * 0.06;       // outward displacement at the band
@@ -149,11 +158,22 @@
         const sparkle = noise(x0 * 0.03 + 50, y0 * 0.03 + t * 0.6);
         vis *= 0.55 + sparkle * 0.9;
         vis *= 0.65 + seed[k] * 0.5;
+        // click ripples: a soft ring of light that travels outward and nudges particles
+        let rpx = 0, rpy = 0;
+        for (let q = 0; q < ripples.length; q++) {
+          const rp = ripples[q], age = (now - rp.start) / 1000;
+          const rdx = x0 - rp.x, rdy = y0 - rp.y, rd = Math.sqrt(rdx * rdx + rdy * rdy) || 1;
+          const front = age * RIPPLE_SPEED, fall = Math.pow(1 - age / RIPPLE_LIFE, 2);
+          const wave = Math.exp(-Math.pow((rd - front) / RIPPLE_WIDTH, 2)) * fall;
+          if (wave < 0.01) continue;
+          vis += wave * 1.1 * (0.6 + seed[k] * 0.6);
+          rpx += (rdx / rd) * wave * RIPPLE_PUSH; rpy += (rdy / rd) * wave * RIPPLE_PUSH;
+        }
         if (vis < 0.06) continue;
 
         const ux = dx / d, uy = dy / d;
         const out = push * Math.exp(-g * g) * (0.6 + wob);
-        const x = x0 + ux * out, y = y0 + uy * out;
+        const x = x0 + ux * out + rpx, y = y0 + uy * out + rpy;
 
         // rectangle, pointing away from the ring's centre
         const len = 2 + vis * 6.5;
@@ -184,6 +204,15 @@
       pointer.x = x; pointer.y = y;
     }, { passive: true });
     document.addEventListener('pointerleave', () => { pointer.active = false; });
+    // a click or tap anywhere over the field (buttons included) sends out a ripple
+    window.addEventListener('pointerdown', (e) => {
+      if (REDUCED) return;
+      const r = root.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+      ripples.push({ x, y, start: performance.now() });
+      if (ripples.length > 4) ripples.shift();
+    }, { passive: true });
 
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(root);
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
