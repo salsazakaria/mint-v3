@@ -16,7 +16,6 @@
     try { if (localStorage.getItem('mint.sidebar') === 'collapsed') document.documentElement.dataset.sidebar = 'collapsed'; } catch (e) {}
   </script>
   <script src="assets/js/dot-icons.js?v=569191" defer></script>
-  <script src="assets/js/ring-field.js?v=569191" defer></script>
   <script src="assets/js/main.js?v=569191" defer></script>
   <script src="assets/js/dashboard.js?v=569191" defer></script>
 </head>
@@ -148,9 +147,7 @@
       </a>
     </header>
 
-    <section class="relative isolate grid min-h-0 flex-1 place-items-center overflow-hidden px-6" aria-live="polite">
-      <!-- cursor ring field, the sign-in dialog's background: shows while the cursor is over the panel (desktop) -->
-      <div data-ring-field data-hover-reveal data-spacing="22" data-radius="0.3" class="pointer-events-none absolute inset-0 -z-10 opacity-30" aria-hidden="true"></div>
+    <section class="relative grid min-h-0 flex-1 place-items-center overflow-hidden px-6" aria-live="polite">
 
       <div class="flex w-full max-w-[420px] flex-col items-center text-center">
         <div class="corner-card dash-empty-art grid h-[150px] w-[216px] place-items-center border border-line bg-ink/60">

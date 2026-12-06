@@ -67,7 +67,7 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | 13 | Sign-in dialog | `#signin`, `[data-signin]` | `initSignin`, ring-field.js |
 | 14 | Footer: agents, language menu, links, pixel field | `footer` | `initLangMenu`, `initAgentSetup`, pixel-field.js |
 
-**dashboard.html** (signed-in, adapted from mint-v2's dashboard). Sidebar: collapse to an icon rail on desktop (Ctrl/⌘+B, remembered), drawer on phones. "Connect your agent" is a split button: the left half is a `[data-agent-setup]` item (main.js copies the prompt and shows the tooltip), the right half picks another agent. The asset tabs swap the empty state's crumb, copy and pixel icon (dot-icons.js). The main panel has the ring field behind it, shown on hover like the sign-in dialog. Hooks are `[data-dash-*]`; styles are the "Dashboard" block at the end of styles.css.
+**dashboard.html** (signed-in, adapted from mint-v2's dashboard). Sidebar: collapse to an icon rail on desktop (Ctrl/⌘+B, remembered), drawer on phones. "Connect your agent" is a split button: the left half is a `[data-agent-setup]` item (main.js copies the prompt and shows the tooltip), the right half picks another agent. The asset tabs swap the empty state's crumb, copy and pixel icon (dot-icons.js). Hooks are `[data-dash-*]`; styles are the "Dashboard" block at the end of styles.css.
 
 ## Design tokens
 
