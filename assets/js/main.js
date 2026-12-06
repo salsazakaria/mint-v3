@@ -525,8 +525,12 @@
       err.classList.toggle('hidden', ok);
       email.setAttribute('aria-invalid', String(!ok));
       if (!ok) { email.focus(); return; }
-      // TODO: send the email to Mint's sign-in flow.
+      // TODO: send the email to Mint's sign-in flow. Until then, go straight to the dashboard preview.
+      location.href = 'dashboard.html';
     });
+    const google = dlg.querySelector('[data-signin-google]');
+    // TODO: start Mint's Google OAuth here. Until then, go straight to the dashboard preview.
+    google && google.addEventListener('click', () => { location.href = 'dashboard.html'; });
     email.addEventListener('input', () => { err.classList.add('hidden'); email.removeAttribute('aria-invalid'); });
   }
 

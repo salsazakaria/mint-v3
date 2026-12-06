@@ -223,5 +223,5 @@
   const boot = () => document.querySelectorAll('[data-dot-icon]').forEach(mount);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-  window.MintDotIcons = { ICONS };
+  window.MintDotIcons = { ICONS, mount };   // mount(el): start an icon added after load (dashboard)
 })();

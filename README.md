@@ -28,10 +28,12 @@ V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html
 
 ```
 index.html                    the whole page; every section starts with a comment block
+dashboard.html                signed-in "My assets" dashboard (sidebar, agent picker, empty states)
 assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (don't edit by hand)
 assets/css/styles.css         custom CSS (buttons, reveals, drawer, agent bar, FAQ, dialog…), one commented block per feature
 assets/js/main.js             page interactions; the header lists every init* function
+assets/js/dashboard.js        dashboard: sidebar collapse/drawer, agent picker, asset tabs, menus
 assets/js/dither.js           Bayer dither renderer (`wave` scene) + [data-dither-reveal] dissolve
 assets/js/dot-icons.js        feature-card icons drawn in square pixels
 assets/js/ring-field.js       ring of dashes that follows the cursor (agents section, sign-in popup)
@@ -39,7 +41,7 @@ assets/js/topo-field.js       bento 01: torus wireframe, cursor "retopologises" 
 assets/js/glow-field.js       hero: soft grey glow that follows the cursor (top-right space, desktop)
 assets/js/m-field.js          closing CTA: pixels swarm into the Mint M as the cursor nears
 assets/js/pixel-field.js      footer: cursor pixel grid (port of the mint.gg v2 hero)
-assets/img/                   logo mark + favicon
+assets/img/                   logo mark, favicon, placeholder avatar
 assets/video/                 muted H.264 films + poster frames
 netlify.toml                  publish ".", no build command
 ```
@@ -64,6 +66,8 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | 12 | Closing CTA with the M field | `[data-m-field-host]` | m-field.js |
 | 13 | Sign-in dialog | `#signin`, `[data-signin]` | `initSignin`, ring-field.js |
 | 14 | Footer: agents, language menu, links, pixel field | `footer` | `initLangMenu`, `initAgentSetup`, pixel-field.js |
+
+**dashboard.html** (signed-in, adapted from mint-v2's dashboard). Sidebar: collapse to an icon rail on desktop (Ctrl/⌘+B, remembered), drawer on phones. "Connect your agent" is a split button: the left half is a `[data-agent-setup]` item (main.js copies the prompt and shows the tooltip), the right half picks another agent. The asset tabs swap the empty state's crumb, copy and pixel icon (dot-icons.js). The main panel has the ring field behind it, shown on hover like the sign-in dialog. Hooks are `[data-dash-*]`; styles are the "Dashboard" block at the end of styles.css.
 
 ## Design tokens
 
@@ -126,7 +130,8 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 
 ## Before launch (TODO)
 
-- **Auth.** Wire the sign-in dialog: point "Continue with Google" at Mint's OAuth start, and post the email form to Mint's sign-in endpoint (`initSignin` in main.js).
+- **Auth.** Wire the sign-in dialog: point "Continue with Google" at Mint's OAuth start, and post the email form to Mint's sign-in endpoint (`initSignin` in main.js). Until then both go straight to `dashboard.html`.
+- **Dashboard data.** `dashboard.html` shows a placeholder user (name, email, avatar), a fixed 5,000 Credits balance and zero assets. Load the account, balance and assets from Mint's API, render a grid when there are assets, and wire Refresh, Account, Sign out and Create a 3D model.
 - **Agent setup.** Set `CLAUDE_URL` (the Claude connector link) and the real per-agent `AGENT_PROMPT` in main.js.
 - **Placeholder links (`href="#"`).** Create a 3D model (hero, closing CTA, footer), the agent links in the top bar, Tools, Explore, Brandkit, X, and the Mint logo links.
 - **Library.** The 12 thumbnails load from `https://mint.gg/free-3d-models/...` and match mint.gg's "New free 3D models" at handoff. Refresh them, or render the grid from Mint's API. Same-origin images would also allow real canvas dithering instead of the CSS `.photo-dither` treatment.
