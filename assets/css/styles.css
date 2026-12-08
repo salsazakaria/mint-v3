@@ -29,7 +29,7 @@ body {
   letter-spacing: 0.01em;
 }
 
-/* Headings: -4% tracking (Polar-style tight display type) */
+/* Headings: -4% tracking (tight display type) */
 h1, h2, h3 { letter-spacing: -0.04em; }
 
 ::selection { background: #f2412e; color: #fff; }
@@ -55,7 +55,7 @@ canvas[data-dither] {
   z-index: 5;
 }
 
-/* ---------- buttons (Polar-style pills) ----------
+/* ---------- buttons (pills) ----------
    Inside the components layer so Tailwind utilities (hidden, md:inline-flex…) win. */
 @layer components {
   .btn {
@@ -347,7 +347,7 @@ details > summary::-webkit-details-marker { display: none; }
 /* ---------- feature-card icons (ring-field style, canvas) ---------- */
 .dot-icon { display: block; }
 
-/* ---------- corner brackets on hover (Polar-style) ----------
+/* ---------- corner brackets on hover ----------
    Used by the feature cards (.kind-card) and the "Built for you" grid (.corner-card).
    Four L-shaped brackets sit on the card's corners, drawn with one pseudo
    element and eight gradient strokes. They glide out from slightly inside

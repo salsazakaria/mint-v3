@@ -56,7 +56,7 @@
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
 
-  // Subtle "silk wave" field similar in spirit to Polar's grayscale photography.
+  // Subtle "silk wave" field in the spirit of grayscale photography.
   function waveValue(i, j, cols, rows, t, amp = 1) {
     const x = i / cols, y = j / rows;
     const f1 = Math.sin(x * 9 + Math.sin(y * 3.2 + t * 0.35) * 2.4 + t * 0.25);

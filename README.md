@@ -1,6 +1,6 @@
 # Mint — site v3
 
-The mint.gg landing page, rebuilt in a Polar-inspired style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and a few accents.
+The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and a few accents.
 
 Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies, no build step needed to serve it.
 
@@ -82,7 +82,7 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | `mint` | `#f2412e` | logo mark and live dot only |
 
 - **Type:** Geist and Geist Mono from `@fontsource-variable` on jsDelivr (self-host if you prefer). Headings use `letter-spacing: -0.04em` (styles.css).
-- **Layout:** container `max-w-[1376px] px-6 md:px-12` (1280px content, as on Polar); nav is 72px tall.
+- **Layout:** container `max-w-[1376px] px-6 md:px-12` (1280px content); nav is 72px tall.
 - **Media corners:** `rounded-[7.6px] border border-[#181818]` on every film and clip.
 - **Headline pattern**, used on every section:
 
