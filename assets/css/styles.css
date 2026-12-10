@@ -551,3 +551,65 @@ html:has(.signin[open]) { overflow: hidden; }
 }
 .prompt-chip:hover { border-color: #3a3a3a; background: #181818; color: #fff; }
 .prompt-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ==========================================================================
+   Create a 3D model (chat.html, assets/js/chat.js)
+   ========================================================================== */
+.chat[data-state='empty'] .chat-scroll { display: none; }
+.chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: center; overflow-y: auto; padding-block: 48px; }
+.chat[data-state='empty'] .chat-foot { display: none; }
+.chat[data-state='thread'] .chat-intro,
+.chat[data-state='thread'] .chat-starters { display: none; }
+.chat[data-state='thread'] .composer { margin-top: 0; }
+.chat[data-state='thread'] .chat-dock { position: relative; }
+.chat[data-state='thread'] .chat-dock::before { /* fade the thread out behind the composer */
+  content: ''; position: absolute; inset: -40px 0 100% 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #090909);
+}
+
+.composer {
+  border: 1px solid #2a2a2a; border-radius: 20px; background: #121212;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+.composer:hover { border-color: #363636; }
+.composer:focus-within { border-color: #5c5c5c; background: #141414; }
+.composer textarea { scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
+
+.composer-tool {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+  border: 1px solid #262626; border-radius: 9999px; color: #c9c9c9; font-size: 14px;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.composer-tool svg { width: 16px; height: 16px; flex: none; }
+.composer-tool:hover { border-color: #3a3a3a; background: #181818; color: #fff; }
+
+.oneclick-chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 5px;
+  border: 1px solid #262626; border-radius: 9999px; background: #121212; color: #d9d9d9; font-size: 14px;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.oneclick-chip img { width: 24px; height: 24px; border-radius: 9999px; object-fit: cover; filter: grayscale(1) contrast(1.05); background: #1a1a1a; }
+.oneclick-chip:hover { border-color: #3a3a3a; background: #181818; color: #fff; }
+.example-chip {
+  height: 30px; padding: 0 12px; border: 1px solid #212121; border-radius: 9999px;
+  color: #858585; font-size: 13px; transition: border-color 150ms ease, color 150ms ease;
+}
+.example-chip:hover { border-color: #3a3a3a; color: #fff; }
+.composer-tool:focus-visible, .oneclick-chip:focus-visible, .example-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* build steps: grey square → pulsing white square → check */
+.build-step { display: flex; align-items: center; gap: 10px; color: #5c5c5c; transition: color 300ms ease; }
+.build-step::before { content: ''; width: 7px; height: 7px; flex: none; background: #2a2a2a; }
+.build-step[data-status='active'] { color: #fff; }
+.build-step[data-status='active']::before { background: #fff; animation: build-pulse 1.2s ease-in-out infinite; }
+.build-step[data-status='done'] { color: #858585; }
+.build-step[data-status='done']::before {
+  width: 9px; height: 9px; margin: 0 -1px; background: #d9d9d9;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 4.5l2.2 2.2L8 2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 4.5l2.2 2.2L8 2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@keyframes build-pulse { 50% { opacity: 0.25; } }
+.chat-turn { animation: turn-in 400ms var(--ease-out) both; }
+@keyframes turn-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .chat-turn, .build-step[data-status='active']::before { animation: none; } }
+.chat[data-state='thread'] .composer textarea { min-height: 56px; }

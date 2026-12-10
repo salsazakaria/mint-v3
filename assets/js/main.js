@@ -18,7 +18,7 @@
      initAgentSetup   click an agent: copy setup prompt + tooltip
      initFaqScroll    FAQ opens one question at a time as you scroll (desktop)
      initSignin       sign-in dialog (also opens on a 'mint:signin' event)
-     initPrompt       hero prompt: chips fill the field, Build opens sign-in
+     initPrompt       hero prompt: Build / chips open chat.html and start the build
 
    Placeholders to replace before launch: CLAUDE_URL, AGENT_PROMPT (below),
    and the auth calls in initSignin.
@@ -485,10 +485,9 @@
   }
 
   /* ---------- hero prompt ----------
-     [data-prompt] form: Build with an empty field focuses it; with text it keeps the
-     prompt (sessionStorage 'mint.prompt') and opens the sign-in dialog.
-     A [data-prompt-chip] fills the field with its label and builds in one click.
-     TODO: hand the prompt to Mint's create flow (after sign-in) instead. */
+     [data-prompt] form: Build with an empty field focuses it; with text it opens
+     chat.html?prompt=…&build=1, which starts the build there.
+     A [data-prompt-chip] fills the field with its label and builds in one click. */
   function initPrompt() {
     const form = document.querySelector('[data-prompt]');
     if (!form) return;
@@ -498,16 +497,15 @@
     const mq = window.matchMedia('(max-width: 639px)');
     const fit = () => { input.placeholder = mq.matches ? short : long; };
     fit(); mq.addEventListener('change', fit);
-    const build = (from) => {
+    const build = () => {
       const text = input.value.trim();
       if (!text) { input.focus(); return; }
-      try { sessionStorage.setItem('mint.prompt', text); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('mint:signin', { detail: { from } }));
+      location.href = 'chat.html?' + new URLSearchParams({ prompt: text.slice(0, 8000), build: '1' });
     };
-    form.addEventListener('submit', (e) => { e.preventDefault(); build(form.querySelector('[type="submit"]')); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); build(); });
     form.querySelectorAll('[data-prompt-chip]').forEach((chip) => chip.addEventListener('click', () => {
       input.value = chip.textContent.trim();
-      build(chip);
+      build();
     }));
   }
 

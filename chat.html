@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+  <title>Create a 3D model — Mint</title>
+  <meta name="description" content="Describe a 3D model and watch it build in your browser. Clean topology at true scale with separate parts and materials." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#090909" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=896022" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=896022" />
+  <script src="assets/js/dither.js?v=896022" defer></script>
+  <script src="assets/js/ring-field.js?v=896022" defer></script>
+  <script src="assets/js/main.js?v=896022" defer></script>
+  <script src="assets/js/chat.js?v=896022" defer></script>
+</head>
+
+<!-- =========================================================================
+     Create a 3D model (chat). Rework of mint.gg/chat in the landing page style.
+     Two states on <main data-chat data-state="empty|thread"> (assets/js/chat.js):
+       empty   headline, composer, 1-click builds, examples
+       thread  your messages + a build card per message, composer docked below
+     Opens with ?prompt=… (fills the composer) and &build=1 (starts right away),
+     which is how the landing page's prompt and "Create a 3D model" buttons link here.
+     TODO: wire Mint's build API (chat.js: startBuild) and photo upload.
+     ========================================================================= -->
+<body class="h-[100dvh] overflow-hidden bg-ink font-sans text-base text-muted antialiased">
+<div class="flex h-full flex-col">
+
+  <header class="shrink-0 border-b border-line">
+    <nav class="mx-auto flex h-16 max-w-[1376px] items-center justify-between px-6 md:px-12" aria-label="Main">
+        <a href="index.html" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
+          <span class="grid size-7 place-items-center rounded-md bg-mint">
+            <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto invert-0" style="filter:brightness(0) invert(1)" />
+          </span>
+          <!-- pixel wordmark -->
+          <svg class="h-[15px] w-auto" viewBox="0 0 49.2115 17.5847" fill="currentColor" aria-hidden="true">
+            <path d="M0 14.0543H3.51382V17.5677H0V14.0543ZM0 10.5409H3.51382V14.0543H0V10.5409ZM0 7.02746H3.51382V10.5409H0V7.02746ZM0 3.51402H3.51382V7.02746H0V3.51402ZM3.51382 3.51402H7.02726V7.02746H3.51382V3.51402ZM7.02726 7.02746H10.5407V10.5409H7.02726V7.02746ZM7.02726 10.5409H10.5407V14.0543H7.02726V10.5409ZM7.02726 14.0543H10.5407V17.5677H7.02726V14.0543ZM10.5407 3.51402H14.0541V7.02746H10.5407V3.51402ZM14.0541 7.02746H17.5675V10.5409H14.0541V7.02746ZM14.0541 10.5409H17.5675V14.0543H14.0541V10.5409ZM14.0541 14.0543H17.5675V17.5677H14.0541V14.0543Z"/>
+            <path d="M21.0961 14.0536H24.6096V17.567H21.0961V14.0536ZM21.0961 10.5401H24.6096V14.0536H21.0961V10.5401ZM21.0961 7.02674H24.6096V10.5401H21.0961V7.02674ZM21.0961 0H24.6096V3.5133H21.0961V0Z"/>
+            <path d="M28.1175 14.0543H31.631V17.5677H28.1175V14.0543ZM28.1175 10.5409H31.631V14.0543H28.1175V10.5409ZM28.1175 7.02746H31.631V10.5409H28.1175V7.02746ZM28.1175 3.51402H31.631V7.02746H28.1175V3.51402ZM31.631 3.51402H35.1444V7.02746H31.631V3.51402ZM35.1444 7.02746H38.6579V10.5409H35.1444V7.02746ZM35.1444 10.5409H38.6579V14.0543H35.1444V10.5409ZM35.1444 14.0543H38.6579V17.5677H35.1444V14.0543Z"/>
+            <path d="M42.1575 0H45.671V3.5133H42.1575V0ZM42.1575 3.5133H45.671V7.02674H42.1575V3.5133ZM42.1575 7.02674H45.671V10.5401H42.1575V7.02674ZM42.1575 10.5401H45.671V14.0536H42.1575V10.5401ZM42.1575 14.0536H45.671V17.567H42.1575V14.0536ZM45.671 14.0536H49.1844V17.567H45.671V14.0536ZM45.671 3.5133H49.1844V7.02674H45.671V3.5133Z"/>
+          </svg>
+        </a>
+      <div class="flex items-center gap-2">
+        <a href="https://docs.mint.gg/integrations/mcp" class="nav-link mr-3 hidden text-[15px] sm:inline">Connect to Mint MCP</a>
+        <a href="chat.html" class="btn btn-secondary hidden h-10 px-4" data-chat-new>New build</a>
+        <button type="button" class="btn btn-primary h-10 px-4" data-signin aria-haspopup="dialog">Sign in</button>
+      </div>
+    </nav>
+  </header>
+
+  <main data-chat data-state="empty" class="chat relative flex min-h-0 flex-1 flex-col">
+    <!-- thread: your messages and their builds (hidden while empty) -->
+    <div class="chat-scroll relative min-h-0 flex-1 overflow-y-auto" data-chat-scroll>
+      <ol class="mx-auto flex w-full max-w-[760px] flex-col gap-8 px-6 pb-10 pt-10" data-chat-thread aria-live="polite"></ol>
+    </div>
+
+    <!-- composer: centred in the empty state, docked to the bottom in the thread -->
+    <div class="chat-dock shrink-0 px-6" data-chat-dock>
+      <div class="mx-auto w-full max-w-[760px]">
+        <div class="chat-intro" data-chat-intro>
+          <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-[42px]">
+            Create a 3D model<br />
+            <span class="text-muted">and watch it build in your browser</span>
+          </h1>
+          <p class="mt-5 max-w-[620px] text-[15px] leading-6 text-muted">Describe the model. A build usually takes about 5 minutes. Your first build is free, no account needed; sign in afterwards to download and keep it.</p>
+        </div>
+
+        <form class="composer mt-10" data-chat-form>
+          <label for="chat-input" class="sr-only">Describe your model</label>
+          <textarea id="chat-input" name="prompt" rows="3" maxlength="8000" data-chat-input
+            placeholder="Describe, attach images, or paste Maps/property links"
+            class="block max-h-[38vh] min-h-[84px] w-full resize-none bg-transparent px-5 pt-4 text-[15px] leading-6 text-white placeholder:text-dim outline-none"></textarea>
+          <div class="flex items-center justify-between gap-3 px-3 pb-3 pt-2">
+            <!-- TODO: photo upload needs an account on mint.gg; until wired it opens sign-in -->
+            <button type="button" class="composer-tool" data-signin aria-haspopup="dialog" title="Sign in free (+5,000 Credits) to turn reference photos into 3D models">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.75" r="1.25"/><path d="M14 10.5l-3.5-3.5L4 13"/></svg>
+              <span>Upload photo</span>
+            </button>
+            <div class="flex items-center gap-3">
+              <span class="hidden font-mono text-[11px] text-dim sm:inline" data-chat-count aria-hidden="true"></span>
+              <button type="submit" class="btn btn-primary h-10 px-4" data-chat-submit>
+                <span data-chat-submit-label>Build it free</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="chat-starters" data-chat-starters>
+          <!-- start a build in one click (hidden once you type) -->
+          <div class="mt-5 flex flex-wrap items-center gap-2" data-chat-oneclick>
+            <span class="mr-1 text-[13px] text-dim">Start a free build in 1 click:</span>
+            <button type="button" class="oneclick-chip" data-chat-build="Sports car" title="Start building a sports car immediately"><img src="https://mint.gg/free-3d-models/1960s-italian-sports-car.webp" alt="" loading="lazy" />Sports car</button>
+            <button type="button" class="oneclick-chip" data-chat-build="Dragon miniature" title="Start building a dragon miniature immediately"><img src="https://mint.gg/free-3d-models/blue-ice-dragon.webp" alt="" loading="lazy" />Dragon miniature</button>
+            <button type="button" class="oneclick-chip" data-chat-build="Cartoon robot" title="Start building a cartoon robot immediately"><img src="https://mint.gg/free-3d-models/cartoon-blue-robot.webp" alt="" loading="lazy" />Cartoon robot</button>
+            <button type="button" class="oneclick-chip" data-chat-build="Modern armchair" title="Start building a modern armchair immediately"><img src="https://mint.gg/free-3d-models/mid-century-modern-armchair.webp" alt="" loading="lazy" />Modern armchair</button>
+            <button type="button" class="oneclick-chip" data-chat-build="Medieval sword" title="Start building a medieval sword immediately"><img src="https://mint.gg/free-3d-models/medieval-longsword.webp" alt="" loading="lazy" />Medieval sword</button>
+            <button type="button" class="oneclick-chip" data-chat-build="Cozy cabin" title="Start building a cozy cabin immediately"><img src="https://mint.gg/free-3d-models/cabin-in-the-woods.webp" alt="" loading="lazy" />Cozy cabin</button>
+          </div>
+          <!-- fill the composer with a detailed example -->
+          <div class="mt-6 border-t border-line pt-5">
+            <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-dim">Or start from an example</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" class="example-chip" data-chat-example="A 1970s British café racer motorcycle, 2.05 m long, 0.70 m wide at the clip-on bars and 1.05 m tall, with a 1.40 m wheelbase. Build a tubular steel twin-cradle frame, a 750 cc air-cooled parallel-twin engine with finned cylinders, two upswept megaphone exhausts, a teardrop fuel tank with knee recesses, a humped single seat, telescopic front forks, twin rear shocks and 18-inch wire-spoked wheels with drum brakes. Gloss racing-green paint, polished chrome, brushed aluminium engine covers and a black leather seat. High detail on the engine, wheels and controls. One finished model at real-world scale, ready for games." title="Fill in the motorcycle example">Motorcycle</button>
+              <button type="button" class="example-chip" data-chat-example="A 1960s front-engined two-seat grand-touring coupé, 4.45 m long, 1.66 m wide and 1.20 m tall, with a 2.40 m wheelbase. Long sculpted bonnet with a central power bulge, covered round headlamps, an oval grille, a fastback roof with a curved rear hatch, and chrome wire wheels on 185/70 R15 tyres. Real window openings with a visible interior: two leather bucket seats, a wood-rim steering wheel and round gauges in a painted dash. Silver metallic paint, chrome bumpers and trim, lightly tinted glass and red leather. High detail on the body panels, wheels and cabin. One finished model at real-world scale, ready for games." title="Fill in the sports car example">Sports car</button>
+              <button type="button" class="example-chip" data-chat-example="A modern standalone virtual-reality headset. The visor is 0.19 m wide, 0.11 m tall and 0.09 m deep, on an adjustable head strap. Build a curved front shell with four small camera windows at the corners, a vent grille along the top edge, a soft fabric face gasket around two round lenses, side strap arms, a rigid rear head cradle with a tightening dial, a USB-C port and a volume rocker. Matte white polycarbonate, a glossy black front panel, grey knit fabric and soft-touch rubber. Fine detail on the lenses, seams and buttons. One finished model at real-world scale, ready for games." title="Fill in the vr headset example">VR headset</button>
+              <button type="button" class="example-chip" data-chat-example="A single-group lever espresso machine for a home bar, 0.32 m wide, 0.45 m deep and 0.42 m tall. Build a box body with polished stainless steel side panels, a chrome brew group with a tall spring lever and black ball handle, a 58 mm portafilter with a wooden handle, steam and hot-water wands on ball joints, a round pressure gauge behind glass, a removable drip tray with a perforated grate, a cup rail on top and four short feet. Brushed and polished steel, walnut and black bakelite knobs. High detail on the brew group, gauge and wands. One finished model at real-world scale, ready for games." title="Fill in the espresso machine example">Espresso machine</button>
+              <button type="button" class="example-chip" data-chat-example="A modern two-stage reusable orbital launch rocket standing upright, 70 m tall and 3.7 m in diameter. Build a white first stage with nine engine bells in a ring at the base, four folding landing legs stowed against the body, four lattice grid fins near the top of the stage, a black interstage, a shorter second stage, and a 5.2 m wide ogive payload fairing in two halves with a visible split line. Add cable raceways, hold-down points and panel seams. White painted aluminium, a soot-darkened engine section, a black composite interstage and metallic nozzles. One finished model at real-world scale, ready for games." title="Fill in the rocket example">Rocket</button>
+              <button type="button" class="example-chip" data-chat-example="A 19th-century New England coastal lighthouse, 18 m tall to the top of the lantern, on a round granite base. Build a tapered brick tower 6 m wide at the base and 4 m at the top, painted white with one black band, with small arched windows climbing in a spiral; an iron gallery deck on corbels with a railing; a twelve-sided glazed lantern room with a red copper dome, ventilator ball and lightning rod; and a large lens visible behind the glass. Add an entrance door with stone steps. Weathered paint, granite, aged copper and black iron. One finished model at real-world scale, ready for games." title="Fill in the lighthouse example">Lighthouse</button>
+              <button type="button" class="example-chip" data-chat-example="A mid-century Scandinavian lounge armchair, 0.78 m wide, 0.82 m deep and 0.80 m tall, with a 0.40 m seat height. Build a solid teak frame with tapered splayed legs, sculpted arms that flow into the rear legs and visible mortise-and-tenon joints, loose seat and back cushions with piped welt seams and a slight sag, and webbing straps under the seat. Oiled teak with visible grain, mustard-yellow wool bouclé upholstery and small brass caps on the feet. High detail on the joinery and cushion seams. One finished model at real-world scale, ready for games." title="Fill in the armchair example">Armchair</button>
+            </div>
+          </div>
+        </div>
+        <p class="chat-foot py-3 text-center text-[12px] text-dim">Enter to build · Shift + Enter for a new line</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- build card template (cloned per message by chat.js) -->
+<template data-chat-build-tpl>
+  <li class="chat-turn flex flex-col gap-4">
+    <div class="chat-you ml-auto max-w-[85%] whitespace-pre-wrap rounded-[16px] rounded-br-[4px] bg-raised px-4 py-3 text-[15px] leading-6 text-white" data-you></div>
+    <div class="flex gap-3">
+      <span class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-mint" aria-hidden="true"><img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[15px] text-white">Building your model<span class="text-muted"> — usually about 5 minutes. You can leave this tab open.</span></p>
+        <div class="relative mt-4 aspect-video overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel">
+          <canvas data-dither="wave" data-cell="3" data-fps="24" class="absolute inset-0 size-full opacity-30" aria-hidden="true"></canvas>
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-panel to-transparent" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 font-mono text-[12px]">
+            <span class="text-white" data-build-stage>Reading your description</span>
+            <span class="text-muted" data-build-time>00:00</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 h-px bg-[#1f1f1f]"><span class="block h-full w-0 bg-white transition-[width] duration-700" data-build-bar></span></div>
+        </div>
+        <ol class="mt-4 grid gap-2 text-[14px]" data-build-steps>
+          <li class="build-step" data-step>Reading your description</li>
+          <li class="build-step" data-step>Planning parts and true scale</li>
+          <li class="build-step" data-step>Modeling clean topology</li>
+          <li class="build-step" data-step>Applying materials</li>
+          <li class="build-step" data-step>Exporting GLB</li>
+        </ol>
+        <p class="mt-5 text-[13px] text-dim">Sign in afterwards to download and keep it. <button type="button" class="text-white underline decoration-[#3a3a3a] underline-offset-4 transition-colors hover:decoration-white" data-signin aria-haspopup="dialog">Sign in now</button></p>
+      </div>
+    </div>
+  </li>
+</template>
+
+  <dialog id="signin" class="signin" aria-labelledby="signin-title">
+    <div class="signin-card relative w-[min(420px,calc(100vw-32px))] overflow-hidden rounded-[12px] border border-line-strong bg-panel">
+      <!-- ring of dashes that follows the cursor (same field as "Connect to your …", assets/js/ring-field.js), finer spacing -->
+      <div data-ring-field data-hover-reveal data-spacing="12" data-radius="0.26" class="signin-field pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <button type="button" class="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-raised hover:text-white" data-signin-close aria-label="Close">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+
+      <div class="relative p-8 pt-10">
+        <span class="grid size-12 place-items-center rounded-[12px] bg-mint shadow-[0_12px_32px_-12px_rgba(242,65,46,0.7)]"><img src="assets/img/logo-m.svg" alt="" class="h-[18px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+        <h2 id="signin-title" class="mt-7 text-[28px] font-normal leading-tight text-white">Welcome to Mint</h2>
+        <p class="mt-2 text-[15px] text-muted">Sign in or create an account to get started.</p>
+
+        <button type="button" class="btn btn-secondary mt-8 h-11 w-full justify-center gap-2.5" data-signin-google>
+          <svg viewBox="0 0 18 18" class="size-[18px]" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="my-6 flex items-center gap-3 text-[12px] text-dim" aria-hidden="true">
+          <span class="h-px flex-1 bg-line"></span>or<span class="h-px flex-1 bg-line"></span>
+        </div>
+
+        <form data-signin-form novalidate>
+          <label for="signin-email" class="text-[14px] text-white">Email address</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="Enter your email address"
+            class="mt-2 h-11 w-full rounded-lg border border-line-strong bg-ink px-3.5 text-[15px] text-white placeholder:text-dim outline-none transition-colors focus:border-[#5c5c5c]" />
+          <p class="mt-2 hidden text-[13px] text-[#ff8a7a]" data-signin-error role="alert">Enter a valid email address.</p>
+          <button type="submit" class="btn btn-primary mt-4 h-11 w-full justify-center">
+            Continue
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-[12px] text-dim">New accounts get 5,000 free Credits, once per email address.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
