@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=895307" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=895307" />
-  <script src="assets/js/dither.js?v=895307" defer></script>
-  <script src="assets/js/dot-icons.js?v=895307" defer></script>
-  <script src="assets/js/ring-field.js?v=895307" defer></script>
-  <script src="assets/js/topo-field.js?v=895307" defer></script>
-  <script src="assets/js/glow-field.js?v=895307" defer></script>
-  <script src="assets/js/m-field.js?v=895307" defer></script>
-  <script src="assets/js/pixel-field.js?v=895307" defer></script>
-  <script src="assets/js/main.js?v=895307" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=895523" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=895523" />
+  <script src="assets/js/dither.js?v=895523" defer></script>
+  <script src="assets/js/dot-icons.js?v=895523" defer></script>
+  <script src="assets/js/ring-field.js?v=895523" defer></script>
+  <script src="assets/js/topo-field.js?v=895523" defer></script>
+  <script src="assets/js/glow-field.js?v=895523" defer></script>
+  <script src="assets/js/m-field.js?v=895523" defer></script>
+  <script src="assets/js/pixel-field.js?v=895523" defer></script>
+  <script src="assets/js/main.js?v=895523" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -192,7 +192,7 @@
       <div class="mt-16 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-12">
         <!-- Hero visual: three Mint showcase films, played back to back (muted, no audio track).
              The frame is 16:9 to match the 1920x1080 sources, so nothing is cropped. -->
-        <div class="relative overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel lg:col-span-8" data-glow-avoid>
+        <div class="relative self-start overflow-hidden rounded-[7.6px] border border-[#181818] bg-panel lg:col-span-8" data-glow-avoid>
           <div class="relative aspect-video" data-hero-videos>
             <!-- first film plays fully in black & white -->
             <video data-hero-video class="absolute inset-0 size-full object-cover transition-opacity duration-700" style="filter: grayscale(1)"
@@ -218,13 +218,13 @@
         </div>
 
         <!-- Hero aside -->
-        <!-- copy + Features + CTAs sit together, centred against the video (desktop) -->
-        <aside class="relative flex flex-col justify-start lg:col-span-4 lg:justify-center" data-reveal data-reveal-delay="200">
+        <!-- desktop: copy + Features centred in the space above the CTAs; CTAs flush with the video bottom -->
+        <aside class="relative flex flex-col justify-start lg:col-span-4" data-reveal data-reveal-delay="200">
           <!-- minimal arrow, top-left beside the video (desktop); click = next film -->
-          <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:absolute lg:left-0 lg:top-0 lg:block" aria-label="Next film">
+          <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:block" aria-label="Next film">
             <svg viewBox="0 0 24 14" class="block h-[14px] w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true"><path d="M0 7h22.5M16.5 1l6 6-6 6"/></svg>
           </button>
-          <div data-glow-stop>
+          <div data-glow-stop class="lg:my-auto">
           <p class="text-lg leading-7 text-white md:text-xl md:leading-8">
             Ship 3D.
             <span class="text-muted">Modeled the way an artist would, with clean topology, true scale and every part named.</span>
@@ -239,13 +239,13 @@
               <li><a href="#agents" class="transition-opacity hover:opacity-60">MCP for agents</a></li>
             </ul>
           </div>
-          <div class="mt-10 flex flex-wrap items-center gap-3">
+          </div>
+          <div class="mt-10 flex lg:mt-8 flex-wrap items-center gap-3">
             <a href="#" class="btn btn-primary">
               Create a 3D model
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
             </a>
             <a href="#free" class="btn btn-secondary">Browse free models</a>
-          </div>
           </div>
         </aside>
       </div>
