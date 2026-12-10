@@ -30,12 +30,14 @@ V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html
 index.html                    the whole page; every section starts with a comment block
 dashboard.html                signed-in "My assets" dashboard (sidebar, agent picker, empty states)
 chat.html                     "Create a 3D model": prompt composer and build thread (rework of mint.gg/chat)
+pricing.html                  plans + one-time Credit packs in one page (rework of mint.gg/pricing and /packs)
 assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (don't edit by hand)
 assets/css/styles.css         custom CSS (buttons, reveals, drawer, agent bar, FAQ, dialog…), one commented block per feature
 assets/js/main.js             page interactions; the header lists every init* function
 assets/js/dashboard.js        dashboard: sidebar collapse/drawer, agent picker, asset tabs, menus
 assets/js/chat.js             create page: composer, 1-click builds, examples, build cards
+assets/js/pricing.js          pricing: Plans/Credit packs toggle, annual/monthly switch, Founder countdown
 assets/js/dither.js           Bayer dither renderer (`wave` scene) + [data-dither-reveal] dissolve
 assets/js/dot-icons.js        feature-card icons drawn in square pixels
 assets/js/ring-field.js       ring of dashes that follows the cursor (agents section, sign-in popup)
@@ -68,6 +70,8 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | 12 | Closing CTA with the M field | `[data-m-field-host]` | m-field.js |
 | 13 | Sign-in dialog | `#signin`, `[data-signin]` | `initSignin`, ring-field.js |
 | 14 | Footer: agents, language menu, links, pixel field | `footer` | `initLangMenu`, `initAgentSetup`, pixel-field.js |
+
+**pricing.html** (mint.gg/pricing + /packs). A toggle at the top switches Plans and Credit packs (`<main data-view>`, also `#plans` / `#packs` in the URL); Plans has a Founder annual / Monthly switch (`data-billing`). Elements marked `data-only="plans|packs|annual|monthly"` show in that state only. Shares the landing page's agent bar, header, drawer, sign-in dialog and footer (copied in; keep them in step when you change index.html). The nav and footer link to it as "Pricing"; the create page's Packs / Founder buttons open it.
 
 **chat.html** ("Create a 3D model", reworked from mint.gg/chat). Empty state: headline, composer (Enter builds, Shift+Enter new line, 8,000 characters), "Start a free build in 1 click" chips and seven detailed examples copied from mint.gg. Building switches `[data-chat]` to `data-state="thread"`: your message, then a build card (dither preview, timer, five steps) per build, with the composer docked below. Every "Create a 3D model" button links here; the hero prompt opens `chat.html?prompt=…&build=1`.
 
@@ -134,13 +138,14 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 
 ## Before launch (TODO)
 
+- **Checkout.** Every `[data-checkout]` button on pricing.html links to mint.gg/pricing or /packs for now. Start Mint's checkout for that plan or pack instead. The Founder countdown ends at `data-countdown` (Sunday, December 13, 11:59 pm Pacific); update it and the 58% copy when the offer changes.
 - **Builds.** `chat.js` → `startBuild()` only plays the five steps on a timer (about five minutes) as a stand-in and never finishes. Wire it to Mint's build API and progress events, show the finished model in the card, and wire Upload photo (it opens sign-in for now).
 - **Auth.** Wire the sign-in dialog: point "Continue with Google" at Mint's OAuth start, and post the email form to Mint's sign-in endpoint (`initSignin` in main.js). Until then both go straight to `dashboard.html`.
 - **Dashboard data.** `dashboard.html` shows a placeholder user (name, email, avatar), a fixed 5,000 Credits balance and zero assets. Load the account, balance and assets from Mint's API, render a grid when there are assets, and wire Refresh, Account, Sign out and Create a 3D model.
 - **Agent setup.** Set `CLAUDE_URL` (the Claude connector link) and the real per-agent `AGENT_PROMPT` in main.js.
 - **Placeholder links (`href="#"`).** the agent links in the top bar, Tools, Explore, Brandkit, X, and the Mint logo links.
 - **Library.** The 12 thumbnails load from `https://mint.gg/free-3d-models/...` and match mint.gg's "New free 3D models" at handoff. Refresh them, or render the grid from Mint's API. Same-origin images would also allow real canvas dithering instead of the CSS `.photo-dither` treatment.
-- **Numbers to keep in sync with mint.gg.** Free models (5,107), welcome Credits (5,000), Low build (2,000), benchmark scores, FAQ copy.
+- **Numbers to keep in sync with mint.gg.** Free models (5,107), welcome Credits (5,000), Low build (2,000), benchmark scores, FAQ copy, and every price, Credit amount and plan feature on pricing.html.
 - **Illustrative UI.** The GLB file card and the agent terminal in the bento are mock-ups; check the file name, size, part count and `mint.create_model` against the real product.
 - **Languages.** Point the footer language menu at localized versions of this page once they exist.
 - **Copyright year.** Fixed at 2027 in the footer.

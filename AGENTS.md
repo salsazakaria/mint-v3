@@ -4,10 +4,10 @@ Read `README.md` first: it has the page map (section → markup hook → script)
 
 ## Stack and workflow
 
-- Static site: `index.html` (landing), `chat.html` (create a 3D model) and `dashboard.html` (signed-in) + Tailwind v4 + vanilla JS. No framework, no bundler, no runtime dependencies.
+- Static site: `index.html` (landing), `chat.html` (create a 3D model), `pricing.html` and `dashboard.html` (signed-in) + Tailwind v4 + vanilla JS. No framework, no bundler, no runtime dependencies.
 - Tailwind classes are compiled from `assets/css/tailwind.css` into the committed `assets/css/tailwind.build.css`. After adding or changing classes in `index.html` or `assets/js/`, run `npm run build:css` and commit the output.
-- After changing any CSS or JS, bump the `?v=` query on every `<link>`/`<script>` in `index.html`, `chat.html` and `dashboard.html`:
-  `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html chat.html dashboard.html`
+- After changing any CSS or JS, bump the `?v=` query on every `<link>`/`<script>` in `index.html`, `chat.html`, `pricing.html` and `dashboard.html`:
+  `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html chat.html pricing.html dashboard.html`
 - Netlify deploys `main` as-is (`netlify.toml`: publish `.`, no build).
 - Test over HTTP (`npm run dev`), not `file://`: the video dither intros read pixels from the video and skip on `file://`.
 
@@ -24,4 +24,4 @@ Read `README.md` first: it has the page map (section → markup hook → script)
 
 ## Placeholders still to wire (search for `TODO`)
 
-`CLAUDE_URL` and `AGENT_PROMPT` (main.js), `startBuild` (chat.js), the auth calls in `initSignin` (main.js), and the `href="#"` links listed in README → "Before launch".
+`CLAUDE_URL` and `AGENT_PROMPT` (main.js), `startBuild` (chat.js), the `[data-checkout]` buttons (pricing.html), the auth calls in `initSignin` (main.js), and the `href="#"` links listed in README → "Before launch".

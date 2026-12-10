@@ -614,3 +614,39 @@ html:has(.signin[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .chat-turn, .build-step[data-status='active']::before { animation: none; } }
 .chat[data-state='thread'] .composer textarea { min-height: 56px; }
 .chat[data-state='thread'] .chat-field { display: none; }
+
+/* ==========================================================================
+   Pricing (pricing.html, assets/js/pricing.js)
+   ========================================================================== */
+/* show an element only in its view / billing state */
+.pricing[data-view='plans'] [data-only='packs'],
+.pricing[data-view='packs'] [data-only='plans'],
+.pricing[data-billing='annual'] [data-only='monthly'],
+.pricing[data-billing='monthly'] [data-only='annual'] { display: none !important; }
+html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !important; }
+
+/* segmented toggle: dark track, lighter sliding thumb */
+.seg { position: relative; display: inline-flex; padding: 4px; border: 1px solid #212121; border-radius: 9999px; background: #111111; isolation: isolate; }
+.seg-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 0; z-index: -1; width: 0;
+  border-radius: 9999px; background: #262626; box-shadow: inset 0 0 0 1px #333333, 0 2px 8px rgb(0 0 0 / 0.4);
+  transition: transform 320ms var(--ease-out), width 320ms var(--ease-out);
+}
+.seg-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 9999px; font-size: 15px; color: #858585; transition: color 200ms ease; white-space: nowrap; }
+.seg-btn:hover, .seg-btn[aria-selected='true'] { color: #fff; }
+.seg-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.seg-note { font-family: var(--font-mono); font-size: 11px; color: #5c5c5c; transition: color 200ms ease; }
+.seg-btn[aria-selected='true'] .seg-note { color: #d9d9d9; }
+.seg-sm .seg-btn { height: 32px; padding: 0 14px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .seg-thumb { transition: none; } }
+
+/* plan / pack cards */
+.price-card { display: flex; flex-direction: column; background: #090909; padding: 32px 28px; transition: background-color 300ms ease; }
+.price-card:hover { background: #0d0d0d; }
+.price-card.is-featured { background: #0f0f0f; }
+.price-tag { font-family: var(--font-mono); font-size: 11px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: #d9d9d9; border: 1px solid #333333; border-radius: 9999px; padding: 6px 9px; white-space: nowrap; }
+.price-feats { display: grid; gap: 10px; font-size: 14px; line-height: 20px; color: #858585; }
+.price-feats li { display: flex; gap: 10px; }
+.price-feats svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #d9d9d9; }
+.price-alt, .link-under { color: #858585; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 4px; transition: color 150ms ease, text-decoration-color 150ms ease; }
+.price-alt:hover, .link-under:hover { color: #fff; text-decoration-color: #fff; }
