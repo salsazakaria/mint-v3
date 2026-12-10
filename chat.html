@@ -10,12 +10,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=899869" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=899869" />
-  <script src="assets/js/dither.js?v=899869" defer></script>
-  <script src="assets/js/ring-field.js?v=899869" defer></script>
-  <script src="assets/js/main.js?v=899869" defer></script>
-  <script src="assets/js/chat.js?v=899869" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=899544" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=899544" />
+  <script src="assets/js/dither.js?v=899544" defer></script>
+  <script src="assets/js/ring-field.js?v=899544" defer></script>
+  <script src="assets/js/main.js?v=899544" defer></script>
+  <script src="assets/js/chat.js?v=899544" defer></script>
 </head>
 
 <!-- =========================================================================
@@ -56,7 +56,7 @@
 
   <main data-chat data-state="empty" class="chat relative isolate flex min-h-0 flex-1 flex-col">
     <!-- cursor ring field, as in "Connect to your [agent]": desktop shows it while the cursor is over the page; hidden once building -->
-    <div data-ring-field data-palette="rainbow" data-hover-reveal data-anchor="[data-chat-form]" class="chat-field pointer-events-none absolute inset-0 -z-10 opacity-35" aria-hidden="true"></div>
+    <div data-ring-field data-hover-reveal data-anchor="[data-chat-form]" class="chat-field pointer-events-none absolute inset-0 -z-10 opacity-35" aria-hidden="true"></div>
     <!-- thread: your messages and their builds (hidden while empty) -->
     <div class="chat-scroll relative min-h-0 flex-1 overflow-y-auto" data-chat-scroll>
       <ol class="mx-auto flex w-full max-w-[760px] flex-col gap-8 px-6 pb-10 pt-10" data-chat-thread aria-live="polite"></ol>

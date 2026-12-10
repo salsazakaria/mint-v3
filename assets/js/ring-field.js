@@ -10,8 +10,7 @@
      (radially) and get pushed out a little, with slow noise so the band
      breathes instead of looking like a perfect circle.
    - Mint version: every particle is a small RECTANGLE (not an oval), in
-     white / dark grey / mid grey (black & white), swept around the ring by angle
-     (data-palette="rainbow" swaps in a red-led rainbow).
+     white / dark grey / mid grey (black & white), swept around the ring by angle.
 
    No cursor (touch, or pointer outside): the ring drifts on a slow path.
    Click / tap: a soft ripple travels out from the point and nudges particles.
@@ -23,8 +22,6 @@
    Optional: data-anchor  (selector: on touch / phones the ring centres on it, as if the cursor were there)
              data-spacing (px between particles, default 20)
              data-radius  (ring radius as a share of the shorter side, default 0.36)
-             data-palette ("mono" default: black & white · "rainbow": Mint red with a thin sweep of
-                           orange, yellow, green, blue and violet — used only on the create page)
    ========================================================================== */
 (() => {
   'use strict';
@@ -32,31 +29,13 @@
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FINE = window.matchMedia('(pointer: fine)').matches;
 
-  // palettes, swept around the ring (first and last stop match so the loop is seamless)
-  const PALETTES = {
-    mono: [
-      [255, 255, 255], // white
-      [92, 92, 92],    // dark grey
-      [160, 160, 160], // mid grey
-      [255, 255, 255], // back to white
-    ],
-    // Mint red holds about two thirds of the ring; the rest is a soft rainbow
-    rainbow: [
-      [242, 65, 46],   // Mint red
-      [242, 65, 46],
-      [242, 65, 46],
-      [255, 96, 64],   // warm red
-      [242, 65, 46],
-      [242, 65, 46],
-      [255, 140, 60],  // orange
-      [250, 204, 90],  // yellow
-      [120, 210, 140], // green
-      [90, 170, 255],  // blue
-      [170, 120, 255], // violet
-      [240, 90, 150],  // pink
-      [242, 65, 46],   // back to Mint red
-    ],
-  };
+  // Mint palette, swept around the ring
+  const PALETTE = [
+    [255, 255, 255], // white
+    [92, 92, 92],    // dark grey  (was Mint red)
+    [160, 160, 160], // mid grey   (was warm orange)
+    [255, 255, 255], // back to white
+  ];
 
   const hash = (i) => {
     let x = (i * 2654435761) >>> 0;
@@ -73,7 +52,7 @@
     return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
   const lerp = (a, b, t) => a + (b - a) * t;
-  function paletteAt(PALETTE, t) {
+  function paletteAt(t) {
     const n = PALETTE.length - 1;
     const f = ((t % 1) + 1) % 1 * n;
     const i = Math.floor(f), k = f - i;
@@ -84,7 +63,6 @@
   function field(root) {
     const SPACING = parseFloat(root.dataset.spacing || '20');
     const RADIUS_SHARE = parseFloat(root.dataset.radius || '0.36');
-    const PAL = PALETTES[root.dataset.palette] || PALETTES.mono;
     // optional: element the ring centres on when there is no cursor (touch / small screens)
     const anchor = root.dataset.anchor ? document.querySelector(root.dataset.anchor) : null;
     const touchLike = window.matchMedia('(max-width: 767px), (hover: none)');
@@ -212,7 +190,7 @@
         const len = 2 + vis * 6.5;
         const wid = vis > 0.55 ? 2 : 1.5;
         const ang = Math.atan2(uy, ux) / (Math.PI * 2) + 0.5;     // 0..1 around the ring
-        const [r, gg, b] = paletteAt(PAL, ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
+        const [r, gg, b] = paletteAt(ang + t * 0.03 + (seed[k] - 0.5) * 0.08);
         const a = Math.min(0.8, vis * 0.95) * presence;   // capped so text over the field stays crisp
 
         ctx.setTransform(ux * dpr, uy * dpr, -uy * dpr, ux * dpr, x * dpr, y * dpr);
