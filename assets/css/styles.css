@@ -558,8 +558,7 @@ html:has(.signin[open]) { overflow: hidden; }
 .chat[data-state='empty'] .chat-scroll { display: none; }
 .chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-top: clamp(40px, 7vh, 72px); padding-bottom: 32px; }
 .chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; }
-/* empty page: headline centred in the free space; composer, 1-click chips and examples sit at the bottom */
-.chat[data-state='empty'] .chat-intro { margin-block: auto; padding-bottom: 40px; }
+.chat[data-state='empty'] .chat-examples { margin-top: auto; } /* examples pinned to the bottom */
 .chat[data-state='empty'] .chat-foot { display: none; }
 .chat[data-state='thread'] .chat-intro,
 .chat[data-state='thread'] .chat-starters,
