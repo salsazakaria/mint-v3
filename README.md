@@ -36,7 +36,7 @@ assets/css/tailwind.build.css compiled output (don't edit by hand)
 assets/css/styles.css         custom CSS (buttons, reveals, drawer, agent bar, FAQ, dialog…), one commented block per feature
 assets/js/main.js             page interactions; the header lists every init* function
 assets/js/dashboard.js        dashboard: sidebar collapse/drawer, agent picker, asset tabs, menus
-assets/js/chat.js             create page: composer, 1-click builds, examples, build cards
+assets/js/chat.js             create page: composer, 1-click builds, build cards
 assets/js/pricing.js          pricing: Plans/Credit packs toggle, annual/monthly switch, Founder countdown
 assets/js/dither.js           Bayer dither renderer (`wave` scene) + [data-dither-reveal] dissolve
 assets/js/dot-icons.js        feature-card icons drawn in square pixels
@@ -73,7 +73,7 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 
 **pricing.html** (mint.gg/pricing + /packs). A toggle at the top switches Plans and Packs (`<main data-view>`, also `#plans` / `#packs` in the URL); Plans has a Founder annual / Monthly switch (`data-billing`). Elements marked `data-only="plans|packs|annual|monthly"` show in that state only. Shares the landing page's agent bar, header, drawer, sign-in dialog and footer (copied in; keep them in step when you change index.html). The nav and footer link to it as "Pricing"; the create page's Packs / Founder buttons open it.
 
-**chat.html** ("Create a 3D model", reworked from mint.gg/chat). Empty state: headline, composer (Enter builds, Shift+Enter new line, 8,000 characters), "Start a free build in 1 click" chips and seven detailed examples copied from mint.gg. Building switches `[data-chat]` to `data-state="thread"`: your message, then a build card (dither preview, timer, five steps) per build, with the composer docked below. Every "Create a 3D model" button links here; the hero prompt opens `chat.html?prompt=…&build=1`.
+**chat.html** ("Create a 3D model", reworked from mint.gg/chat). Empty state: headline, composer (Enter builds, Shift+Enter new line, 8,000 characters), and "Start a free build in 1 click" chips copied from mint.gg. Building switches `[data-chat]` to `data-state="thread"`: your message, then a build card (dither preview, timer, five steps) per build, with the composer docked below. Every "Create a 3D model" button links here; the hero prompt opens `chat.html?prompt=…&build=1`.
 
 **dashboard.html** (signed-in, adapted from mint-v2's dashboard). Sidebar: collapse to an icon rail on desktop (Ctrl/⌘+B, remembered), drawer on phones. "Connect your agent" is a split button: the left half is a `[data-agent-setup]` item (main.js copies the prompt and shows the tooltip), the right half picks another agent. The asset tabs swap the empty state's crumb, copy and pixel icon (dot-icons.js). Hooks are `[data-dash-*]`; styles are the "Dashboard" block at the end of styles.css.
 

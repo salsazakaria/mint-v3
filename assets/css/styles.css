@@ -558,11 +558,9 @@ html:has(.signin[open]) { overflow: hidden; }
 .chat[data-state='empty'] .chat-scroll { display: none; }
 .chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-top: clamp(40px, 7vh, 72px); padding-bottom: 32px; }
 .chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; }
-.chat[data-state='empty'] .chat-examples { margin-top: auto; } /* examples pinned to the bottom */
 .chat[data-state='empty'] .chat-foot { display: none; }
 .chat[data-state='thread'] .chat-intro,
-.chat[data-state='thread'] .chat-starters,
-.chat[data-state='thread'] .chat-examples { display: none; }
+.chat[data-state='thread'] .chat-starters { display: none; }
 .chat[data-state='thread'] .composer { margin-top: 0; }
 .chat[data-state='thread'] .chat-dock { position: relative; }
 .chat[data-state='thread'] .chat-dock::before { /* fade the thread out behind the composer */
@@ -593,12 +591,7 @@ html:has(.signin[open]) { overflow: hidden; }
 }
 .oneclick-chip img { width: 24px; height: 24px; border-radius: 9999px; object-fit: cover; filter: grayscale(1) contrast(1.05); background: #1a1a1a; }
 .oneclick-chip:hover { border-color: #3a3a3a; background: #181818; color: #fff; }
-.example-chip {
-  height: 30px; padding: 0 12px; border: 1px solid #212121; border-radius: 9999px;
-  color: #858585; font-size: 13px; transition: border-color 150ms ease, color 150ms ease;
-}
-.example-chip:hover { border-color: #3a3a3a; color: #fff; }
-.composer-tool:focus-visible, .oneclick-chip:focus-visible, .example-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.composer-tool:focus-visible, .oneclick-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* build steps: grey square → pulsing white square → check */
 .build-step { display: flex; align-items: center; gap: 10px; color: #5c5c5c; transition: color 300ms ease; }

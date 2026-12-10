@@ -8,7 +8,6 @@
                 Shift+Enter adds a line; counter shows near the 8,000 limit.
      1-click    [data-chat-build] starts a build with the chip's label;
                 the row hides once you type.
-     examples   [data-chat-example] fills the composer with a detailed prompt.
      URL        ?prompt=… fills the composer, &build=1 starts the build
                 (the landing page links here this way). The landing prompt is
                 also kept in sessionStorage('mint.prompt').
@@ -63,14 +62,6 @@
   /* ---------- starters ---------- */
   document.querySelectorAll('[data-chat-build]').forEach((b) =>
     b.addEventListener('click', () => startBuild(b.dataset.chatBuild)));
-  document.querySelectorAll('[data-chat-example]').forEach((b) =>
-    b.addEventListener('click', () => {
-      input.value = b.dataset.chatExample;
-      sync();
-      input.focus();
-      input.setSelectionRange(input.value.length, input.value.length);
-      input.scrollTop = input.scrollHeight;
-    }));
 
   /* ---------- builds ---------- */
   // stand-in schedule (seconds at which each step starts), about five minutes in all
