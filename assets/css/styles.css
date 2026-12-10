@@ -556,8 +556,8 @@ html:has(.signin[open]) { overflow: hidden; }
    Create a 3D model (chat.html, assets/js/chat.js)
    ========================================================================== */
 .chat[data-state='empty'] .chat-scroll { display: none; }
-.chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-top: clamp(64px, 14vh, 144px); padding-bottom: 32px; }
-.chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; }
+.chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-bottom: 32px; }
+.chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; margin-top: clamp(64px, 14vh, 144px); } /* space under the header */
 .chat[data-state='empty'] .chat-foot { display: none; }
 .chat[data-state='thread'] .chat-intro,
 .chat[data-state='thread'] .chat-starters { display: none; }
