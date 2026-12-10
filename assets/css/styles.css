@@ -558,6 +558,7 @@ html:has(.signin[open]) { overflow: hidden; }
 .chat[data-state='empty'] .chat-scroll { display: none; }
 .chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-bottom: 32px; }
 .chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; margin-top: clamp(64px, 14vh, 144px); } /* space under the header */
+@media (max-width: 767px) { .chat[data-state='empty'] .chat-inner { margin-top: 32px; } } /* phones: less space under the header */
 .chat[data-state='empty'] .chat-foot { display: none; }
 .chat[data-state='thread'] .chat-intro,
 .chat[data-state='thread'] .chat-starters { display: none; }
