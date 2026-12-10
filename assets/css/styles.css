@@ -650,3 +650,19 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .price-feats svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: #d9d9d9; }
 .price-alt, .link-under { color: #858585; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 4px; transition: color 150ms ease, text-decoration-color 150ms ease; }
 .price-alt:hover, .link-under:hover { color: #fff; text-decoration-color: #fff; }
+
+/* ---------- nav "Pricing" ⇄ "$5 packs": each shows 2s, rolls up into the next, loops ----------
+   Both labels sit in one grid cell, so the link keeps the wider one's width and the nav doesn't shift. */
+.nav-flip { display: inline-grid; overflow: hidden; vertical-align: top; }
+.nav-flip > span { grid-area: 1 / 1; animation: nav-flip 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.nav-flip > span + span { animation-delay: -2s; }
+@keyframes nav-flip {
+  0%, 42%   { transform: translateY(0); opacity: 1; }
+  50%, 92%  { transform: translateY(-100%); opacity: 0; }
+  92.01%    { transform: translateY(100%); opacity: 0; }
+  100%      { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-flip > span { animation: none; }
+  .nav-flip > span + span { visibility: hidden; }
+}
