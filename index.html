@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=895025" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=895025" />
-  <script src="assets/js/dither.js?v=895025" defer></script>
-  <script src="assets/js/dot-icons.js?v=895025" defer></script>
-  <script src="assets/js/ring-field.js?v=895025" defer></script>
-  <script src="assets/js/topo-field.js?v=895025" defer></script>
-  <script src="assets/js/glow-field.js?v=895025" defer></script>
-  <script src="assets/js/m-field.js?v=895025" defer></script>
-  <script src="assets/js/pixel-field.js?v=895025" defer></script>
-  <script src="assets/js/main.js?v=895025" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=895176" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=895176" />
+  <script src="assets/js/dither.js?v=895176" defer></script>
+  <script src="assets/js/dot-icons.js?v=895176" defer></script>
+  <script src="assets/js/ring-field.js?v=895176" defer></script>
+  <script src="assets/js/topo-field.js?v=895176" defer></script>
+  <script src="assets/js/glow-field.js?v=895176" defer></script>
+  <script src="assets/js/m-field.js?v=895176" defer></script>
+  <script src="assets/js/pixel-field.js?v=895176" defer></script>
+  <script src="assets/js/main.js?v=895176" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -177,7 +177,7 @@
           <label for="hero-prompt" class="sr-only">Describe a 3D model</label>
           <input id="hero-prompt" name="prompt" type="text" autocomplete="off" maxlength="500" data-prompt-input
             placeholder="Describe any 3D model to build in your browser…" data-placeholder-short="Describe any 3D model…"
-            class="prompt-input h-12 w-full min-w-0 sm:flex-1 rounded-[7.6px] border border-line-strong bg-[#121212] px-4 text-[15px] text-white placeholder:text-dim" />
+            class="prompt-input h-12 w-full min-w-0 sm:flex-1 rounded-full border border-line-strong bg-[#121212] px-5 text-[15px] text-white placeholder:text-dim" />
           <button type="submit" class="btn btn-primary h-12 shrink-0 justify-center px-5">Build free</button>
         </div>
         <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -218,10 +218,10 @@
         </div>
 
         <!-- Hero aside -->
-        <!-- copy + Features sit together at the bottom, flush with the video (desktop) -->
-        <aside class="flex flex-col justify-start lg:col-span-4 lg:justify-between" data-reveal data-reveal-delay="200">
+        <!-- copy + Features + CTAs sit together, centred against the video (desktop) -->
+        <aside class="relative flex flex-col justify-start lg:col-span-4 lg:justify-center" data-reveal data-reveal-delay="200">
           <!-- minimal arrow, top-left beside the video (desktop); click = next film -->
-          <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:block" aria-label="Next film">
+          <button type="button" data-hero-next class="hidden w-fit self-start text-white transition-[transform,opacity] duration-300 hover:translate-x-1 hover:opacity-70 lg:absolute lg:left-0 lg:top-0 lg:block" aria-label="Next film">
             <svg viewBox="0 0 24 14" class="block h-[14px] w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="butt" aria-hidden="true"><path d="M0 7h22.5M16.5 1l6 6-6 6"/></svg>
           </button>
           <div data-glow-stop>
