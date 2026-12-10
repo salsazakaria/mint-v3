@@ -10,12 +10,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=896022" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=896022" />
-  <script src="assets/js/dither.js?v=896022" defer></script>
-  <script src="assets/js/ring-field.js?v=896022" defer></script>
-  <script src="assets/js/main.js?v=896022" defer></script>
-  <script src="assets/js/chat.js?v=896022" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=896244" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=896244" />
+  <script src="assets/js/dither.js?v=896244" defer></script>
+  <script src="assets/js/ring-field.js?v=896244" defer></script>
+  <script src="assets/js/main.js?v=896244" defer></script>
+  <script src="assets/js/chat.js?v=896244" defer></script>
 </head>
 
 <!-- =========================================================================
@@ -52,7 +52,9 @@
     </nav>
   </header>
 
-  <main data-chat data-state="empty" class="chat relative flex min-h-0 flex-1 flex-col">
+  <main data-chat data-state="empty" class="chat relative isolate flex min-h-0 flex-1 flex-col">
+    <!-- cursor ring field, as in "Connect to your [agent]": desktop shows it while the cursor is over the page; hidden once building -->
+    <div data-ring-field data-hover-reveal data-anchor="[data-chat-form]" class="chat-field pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden="true"></div>
     <!-- thread: your messages and their builds (hidden while empty) -->
     <div class="chat-scroll relative min-h-0 flex-1 overflow-y-auto" data-chat-scroll>
       <ol class="mx-auto flex w-full max-w-[760px] flex-col gap-8 px-6 pb-10 pt-10" data-chat-thread aria-live="polite"></ol>
@@ -62,10 +64,7 @@
     <div class="chat-dock shrink-0 px-6" data-chat-dock>
       <div class="mx-auto w-full max-w-[760px]">
         <div class="chat-intro" data-chat-intro>
-          <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-[42px]">
-            Create a 3D model<br />
-            <span class="text-muted">and watch it build in your browser</span>
-          </h1>
+          <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-[42px]">Create a <span class="text-muted">3D model</span></h1>
           <p class="mt-5 max-w-[620px] text-[15px] leading-6 text-muted">Describe the model. A build usually takes about 5 minutes. Your first build is free, no account needed; sign in afterwards to download and keep it.</p>
         </div>
 

@@ -613,3 +613,4 @@ html:has(.signin[open]) { overflow: hidden; }
 @keyframes turn-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .chat-turn, .build-step[data-status='active']::before { animation: none; } }
 .chat[data-state='thread'] .composer textarea { min-height: 56px; }
+.chat[data-state='thread'] .chat-field { display: none; }
