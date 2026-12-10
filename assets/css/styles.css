@@ -556,10 +556,13 @@ html:has(.signin[open]) { overflow: hidden; }
    Create a 3D model (chat.html, assets/js/chat.js)
    ========================================================================== */
 .chat[data-state='empty'] .chat-scroll { display: none; }
-.chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: flex-start; overflow-y: auto; padding-top: clamp(40px, 7vh, 72px); padding-bottom: 48px; }
+.chat[data-state='empty'] .chat-dock { flex: 1; display: flex; align-items: stretch; overflow-y: auto; padding-top: clamp(40px, 7vh, 72px); padding-bottom: 32px; }
+.chat[data-state='empty'] .chat-inner { display: flex; flex-direction: column; }
+.chat[data-state='empty'] .chat-examples { margin-top: auto; } /* examples pinned to the bottom */
 .chat[data-state='empty'] .chat-foot { display: none; }
 .chat[data-state='thread'] .chat-intro,
-.chat[data-state='thread'] .chat-starters { display: none; }
+.chat[data-state='thread'] .chat-starters,
+.chat[data-state='thread'] .chat-examples { display: none; }
 .chat[data-state='thread'] .composer { margin-top: 0; }
 .chat[data-state='thread'] .chat-dock { position: relative; }
 .chat[data-state='thread'] .chat-dock::before { /* fade the thread out behind the composer */
