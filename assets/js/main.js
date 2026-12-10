@@ -17,7 +17,8 @@
      initAgentSlot    "Connect to your [agent]" scroll section
      initAgentSetup   click an agent: copy setup prompt + tooltip
      initFaqScroll    FAQ opens one question at a time as you scroll (desktop)
-     initSignin       sign-in dialog
+     initSignin       sign-in dialog (also opens on a 'mint:signin' event)
+     initPrompt       hero prompt: chips fill the field, Build opens sign-in
 
    Placeholders to replace before launch: CLAUDE_URL, AGENT_PROMPT (below),
    and the auth calls in initSignin.
@@ -483,6 +484,33 @@
     });
   }
 
+  /* ---------- hero prompt ----------
+     [data-prompt] form: Build with an empty field focuses it; with text it keeps the
+     prompt (sessionStorage 'mint.prompt') and opens the sign-in dialog.
+     A [data-prompt-chip] fills the field with its label and builds in one click.
+     TODO: hand the prompt to Mint's create flow (after sign-in) instead. */
+  function initPrompt() {
+    const form = document.querySelector('[data-prompt]');
+    if (!form) return;
+    const input = form.querySelector('[data-prompt-input]');
+    // phones: a shorter placeholder that fits the field
+    const long = input.placeholder, short = input.dataset.placeholderShort || long;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const fit = () => { input.placeholder = mq.matches ? short : long; };
+    fit(); mq.addEventListener('change', fit);
+    const build = (from) => {
+      const text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      try { sessionStorage.setItem('mint.prompt', text); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('mint:signin', { detail: { from } }));
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); build(form.querySelector('[type="submit"]')); });
+    form.querySelectorAll('[data-prompt-chip]').forEach((chip) => chip.addEventListener('click', () => {
+      input.value = chip.textContent.trim();
+      build(chip);
+    }));
+  }
+
   /* ---------- sign-in dialog ----------
      [data-signin] opens #signin. Close: × button, Escape (native), or a click on
      the backdrop. Google and email are placeholders for Mint's auth.
@@ -518,6 +546,7 @@
     dlg.querySelector('[data-signin-close]').addEventListener('click', close);
 
     document.querySelectorAll('[data-signin]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b); }));
+    document.addEventListener('mint:signin', (e) => open((e.detail && e.detail.from) || null));
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -640,6 +669,7 @@
     initAgentSetup();
     initFaqScroll();
     initSignin();
+    initPrompt();
     initAgentBar();
     initAgentSlot();
   });

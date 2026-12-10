@@ -539,3 +539,15 @@ html:has(.signin[open]) { overflow: hidden; }
 @media (min-width: 1024px) { html[data-sidebar='collapsed'] .dash-agent .dash-pop { width: 240px; } }
 @media (max-height: 760px) { .dash-credits { display: none; } [data-dash-account] { margin-top: auto; } }
 @media (min-width: 1024px) { html[data-sidebar='collapsed'] [data-dash-account] { margin-top: auto; } }
+
+/* ---------- hero prompt (index.html [data-prompt], main.js initPrompt) ---------- */
+.prompt-input { outline: none; transition: border-color 150ms ease, background-color 150ms ease; }
+.prompt-input:hover { border-color: #363636; }
+.prompt-input:focus { border-color: #5c5c5c; background-color: #141414; }
+.prompt-chip {
+  height: 34px; padding: 0 14px; border-radius: 9999px;
+  border: 1px solid #262626; background: #121212; color: #d9d9d9; font-size: 14px;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.prompt-chip:hover { border-color: #3a3a3a; background: #181818; color: #fff; }
+.prompt-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

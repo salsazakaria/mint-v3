@@ -20,16 +20,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=569191" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=569191" />
-  <script src="assets/js/dither.js?v=569191" defer></script>
-  <script src="assets/js/dot-icons.js?v=569191" defer></script>
-  <script src="assets/js/ring-field.js?v=569191" defer></script>
-  <script src="assets/js/topo-field.js?v=569191" defer></script>
-  <script src="assets/js/glow-field.js?v=569191" defer></script>
-  <script src="assets/js/m-field.js?v=569191" defer></script>
-  <script src="assets/js/pixel-field.js?v=569191" defer></script>
-  <script src="assets/js/main.js?v=569191" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=895025" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=895025" />
+  <script src="assets/js/dither.js?v=895025" defer></script>
+  <script src="assets/js/dot-icons.js?v=895025" defer></script>
+  <script src="assets/js/ring-field.js?v=895025" defer></script>
+  <script src="assets/js/topo-field.js?v=895025" defer></script>
+  <script src="assets/js/glow-field.js?v=895025" defer></script>
+  <script src="assets/js/m-field.js?v=895025" defer></script>
+  <script src="assets/js/pixel-field.js?v=895025" defer></script>
+  <script src="assets/js/main.js?v=895025" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -170,13 +170,24 @@
         Production-ready <span class="text-muted">3D,</span><br />
         <span class="text-muted">made in your browser</span>
       </h1>
-      <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="120">
-        <a href="#" class="btn btn-primary">
-          Create a 3D model
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
-        </a>
-        <a href="#free" class="btn btn-secondary">Browse free models</a>
-      </div>
+      <!-- prompt: describe a model and build it (copy from mint.gg). A chip fills the field and builds in one click.
+           TODO: send the prompt to Mint's create flow; until then Build opens the sign-in dialog (initPrompt). -->
+      <form class="mt-10 max-w-[720px]" data-prompt data-reveal data-reveal-delay="120">
+        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
+          <label for="hero-prompt" class="sr-only">Describe a 3D model</label>
+          <input id="hero-prompt" name="prompt" type="text" autocomplete="off" maxlength="500" data-prompt-input
+            placeholder="Describe any 3D model to build in your browser…" data-placeholder-short="Describe any 3D model…"
+            class="prompt-input h-12 w-full min-w-0 sm:flex-1 rounded-[7.6px] border border-line-strong bg-[#121212] px-4 text-[15px] text-white placeholder:text-dim" />
+          <button type="submit" class="btn btn-primary h-12 shrink-0 justify-center px-5">Build free</button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="mr-1 hidden text-[13px] text-dim sm:inline">Try in 1 click:</span>
+          <button type="button" class="prompt-chip" data-prompt-chip>Realistic sports car</button>
+          <button type="button" class="prompt-chip" data-prompt-chip>Cartoon character</button>
+          <button type="button" class="prompt-chip" data-prompt-chip>Modern house</button>
+          <button type="button" class="prompt-chip" data-prompt-chip>Low-poly tree</button>
+        </div>
+      </form>
 
       <div class="mt-16 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-12">
         <!-- Hero visual: three Mint showcase films, played back to back (muted, no audio track).
@@ -227,6 +238,13 @@
               <li><a href="#glb" class="transition-opacity hover:opacity-60">GLB delivery</a></li>
               <li><a href="#agents" class="transition-opacity hover:opacity-60">MCP for agents</a></li>
             </ul>
+          </div>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#" class="btn btn-primary">
+              Create a 3D model
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg>
+            </a>
+            <a href="#free" class="btn btn-secondary">Browse free models</a>
           </div>
           </div>
         </aside>

@@ -54,7 +54,7 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 |---|---|---|---|
 | 1 | "Add Mint to [your agent]" bar | `[data-agentbar]` | `initAgentBar`, `initAgentSetup` (main.js) |
 | 2 | Header + phone drawer | `[data-nav]`, `#mobile-menu` | `initNav` |
-| 3 | Hero: headline, three films, "Ship 3D" aside, cursor glow | `[data-hero-videos]`, `[data-glow-zone]` | `initHeroVideos`, `heroIntro`, glow-field.js |
+| 3 | Hero: headline, prompt field with 1-click chips, three films, "Ship 3D" aside with the two CTAs, cursor glow | `[data-prompt]`, `[data-hero-videos]`, `[data-glow-zone]` | `initPrompt`, `initHeroVideos`, `heroIntro`, glow-field.js |
 | 4 | "Connect to your [agent]" (scroll-driven, ring field) | `[data-agents-scroll]` | `initAgentSlot`, ring-field.js |
 | 5 | Feature cards rail (Models, Packs, Worlds, Materials, Media) | `#features`, `[data-rail]` | `initRails`, dot-icons.js |
 | 6 | "Production-ready by default" bento (01–05) | `#production` | topo-field.js, `initDitherClips`, `initTerminal`, dither.js |
@@ -130,6 +130,7 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 
 ## Before launch (TODO)
 
+- **Hero prompt.** Build free and the 1-click chips keep the prompt in `sessionStorage('mint.prompt')` and open the sign-in dialog (`initPrompt`). Hand the prompt to Mint's create flow after sign-in.
 - **Auth.** Wire the sign-in dialog: point "Continue with Google" at Mint's OAuth start, and post the email form to Mint's sign-in endpoint (`initSignin` in main.js). Until then both go straight to `dashboard.html`.
 - **Dashboard data.** `dashboard.html` shows a placeholder user (name, email, avatar), a fixed 5,000 Credits balance and zero assets. Load the account, balance and assets from Mint's API, render a grid when there are assets, and wire Refresh, Account, Sign out and Create a 3D model.
 - **Agent setup.** Set `CLAUDE_URL` (the Claude connector link) and the real per-agent `AGENT_PROMPT` in main.js.
