@@ -15,7 +15,7 @@ Read `README.md` first: it has the page map (section → markup hook → script)
 
 - **Hooks:** JS finds elements by `data-*` attributes, never by Tailwind classes. Each `init*` in `main.js` and each standalone script exits quietly if its hook is missing. Keep it that way.
 - **One file per canvas effect:** `ring-field`, `topo-field`, `glow-field`, `m-field`, `pixel-field`, `dot-icons`, `dither`. Each has a header comment listing its attributes. Every effect pauses off-screen (IntersectionObserver), resizes with ResizeObserver, and respects `prefers-reduced-motion` (a still frame or nothing).
-- **Palette is black & white.** Particles and pixels use white `#ffffff`/`#f0f0f0`, light grey `#d9d9d9` and grey `#646464`. Mint red `#f2412e` is reserved for the logo mark and the live dot in the agent bar. Don't reintroduce red into the effects.
+- **Palette is black & white.** Particles and pixels use white `#ffffff`/`#f0f0f0`, light grey `#d9d9d9` and grey `#646464`. Mint red `#f2412e` is reserved for the logo mark and the live dot in the agent bar. Don't reintroduce red into the effects. One deliberate exception: the create page's ring field uses `data-palette="rainbow"` (Mint red with a soft rainbow sweep).
 - **Type:** headlines are two-tone (white line, then `text-muted`), `font-normal`, `letter-spacing: -0.04em` (set globally for h1–h3).
 - **Containers:** `mx-auto max-w-[1376px] px-6 md:px-12`. Media gets `rounded-[7.6px] border border-[#181818]`.
 - **Buttons:** `.btn.btn-primary` / `.btn.btn-secondary` live in `@layer components` so utilities (e.g. `hidden md:inline-flex`) override them.
