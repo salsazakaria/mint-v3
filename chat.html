@@ -10,12 +10,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=896244" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=896244" />
-  <script src="assets/js/dither.js?v=896244" defer></script>
-  <script src="assets/js/ring-field.js?v=896244" defer></script>
-  <script src="assets/js/main.js?v=896244" defer></script>
-  <script src="assets/js/chat.js?v=896244" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=896390" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=896390" />
+  <script src="assets/js/dither.js?v=896390" defer></script>
+  <script src="assets/js/ring-field.js?v=896390" defer></script>
+  <script src="assets/js/main.js?v=896390" defer></script>
+  <script src="assets/js/chat.js?v=896390" defer></script>
 </head>
 
 <!-- =========================================================================
@@ -45,7 +45,9 @@
           </svg>
         </a>
       <div class="flex items-center gap-2">
-        <a href="https://docs.mint.gg/integrations/mcp" class="nav-link mr-3 hidden text-[15px] sm:inline">Connect to Mint MCP</a>
+        <!-- offers, as on mint.gg/chat -->
+        <a href="https://mint.gg/packs" class="btn btn-secondary hidden h-10 gap-1.5 px-4 md:inline-flex">Packs <span class="font-mono text-[13px] text-muted">$5+</span></a>
+        <a href="https://mint.gg/pricing" class="btn btn-secondary hidden h-10 gap-1.5 px-4 sm:inline-flex">Founder <span class="font-mono text-[13px] text-muted">−58%</span></a>
         <a href="chat.html" class="btn btn-secondary hidden h-10 px-4" data-chat-new>New build</a>
         <button type="button" class="btn btn-primary h-10 px-4" data-signin aria-haspopup="dialog">Sign in</button>
       </div>
