@@ -19,6 +19,7 @@
      initFaqScroll    FAQ opens one question at a time as you scroll (desktop)
      initSignin       sign-in dialog (also opens on a 'mint:signin' event)
      initPrompt       hero prompt: Build / chips open chat.html and start the build
+     initNavFlip      nav "Pricing" ⇄ "$5 packs": a click while "$5 packs" shows opens #packs
 
    Placeholders to replace before launch: CLAUDE_URL, AGENT_PROMPT (below),
    and the auth calls in initSignin.
@@ -484,6 +485,26 @@
     });
   }
 
+  /* ---------- nav "Pricing" ⇄ "$5 packs" ----------
+     The roll is CSS (.nav-flip, 4s loop: "Pricing" 0–46%, "$5 packs" 46–96%).
+     A click while "$5 packs" is showing goes to the Packs view (pricing.html#packs). */
+  function initNavFlip() {
+    document.querySelectorAll('[data-nav-flip]').forEach((flip) => {
+      const link = flip.closest('a');
+      const first = flip.firstElementChild;
+      if (!link || !first) return;
+      link.addEventListener('click', (e) => {
+        const anim = first.getAnimations ? first.getAnimations()[0] : null;
+        if (!anim || anim.currentTime == null) return;                 // reduced motion: plain "Pricing"
+        const phase = (anim.currentTime % 4000) / 4000;
+        if (phase >= 0.46 && phase < 0.96) {
+          e.preventDefault();
+          location.href = link.getAttribute('href').split('#')[0] + '#packs';
+        }
+      });
+    });
+  }
+
   /* ---------- hero prompt ----------
      [data-prompt] form: Build with an empty field focuses it; with text it opens
      chat.html?prompt=…&build=1, which starts the build there.
@@ -668,6 +689,7 @@
     initFaqScroll();
     initSignin();
     initPrompt();
+    initNavFlip();
     initAgentBar();
     initAgentSlot();
   });
