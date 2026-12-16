@@ -26,16 +26,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=447250" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=447250" />
-  <script src="assets/js/dither.js?v=447250" defer></script>
-  <script src="assets/js/dot-icons.js?v=447250" defer></script>
-  <script src="assets/js/ring-field.js?v=447250" defer></script>
-  <script src="assets/js/topo-field.js?v=447250" defer></script>
-  <script src="assets/js/glow-field.js?v=447250" defer></script>
-  <script src="assets/js/m-field.js?v=447250" defer></script>
-  <script src="assets/js/pixel-field.js?v=447250" defer></script>
-  <script src="assets/js/main.js?v=447250" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=447390" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=447390" />
+  <script src="assets/js/dither.js?v=447390" defer></script>
+  <script src="assets/js/dot-icons.js?v=447390" defer></script>
+  <script src="assets/js/ring-field.js?v=447390" defer></script>
+  <script src="assets/js/topo-field.js?v=447390" defer></script>
+  <script src="assets/js/glow-field.js?v=447390" defer></script>
+  <script src="assets/js/m-field.js?v=447390" defer></script>
+  <script src="assets/js/pixel-field.js?v=447390" defer></script>
+  <script src="assets/js/main.js?v=447390" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -183,9 +183,15 @@
       <form class="mt-10 max-w-[720px]" data-prompt data-reveal data-reveal-delay="120">
         <div class="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
           <label for="hero-prompt" class="sr-only">Describe a 3D model</label>
-          <input id="hero-prompt" name="prompt" type="text" autocomplete="off" maxlength="500" data-prompt-input
-            placeholder="Describe any 3D model to build in your browser…" data-placeholder-short="Describe any 3D model…"
-            class="prompt-input h-12 w-full min-w-0 sm:flex-1 rounded-full border border-line-strong bg-[#121212] px-5 text-[15px] text-white placeholder:text-dim" />
+          <div class="relative min-w-0 sm:flex-1">
+            <!-- TODO: attaching reference photos needs an account on mint.gg; until wired the + opens sign-in (same as chat.html) -->
+            <button type="button" class="prompt-plus" data-signin aria-haspopup="dialog" aria-label="Attach a reference photo" title="Sign in free (+5,000 Credits) to turn reference photos into 3D models">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg>
+            </button>
+            <input id="hero-prompt" name="prompt" type="text" autocomplete="off" maxlength="500" data-prompt-input
+              placeholder="Describe any 3D model to build in your browser…" data-placeholder-short="Describe any 3D model…"
+              class="prompt-input h-12 w-full min-w-0 rounded-full border border-line-strong bg-[#121212] pl-[52px] pr-5 text-[15px] text-white placeholder:text-dim" />
+          </div>
           <button type="submit" class="btn btn-primary h-12 shrink-0 justify-center px-5">Build free</button>
         </div>
         <div class="mt-3 flex flex-wrap items-center gap-2">

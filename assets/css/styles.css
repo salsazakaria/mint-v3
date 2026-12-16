@@ -648,3 +648,10 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .price-alt, .link-under { color: #858585; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 4px; transition: color 150ms ease, text-decoration-color 150ms ease; }
 .price-alt:hover, .link-under:hover { color: #fff; text-decoration-color: #fff; }
 
+
+/* hero prompt: round + at the start of the field (attach a reference photo) */
+.prompt-plus { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); z-index: 1; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 9999px; background: #1f1f1f; color: #d9d9d9; transition: background-color 150ms ease, color 150ms ease; }
+.prompt-plus:hover { background: #2a2a2a; color: #fff; }
+.prompt-plus:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.prompt-plus svg { width: 16px; height: 16px; }
