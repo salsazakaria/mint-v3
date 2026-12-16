@@ -138,6 +138,7 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 
 ## Before launch (TODO)
 
+- **Share image.** `assets/img/og.png` (1200×630, red with the white mint mark) is the link preview on every page. The `og:image` / `twitter:image` tags point at mint-v3.netlify.app; switch them to `https://mint.gg/assets/img/og.png` when the site moves to mint.gg.
 - **Checkout.** Every `[data-checkout]` button on pricing.html links to mint.gg/pricing or /packs for now. Start Mint's checkout for that plan or pack instead. The Founder countdown ends at `data-countdown` (Sunday, December 13, 11:59 pm Pacific); update it and the 58% copy when the offer changes.
 - **Builds.** `chat.js` → `startBuild()` only plays the five steps on a timer (about five minutes) as a stand-in and never finishes. Wire it to Mint's build API and progress events, show the finished model in the card, and wire Upload photo (it opens sign-in for now).
 - **Auth.** Wire the sign-in dialog: point "Continue with Google" at Mint's OAuth start, and post the email form to Mint's sign-in endpoint (`initSignin` in main.js). Until then both go straight to `dashboard.html`.
