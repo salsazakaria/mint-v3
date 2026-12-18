@@ -1,6 +1,6 @@
 # Mint — site v3
 
-The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and a few accents.
+The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and the live dot.
 
 Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies, no build step needed to serve it.
 
@@ -79,6 +79,8 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 
 ## Design tokens
 
+The full design system lives in `DESIGN.md` (rules for AI agents), `tokens.json` (all tokens with usage notes) and the Mint Design System in Claude (https://claude.ai/artifact/VDNDG8tyKx9jebKKufy8co). The table below is the short version.
+
 | Token | Value | Use |
 |---|---|---|
 | `ink` | `#090909` | page background |
@@ -150,4 +152,3 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 - **Illustrative UI.** The GLB file card and the agent terminal in the bento are mock-ups; check the file name, size, part count and `mint.create_model` against the real product.
 - **Languages.** Point the footer language menu at localized versions of this page once they exist.
 - **Copyright year.** Fixed at 2027 in the footer.
-- **OG image.** Add `og:image` once there's a share card.
