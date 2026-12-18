@@ -1,5 +1,5 @@
 /* =========================================================================
-   Mint — cursor glow (hero, open space top-right)
+   Mint — cursor glow (hero, open space top-right, out to the window edge)
    While the cursor is over the open space beside the hero headline, a wide,
    soft light-grey glow follows it, lagging a little behind. Leave the area
    and the glow fades out.
@@ -28,17 +28,19 @@
     const mouse = { cx: -1e4, cy: -1e4 };
     let inside = false, presence = 0, gx = 0, gy = 0, raf = 0, last = 0;
 
-    // the canvas covers the whole hero so the glow is never clipped into a box;
-    // `zone` (open space top-right) is only where the cursor has to be.
-    let zoneBox = null;   // zone, relative to the section
+    // the canvas covers the whole hero, edge to edge of the window (not just the
+    // 1376px column), so the glow is never clipped into a box on wide screens;
+    // `zone` (open space top-right, out to the window edge) is only where the cursor has to be.
+    let zoneBox = null;   // zone, relative to the canvas
     function layout() {
       const s = section.getBoundingClientRect();
-      const left = Math.round(s.width * 0.45);
+      const vw = document.documentElement.clientWidth;      // window width without the scrollbar
+      const off = Math.round(s.left);                         // section's left edge in the window
       const bottom = stop ? stop.getBoundingClientRect().top - s.top - 32 : s.height * 0.4;
-      zoneBox = { x0: left, y0: 0, x1: s.width, y1: bottom };
-      W = Math.max(1, Math.round(s.width));
+      zoneBox = { x0: off + Math.round(s.width * 0.45), y0: 0, x1: vw, y1: bottom };
+      W = Math.max(1, vw);
       H = Math.max(1, Math.round(s.height));
-      Object.assign(canvas.style, { left: '0px', top: '0px', width: W + 'px', height: H + 'px' });
+      Object.assign(canvas.style, { left: -off + 'px', top: '0px', width: W + 'px', height: H + 'px' });
       dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -94,6 +96,7 @@
 
     let rt = 0;
     new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); check(); }, 80); }).observe(section);
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { layout(); check(); }, 80); });   // the section stops growing at 1376px; the window doesn't
     layout();
     zone = canvas.getBoundingClientRect();
   }
