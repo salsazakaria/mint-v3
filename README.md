@@ -1,10 +1,14 @@
 # Mint — site v3
 
+**[→ Live preview: mint-v3.vercel.app](https://mint-v3.vercel.app/)**
+
+[![Mint site v3](assets/img/og.png)](https://mint-v3.vercel.app/)
+
 The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and the live dot.
 
 Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies, no build step needed to serve it.
 
-- Live preview: https://mint-v3.netlify.app (deploys from `main`)
+- Live preview: https://mint-v3.vercel.app/ (also on https://mint-v3.netlify.app, both deploy from `main`)
 - Repo: https://github.com/salsazakaria/mint-v3
 
 ## Run it
