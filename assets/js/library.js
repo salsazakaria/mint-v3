@@ -5,6 +5,7 @@
      filter     [data-lib-search] text + [data-lib-tab] tabs narrow every
                 [data-lib-item] (matched on data-lib-text / data-lib-cat).
                 [data-lib-status] shows the count, [data-lib-empty] shows when none match.
+     copy       [data-copy="value"] or [data-copy-from="#id"] copies text; [data-copy-label] shows "Copied".
      generator  prompts.html builder: [data-gen="subject|style|engine|material"]
                 joins Mint's 4-part formula into [data-gen-out];
                 [data-gen-build] opens chat.html with it, [data-gen-copy] copies it.
@@ -98,7 +99,22 @@
     render();
   }
 
-  const start = () => { initFilter(); initGenerator(); };
+  /* ---------- copy buttons (brandkit.html) ---------- */
+  function initCopy() {
+    document.querySelectorAll('[data-copy], [data-copy-from]').forEach((b) => {
+      const label = b.querySelector('[data-copy-label]') || b;
+      const idle = label.textContent;
+      b.addEventListener('click', async () => {
+        const src = b.dataset.copyFrom ? document.querySelector(b.dataset.copyFrom) : null;
+        const text = src ? src.textContent.trim() : b.dataset.copy;
+        try { await navigator.clipboard.writeText(text); label.textContent = 'Copied'; }
+        catch (err) { label.textContent = 'Copy failed'; }
+        setTimeout(() => { label.textContent = idle; }, 1400);
+      });
+    });
+  }
+
+  const start = () => { initFilter(); initGenerator(); initCopy(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

@@ -6,10 +6,10 @@ Read `README.md` first: it has the page map (section → markup hook → script)
 
 ## Stack and workflow
 
-- Static site: `index.html` (landing), `chat.html` (create a 3D model), `pricing.html`, the library pages `free-models.html`, `explore.html` and `prompts.html`, and `dashboard.html` (signed-in) + Tailwind v4 + vanilla JS. No framework, no bundler, no runtime dependencies.
+- Static site: `index.html` (landing), `chat.html` (create a 3D model), `pricing.html`, the library pages `free-models.html`, `explore.html` and `prompts.html`, the brand kit `brandkit.html`, and `dashboard.html` (signed-in) + Tailwind v4 + vanilla JS. No framework, no bundler, no runtime dependencies.
 - Tailwind classes are compiled from `assets/css/tailwind.css` into the committed `assets/css/tailwind.build.css`. After adding or changing classes in `index.html` or `assets/js/`, run `npm run build:css` and commit the output.
 - After changing any CSS or JS, bump the `?v=` query on every `<link>`/`<script>` in every page:
-  `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html chat.html pricing.html dashboard.html free-models.html explore.html prompts.html`
+  `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html chat.html pricing.html dashboard.html free-models.html explore.html prompts.html brandkit.html`
 - Netlify deploys `main` as-is (`netlify.toml`: publish `.`, no build).
 - Test over HTTP (`npm run dev`), not `file://`: the video dither intros read pixels from the video and skip on `file://`.
 

@@ -34,7 +34,9 @@ pricing.html                  plans + one-time Credit packs in one page (rework 
 free-models.html              free CC0 3D models library (rework of mint.gg/free-3d-models)
 explore.html                  featured models made with Mint Modeler (rework of mint.gg/explore)
 prompts.html                  prompt library + free prompt generator (rework of mint.gg/prompts)
-assets/js/library.js          search / tabs for the three library pages, prompt generator
+assets/js/library.js          search / tabs for the library pages, prompt generator, copy buttons
+brandkit.html                 brand kit: logos, colour, type, rules, boilerplate (footer → Brandkit)
+assets/brand/                 logo SVG + 1024px PNG files and Mint-brand-kit.zip
 assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (don't edit by hand)
 assets/css/styles.css         custom CSS (buttons, reveals, drawer, agent bar, FAQ, dialog…), one commented block per feature
