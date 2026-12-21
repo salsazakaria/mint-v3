@@ -1,6 +1,9 @@
-# Static site: the compiled Tailwind CSS is committed, so no build is required.
-# To build CSS on Netlify instead, set: command = "npm install && npm run build:css"
-# Caching uses Netlify's defaults (revalidate on every request), so updates show immediately.
+# The static pages need no build (Tailwind CSS is compiled and committed), but the GLB tools in apps/
+# are Vite + React apps: `npm run build` (scripts/build-site.mjs) builds them into dist/tools/<slug>/
+# and copies the static site into dist/.
 [build]
-  publish = "."
-  command = ""
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

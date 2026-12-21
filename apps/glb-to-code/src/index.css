@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+/* ── Mint Design System local fonts (zero external network dependencies) ── */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #090909;
+  --color-panel: #0d0d0d;
+  --color-raised: #111111;
+  --color-field: #121212;
+  --color-control: #141414;
+  --color-control-hover: #181818;
+  --color-control-strong: #1f1f1f;
+
+  --color-line-media: #181818;
+  --color-line: #212121;
+  --color-line-control: #262626;
+  --color-line-strong: #2a2a2a;
+  --color-line-hover: #3a3a3a;
+
+  --color-light: #d9d9d9;
+  --color-muted: #858585;
+  --color-dim: #5c5c5c;
+  --color-mint: #f2412e;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-mint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #090909;
+    color: #858585;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-feature-settings: "ss01" 1, "cv11" 1;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    letter-spacing: 0;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #f2412e;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 9999px;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      opacity 150ms ease;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  .btn-primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.85;
+  }
+
+  .btn-secondary {
+    background-color: #141414;
+    color: #ffffff;
+    border: 1px solid #262626;
+  }
+
+  .btn-secondary:hover {
+    background-color: #181818;
+    border-color: #3a3a3a;
+  }
+
+  .mint-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 9999px;
+    background-color: #121212;
+    border: 1px solid #262626;
+    color: #d9d9d9;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .mint-chip:hover {
+    background-color: #181818;
+    border-color: #3a3a3a;
+    color: #ffffff;
+  }
+
+  .mint-chip[data-active="true"] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+  }
+
+  .mint-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5c5c5c;
+  }
+
+  .mint-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .seg-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border-radius: 9999px;
+    background-color: #111111;
+    border: 1px solid #212121;
+  }
+
+  .seg-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    border-radius: 9999px;
+    background-color: #262626;
+    box-shadow:
+      inset 0 0 0 1px #333333,
+      0 2px 8px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .seg-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: #858585;
+    cursor: pointer;
+    user-select: none;
+    transition: color 150ms ease;
+  }
+
+  .seg-btn:hover,
+  .seg-btn[aria-selected="true"] {
+    color: #ffffff;
+  }
+
+  .live-dot {
+    position: relative;
+    display: inline-flex;
+    height: 6px;
+    width: 6px;
+    border-radius: 9999px;
+    background-color: #f2412e;
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    border: 1px solid #f2412e;
+    animation: mint-ping 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .mint-popover {
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  }
+
+  .shadow-mint-tile {
+    box-shadow: 0 12px 32px -12px rgba(242, 65, 46, 0.7);
+  }
+
+  .mint-dialog-backdrop {
+    animation: mint-fade-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mint-dialog-card {
+    animation: mint-card-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .btn-chevron {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover .btn-chevron {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes mint-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mint-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mint-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Subtle dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #262626 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #262626;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #3a3a3a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg-thumb,
+  .btn,
+  .btn-chevron,
+  .mint-chip {
+    transition: none !important;
+  }
+
+  .mint-dialog-backdrop,
+  .mint-dialog-card {
+    animation: none !important;
+  }
+
+  .live-dot::after {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+/* ---------- Mint site navbar (src/components/SiteNav.tsx; same in every tool) ---------- */
+.sn { position: relative; z-index: 40; display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 16px; height: 56px; padding: 0 16px; border-bottom: 1px solid #212121; background: #090909; font-family: "Geist", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
+@media (min-width: 768px) { .sn { padding: 0 24px; } }
+.sn a { text-decoration: none; }
+.sn-logo { display: flex; align-items: center; gap: 9px; color: #fff; border-radius: 6px; }
+.sn-logo-tile { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #f2412e; }
+.sn-word { height: 13px; width: auto; }
+.sn-links { position: absolute; left: 50%; top: 50%; display: none; align-items: center; gap: 26px; margin: 0; padding: 0; list-style: none; transform: translate(-50%, -50%); }
+@media (min-width: 900px) { .sn-links { display: flex; } }
+.sn-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #858585; font: inherit; font-size: 14px; cursor: pointer; transition: color 150ms ease; }
+.sn-link:hover, .sn-products.is-open .sn-trigger { color: #fff; }
+.sn-chev { width: 13px; height: 13px; transition: transform 200ms ease; }
+.sn-products.is-open .sn-chev { transform: rotate(180deg); }
+.sn-actions { display: flex; align-items: center; gap: 8px; }
+.sn-btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 9999px; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color 150ms ease, border-color 150ms ease; }
+.sn-btn-primary { background: #fff; color: #000; }
+.sn-btn-primary:hover { background: #e6e6e6; }
+.sn-btn-secondary { border: 1px solid #262626; background: #141414; color: #fff; }
+.sn-btn-secondary:hover { border-color: #333; background: #1c1c1c; }
+@media (max-width: 639px) { .sn-hide-sm { display: none; } }
+.sn-menu { position: absolute; left: 50%; top: calc(100% + 18px); width: min(940px, calc(100vw - 48px)); overflow: hidden; border: 1px solid #262626; border-radius: 18px; background: #0d0d0d; box-shadow: 0 30px 80px -24px rgba(0,0,0,0.85); text-align: left;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms; }
+.sn-products { position: static; }
+.sn-products.is-open .sn-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+.sn-links > li:not(.sn-products) { position: relative; }
+.sn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; padding: 22px 24px 18px; }
+.sn-grid ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.sn-label { margin: 0 0 6px; color: #5c5c5c; font-family: "Geist Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.sn-item { display: flex; align-items: flex-start; gap: 12px; margin: 0 -10px; padding: 9px 10px; border-radius: 10px; transition: background-color 150ms ease; }
+.sn-item:hover, .sn-item[aria-current='page'] { background: #151515; }
+.sn-ico { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid #262626; border-radius: 9px; background: #141414; color: #d9d9d9; }
+.sn-ico svg { width: 16px; height: 16px; }
+.sn-ico-mint { border-color: transparent; background: #f2412e; }
+.sn-ico-light { border-color: transparent; background: #fff; }
+.sn-text { min-width: 0; }
+.sn-title { display: block; color: #fff; font-size: 14px; line-height: 20px; }
+.sn-desc { display: block; color: #858585; font-size: 13px; line-height: 18px; }
+.sn-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid #212121; background: #0a0a0a; font-size: 13px; }
+.sn-foot-note { color: #858585; }
+.sn-foot-note a, .sn-foot-cta { color: #fff; font-weight: 500; }
+.sn-link:focus-visible, .sn-item:focus-visible, .sn-btn:focus-visible, .sn-logo:focus-visible, .sn-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sn-menu, .sn-products.is-open .sn-menu { transition: none; } }

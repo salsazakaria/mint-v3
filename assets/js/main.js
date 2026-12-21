@@ -566,6 +566,8 @@
 
     document.querySelectorAll('[data-signin]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b); }));
     document.addEventListener('mint:signin', (e) => open((e.detail && e.detail.from) || null));
+    // /index.html#signin (the tools in /tools/* link here): open the dialog on arrival
+    if (location.hash === '#signin') { history.replaceState(null, '', location.pathname + location.search); open(null); }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();

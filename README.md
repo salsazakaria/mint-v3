@@ -11,6 +11,22 @@ Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies, n
 - Live preview: https://mint-v3.vercel.app/ (also on https://mint-v3.netlify.app, both deploy from `main`)
 - Repo: https://github.com/salsazakaria/mint-v3
 
+## Tools (`apps/` → `/tools/`)
+
+Three of the free GLB tools live in this repo and are served under `/tools/`:
+
+| Path | Source | From repo |
+| --- | --- | --- |
+| `/tools/glb-to-code/` | `apps/glb-to-code` | salsazakaria/mint-glb-to-code |
+| `/tools/glb-diff/` | `apps/glb-diff` | salsazakaria/mint-glb-comparator |
+| `/tools/glb-brief/` | `apps/glb-brief` | salsazakaria/mint-glb-brief |
+
+They are Vite + React + three.js apps, 100% client-side. Each keeps its own `package.json`, README and tests; the changes made here are: `base: '/tools/<slug>/'` in `vite.config.ts`, the site navbar on top (`src/components/SiteNav.tsx` + the `sn-*` rules at the end of `src/index.css`, identical in all three), the Mint logo removed from each tool's own header (the navbar carries it), and base-aware asset paths (the Draco decoder in glb-to-code).
+
+**Build:** `npm run build` (scripts/build-site.mjs) installs and builds each tool, then copies the static site and the tools into `dist/`. Netlify (`netlify.toml`) and Vercel (`vercel.json`) both run it and publish `dist/`. `SKIP_TOOLS=1 npm run build` copies the static site only. Work on one tool with `cd apps/<slug> && npm install && npm run dev`.
+
+The tool links in the Products menu point at `tools/<slug>/`; GLB Card Maker still links to its own Netlify site until it moves in. The tools' "Sign in" goes to `/index.html#signin`, which opens the sign-in dialog.
+
 ## Run it
 
 ```bash

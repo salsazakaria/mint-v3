@@ -10,7 +10,7 @@ Read `README.md` first: it has the page map (section → markup hook → script)
 - Tailwind classes are compiled from `assets/css/tailwind.css` into the committed `assets/css/tailwind.build.css`. After adding or changing classes in `index.html` or `assets/js/`, run `npm run build:css` and commit the output.
 - After changing any CSS or JS, bump the `?v=` query on every `<link>`/`<script>` in every page:
   `V=$(date +%s | tail -c 7); sed -i -E "s#\?v=[a-z0-9]+\"#?v=$V\"#g" index.html chat.html pricing.html dashboard.html free-models.html explore.html prompts.html brandkit.html`
-- Netlify deploys `main` as-is (`netlify.toml`: publish `.`, no build).
+- Deploys (Netlify and Vercel) run `npm run build` (scripts/build-site.mjs) and publish `dist/`: the static pages are copied as-is, and the GLB tools in `apps/` (Vite + React + three.js) are built into `dist/tools/<slug>/`. See README → Tools. Keep `apps/*/src/components/SiteNav.tsx` identical across the tools and in step with the site's Products menu.
 - Test over HTTP (`npm run dev`), not `file://`: the video dither intros read pixels from the video and skip on `file://`.
 
 ## Conventions
