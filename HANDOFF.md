@@ -43,7 +43,7 @@ cd apps/<name> && npm test                      # that tool's unit tests
 
 Node 20+. Netlify (`netlify.toml`) and Vercel (`vercel.json`) both run `npm run build` and publish `dist/`. The static pages need no build of their own; their CSS is committed in `assets/css/tailwind.build.css`. After any CSS/JS change, bump the `?v=` cache query (command in `AGENTS.md`).
 
-**Tool QA:** the tools were copied from their own repos (salsazakaria/mint-glb-to-code, mint-glb-comparator, mint-glb-brief, mint-glb-card) with only small edits: `base` in `vite.config.ts`, the Mint logo → home link (`MintHome.tsx`), and in GLB → Code a base-aware Draco decoder path. Their unit and e2e tests came along but were **not re-run after integration**, and `build-site.mjs` skips `tsc`. Run `npm test` and each tool's e2e script before production; e2e scripts that open the app at `/` need `/tools/<name>/`.
+**Tool QA:** the tools were copied from their own repos (salsazakaria/mint-glb-to-code, mint-glb-comparator, mint-glb-brief, mint-glb-card) with only small edits: `base` in `vite.config.ts`, the Mint logo → home link (`MintHome.tsx`), and in GLB → Code a base-aware Draco decoder path. Their tests came along and were run again after integration on 2026-12-22: all passed. `build-site.mjs` skips `tsc`, so re-run each tool's `npm test` (and e2e script) after changing a tool; e2e scripts that open the app at `/` need `/tools/<name>/`.
 
 ## 4. Backend work (search for `TODO`)
 
