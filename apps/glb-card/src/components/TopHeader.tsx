@@ -95,10 +95,10 @@ export function TopHeader({
             isDemo ? 'text-muted hover:text-white' : 'text-white'
           }`}
           title="Load built-in procedural Demo_Aegis_Core.glb"
+          aria-label="Load demo model"
         >
           <FileCode2 className="h-3.5 w-3.5" />
           <span className="hidden lg:inline">Load Demo Model</span>
-          <span className="lg:hidden">Demo</span>
         </button>
       </div>
 
@@ -122,6 +122,8 @@ export function TopHeader({
           type="button"
           onClick={onExportWebm}
           disabled={isExporting}
+          aria-label="Export WebM loop"
+          title="Export WebM loop"
           className="btn btn-secondary h-8 px-3 text-xs"
         >
           {exportingType === 'webm' ? (
@@ -129,7 +131,8 @@ export function TopHeader({
           ) : (
             <Film className="h-3.5 w-3.5" />
           )}
-          <span>
+          {/* narrow windows: icon only, except while recording */}
+          <span className={exportingType === 'webm' ? '' : 'hidden lg:inline'}>
             {exportingType === 'webm'
               ? `Recording ${webmProgress}%...`
               : 'WebM Loop'}
@@ -140,6 +143,8 @@ export function TopHeader({
           type="button"
           onClick={onExportHtml}
           disabled={isExporting}
+          aria-label="Export Holo HTML"
+          title="Export Holo HTML"
           className="btn btn-secondary h-8 px-3 text-xs"
         >
           {exportingType === 'html' ? (
@@ -147,7 +152,7 @@ export function TopHeader({
           ) : (
             <Code2 className="h-3.5 w-3.5" />
           )}
-          <span className="hidden sm:inline">
+          <span className="hidden lg:inline">
             {exportingType === 'html' ? 'Building...' : 'Holo HTML'}
           </span>
         </button>
