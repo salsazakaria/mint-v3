@@ -1582,11 +1582,11 @@
     .lg\:row-span-2 {
       grid-row: span 2 / span 2;
     }
-    .lg\:my-auto {
-      margin-block: auto;
-    }
     .lg\:mt-20 {
       margin-top: calc(var(--spacing) * 20);
+    }
+    .lg\:mt-auto {
+      margin-top: auto;
     }
     .lg\:block {
       display: block;
