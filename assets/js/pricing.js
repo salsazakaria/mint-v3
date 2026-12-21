@@ -4,8 +4,6 @@
                hash follows (#plans / #packs) so a link can open either view.
      billing   [data-billing-set="annual|monthly"] switches <main data-billing>.
      toggles   .seg controls slide a thumb under the selected tab.
-     countdown [data-countdown="<ISO time>"] shows "Ends in 3d 22h 2m" and
-               hides itself once the time has passed.
    Elements with [data-only="plans|packs|annual|monthly"] are shown by CSS.
    ========================================================================== */
 (() => {
@@ -52,17 +50,4 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => segs.forEach(placeThumb));
   new ResizeObserver(() => segs.forEach(placeThumb)).observe(document.body);
 
-  /* ---------- Founder countdown ---------- */
-  const cd = document.querySelector('[data-countdown]');
-  if (cd) {
-    const end = Date.parse(cd.dataset.countdown);
-    const tick = () => {
-      const s = Math.floor((end - Date.now()) / 1000);
-      if (!(s > 0)) { cd.hidden = true; return false; }
-      const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
-      cd.textContent = `Ends in ${d}d ${h}h ${m}m`;
-      return true;
-    };
-    if (tick()) setInterval(tick, 30000);
-  }
 })();

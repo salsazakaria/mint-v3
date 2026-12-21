@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pricing — Mint 3D Modeler plans and Credit packs</title>
-  <meta name="description" content="Founder plans with fresh Credits every month, or one-time Credit packs that never expire. Production-ready 3D in your browser, Claude, ChatGPT and Cursor." />
+  <meta name="description" content="Monthly and annual plans with fresh Credits every month, or one-time Credit Packs that never expire. 3D models for Blender, Unity, Unreal and 3D printing, in your browser, Claude and ChatGPT." />
   <meta name="theme-color" content="#090909" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <meta property="og:title" content="Pricing — Mint" />
-  <meta property="og:description" content="Plans from $8.25/mo with Founder pricing, or one-time Credit packs from $5." />
+  <meta property="og:description" content="Plans from $15/mo billed annually (save 25%), or one-time Credit Packs from $5." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mint.gg/pricing" />
   <meta property="og:image" content="https://mint-v3.netlify.app/assets/img/og.png" />
@@ -20,16 +20,16 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=607513" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=607513" />
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=861174" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=861174" />
   <script>
     // pick the view before first paint, so #packs doesn't flash the plans
     if (location.hash === '#packs') document.documentElement.dataset.pricingView = 'packs';
   </script>
-  <script src="assets/js/ring-field.js?v=607513" defer></script>
-  <script src="assets/js/pixel-field.js?v=607513" defer></script>
-  <script src="assets/js/main.js?v=607513" defer></script>
-  <script src="assets/js/pricing.js?v=607513" defer></script>
+  <script src="assets/js/ring-field.js?v=861174" defer></script>
+  <script src="assets/js/pixel-field.js?v=861174" defer></script>
+  <script src="assets/js/main.js?v=861174" defer></script>
+  <script src="assets/js/pricing.js?v=861174" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -167,7 +167,7 @@
          [data-view] plans | packs  — the top toggle, also #plans / #packs in the URL
          [data-billing] annual | monthly — the plans' billing switch
          [data-only="annual|monthly|plans|packs"] shows an element in that state only.
-         Prices and copy are taken from mint.gg; keep them in sync. Script: assets/js/pricing.js
+         Prices and copy are taken from mint.gg (synced 2026-12-21); keep them in sync. Script: assets/js/pricing.js
          TODO: Mint's checkout for every [data-checkout] button.
          ===================================================================== -->
     <section class="mx-auto max-w-[1376px] px-6 pt-12 md:px-12 md:pt-16">
@@ -180,25 +180,25 @@
 
       <!-- plans hero -->
       <div data-only="plans" class="mt-12">
-        <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim" data-reveal>Founder pricing · ends Sunday, December 13 <span class="ml-2 text-white" data-countdown="2026-12-14T07:59:00Z"></span></p>
-        <h1 class="mt-5 max-w-[880px] text-3xl font-normal leading-[1.15] text-white md:text-[42px]" data-reveal data-reveal-delay="60">Build production 3D models<br /><span class="text-muted">at 58% off</span></h1>
-        <p class="mt-5 max-w-[620px] text-[15px] leading-6 text-muted" data-reveal data-reveal-delay="120">Fresh Credits every month for Medium, High and Max 3D builds in your browser, Claude, and ChatGPT.</p>
+        <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim" data-reveal>Monthly &amp; annual plans · Cancel anytime</p>
+        <h1 class="mt-5 max-w-[880px] text-3xl font-normal leading-[1.15] text-white md:text-[42px]" data-reveal data-reveal-delay="60">3D models ready for<br /><span class="text-muted">Blender, Unity, Unreal &amp; 3D printing</span></h1>
+        <p class="mt-5 max-w-[680px] text-[15px] leading-6 text-muted" data-reveal data-reveal-delay="120">Get fresh Credits every month for 3D models in Mint, Claude, and ChatGPT. All plans include Priority Queue, 600 Premium Prompt Blueprints, commercial use, and GLB, FBX, OBJ, STL, and USDZ exports.</p>
       </div>
       <!-- packs hero -->
       <div data-only="packs" class="mt-12">
-        <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim">One-time credit packs · No subscription · Credits never expire</p>
-        <h1 class="mt-5 max-w-[880px] text-3xl font-normal leading-[1.15] text-white md:text-[42px]">Pay once for 3D Modeler Credits<br /><span class="text-muted">Use them anytime</span></h1>
-        <p class="mt-5 max-w-[680px] text-[15px] leading-6 text-muted">Skip recurring billing. One-time Credit Packs add straight to your balance for Modeler, MCP, and API builds — instant card, Apple Pay, or Google Pay checkout (no login required; enter your Mint email at checkout) with a 14-day refund guarantee.</p>
+        <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim">One-time purchase · Credits never expire</p>
+        <h1 class="mt-5 max-w-[880px] text-3xl font-normal leading-[1.15] text-white md:text-[42px]">Credit Packs<br /><span class="text-muted">Pay once, use anytime</span></h1>
+        <p class="mt-5 max-w-[680px] text-[15px] leading-6 text-muted">Pay once and use your Credits anytime in Mint, via MCP, or through the REST API.</p>
       </div>
 
-      <!-- billing switch + payment line -->
+      <!-- billing switch + note -->
       <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
         <div class="seg seg-sm" role="tablist" aria-label="Billing" data-seg="billing" data-only="plans">
           <span class="seg-thumb" aria-hidden="true"></span>
-          <button type="button" role="tab" class="seg-btn" data-billing-set="annual" aria-selected="true">Founder annual <span class="seg-note">Save 58%</span></button>
+          <button type="button" role="tab" class="seg-btn" data-billing-set="annual" aria-selected="true">Annual <span class="seg-note">Save 25%</span></button>
           <button type="button" role="tab" class="seg-btn" data-billing-set="monthly" aria-selected="false">Monthly</button>
         </div>
-        <p class="text-[13px] text-dim">14-day full refund · Apple Pay, Google Pay, Link, Cash App &amp; card</p>
+        <p class="text-[13px] text-dim"><span data-only="plans">Cancel anytime · 14-day full refund</span><span data-only="packs">Never expires · Web, MCP &amp; API</span></p>
       </div>
     </section>
 
@@ -207,83 +207,142 @@
       <ul class="grid gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
           <li class="price-card corner-card" data-reveal data-reveal-delay="0">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Explorer</h3></div>
-            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$8.25</span><span data-only="monthly">$20</span></span><span class="text-dim">/mo</span></p>
-            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$99/yr · <s class="text-dim">$240</s> · save 58%</span><span data-only="monthly">Billed monthly · cancel anytime</span></p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$15</span><span data-only="monthly">$20</span></span><span class="text-dim">/mo</span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$180/yr · <s class="text-dim">$240</s> · save 25%</span><span data-only="monthly">Billed monthly · $1.00 / 1k Credits</span></p>
             <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
-            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="explorer"><span data-only="annual">Get Explorer — $99/yr</span><span data-only="monthly">Subscribe · $20/mo</span></a>
-            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $20</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $99/year, save 58%</button></p>
+            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="explorer"><span data-only="annual">Get Explorer — $180/yr</span><span data-only="monthly">Subscribe · $20/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $20</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $180/year, save 25%</button></p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>20,000 Credits every month</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Low &amp; Medium quality (up to 2 Medium models/mo)</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>About 10–21 Low-quality models a month</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3D model generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3D asset pack generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Material generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Includes 600+ Premium 3D Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue (30m head-start)</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Path-traced studio renders</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 50 reference images</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>600 Premium Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Commercial provenance &amp; rights</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>MCP + REST API + Blender add-on</span></li>
             </ul>
-            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Credits refresh every month</span></p>
+            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Cancel anytime · 14-day full refund</span></p>
           </li>
           <li class="price-card corner-card is-featured" data-reveal data-reveal-delay="60">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Creator</h3><span class="price-tag">High detail</span></div>
-            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$20.75</span><span data-only="monthly">$50</span></span><span class="text-dim">/mo</span></p>
-            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$249/yr · <s class="text-dim">$600</s> · save 58%</span><span data-only="monthly">Billed monthly · cancel anytime</span></p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$37.50</span><span data-only="monthly">$50</span></span><span class="text-dim">/mo</span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$450/yr · <s class="text-dim">$600</s> · save 25%</span><span data-only="monthly">Billed monthly · $0.83 / 1k Credits</span></p>
             <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
-            <a href="https://mint.gg/pricing" class="btn btn-primary mt-8 h-11 w-full justify-center" data-checkout="creator"><span data-only="annual">Get Creator — $249/yr</span><span data-only="monthly">Subscribe · $50/mo</span></a>
-            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $50</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $249/year, save 58%</button></p>
+            <a href="https://mint.gg/pricing" class="btn btn-primary mt-8 h-11 w-full justify-center" data-checkout="creator"><span data-only="annual">Get Creator — $450/yr</span><span data-only="monthly">Subscribe · $50/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $50</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $450/year, save 25%</button></p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>60,000 Credits every month</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Unlocks High quality (up to 7 Medium or 2 High/mo)</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>About 30–64 Low-quality models a month</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3D model generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3D asset pack generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Includes 600+ Premium 3D Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue (45m head-start)</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>High 4K PBR builds</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Path-traced studio renders</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 50 reference images</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>600 Premium Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Commercial provenance &amp; rights</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>MCP + REST API + Blender add-on</span></li>
             </ul>
-            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Credits refresh every month</span></p>
+            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Cancel anytime · 14-day full refund</span></p>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="120">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Pro</h3></div>
-            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$41.58</span><span data-only="monthly">$100</span></span><span class="text-dim">/mo</span></p>
-            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$499/yr · <s class="text-dim">$1,200</s> · save 58%</span><span data-only="monthly">Billed monthly · cancel anytime</span></p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$75</span><span data-only="monthly">$100</span></span><span class="text-dim">/mo</span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$900/yr · <s class="text-dim">$1,200</s> · save 25%</span><span data-only="monthly">Billed monthly · $0.83 / 1k Credits</span></p>
             <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
-            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="pro"><span data-only="annual">Get Pro — $499/yr</span><span data-only="monthly">Subscribe · $100/mo</span></a>
-            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $100</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $499/year, save 58%</button></p>
+            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="pro"><span data-only="annual">Get Pro — $900/yr</span><span data-only="monthly">Subscribe · $100/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $100</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $900/year, save 25%</button></p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>120,000 Credits every month</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Unlocks Max quality (up to 15 Medium, 4 High, or 1 Max/mo)</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>About 60–129 Low-quality models a month</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Highest quality generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Early access to new models</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Includes 600+ Premium 3D Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue (60m head-start)</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>High 4K PBR builds</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Max &amp; Ultra 4K PBR results</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Early access to new tools</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Path-traced studio renders</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 50 reference images</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>600 Premium Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Commercial provenance &amp; rights</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>MCP + REST API + Blender add-on</span></li>
             </ul>
-            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Credits refresh every month</span></p>
+            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Cancel anytime · 14-day full refund</span></p>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="180">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Max</h3></div>
-            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$83.25</span><span data-only="monthly">$200</span></span><span class="text-dim">/mo</span></p>
-            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$999/yr · <s class="text-dim">$2,400</s> · save 58%</span><span data-only="monthly">Billed monthly · cancel anytime</span></p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$150</span><span data-only="monthly">$200</span></span><span class="text-dim">/mo</span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$1,800/yr · <s class="text-dim">$2,400</s> · save 25%</span><span data-only="monthly">Billed monthly · $0.83 / 1k Credits</span></p>
             <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
-            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="max"><span data-only="annual">Get Max — $999/yr</span><span data-only="monthly">Subscribe · $200/mo</span></a>
-            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $200</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $999/year, save 58%</button></p>
+            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="max"><span data-only="annual">Get Max — $1,800/yr</span><span data-only="monthly">Subscribe · $200/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or try 1 month for $200</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $1,800/year, save 25%</button></p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>240,000 Credits every month</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>2× Pro Credits — built for teams &amp; high-volume studios</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>About 120–258 Low-quality models a month</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Highest quality generation</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Early access to new models</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Includes 600+ Premium 3D Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Priority queue (90m head-start)</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>High 4K PBR builds</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Max &amp; Ultra 4K PBR results</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Early access to new tools</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Path-traced studio renders</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 50 reference images</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>600 Premium Prompt Blueprints</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Commercial provenance &amp; rights</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>MCP + REST API + Blender add-on</span></li>
             </ul>
-            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Credits refresh every month</span></p>
+            <p class="mt-auto pt-8 text-[12px] text-dim"><span data-only="annual">Renews at this price · 14-day full refund</span><span data-only="monthly">Cancel anytime · 14-day full refund</span></p>
           </li>
       </ul>
+
+      <!-- studio & team plans -->
+      <div class="mt-20 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10 lg:col-span-5" data-reveal>Studio, Team &amp; Enterprise<br /><span class="text-muted">Seats and higher API volume</span></h2>
+        <div class="lg:col-span-7" data-reveal data-reveal-delay="60">
+          <p class="max-w-[620px] text-[15px] leading-6 text-muted">Need team seats or higher monthly API volume? Self-serve Studio ($299/mo) (400,000 Credits, 3 seats) and Team ($499/mo) (750,000 Credits, 10 seats) start right away with Stripe checkout or save 25% on annual billing.</p>
+          <a href="mailto:hello@mint.gg" class="btn btn-secondary mt-6">Contact us</a>
+        </div>
+      </div>
+      <ul class="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
+          <li class="price-card corner-card" data-reveal data-reveal-delay="0">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Studio</h3><span class="price-tag">3 seats</span></div>
+            <p class="mt-2 text-[14px] text-muted">For commercial studios — provenance &amp; API priority</p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$224.25</span><span data-only="monthly">$299</span></span><span class="text-dim"><span data-only="annual">/mo · $2,691/yr (-25%)</span><span data-only="monthly">/mo · or $2,691/yr (-25%)</span></span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$0.56 / 1k Credits · 400,000 Credits/mo</span><span data-only="monthly">$0.75 / 1k Credits · 400,000 Credits/mo</span></p>
+            <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
+            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="studio"><span data-only="annual">Get Studio — $2,691/yr</span><span data-only="monthly">Subscribe · $299/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or $299/mo billed monthly</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $2,691/year, save 25%</button></p>
+            <ul class="price-feats mt-8 border-t border-line pt-6">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>400,000 Credits every month</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3 seats included</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Commercial provenance &amp; licensing audit trail</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>1,200 API req/min · 60 gen/min · 25 concurrent jobs</span></li>
+            </ul>
+            <p class="mt-auto pt-8 text-[12px] text-dim">Need an invoice / PO? <a href="mailto:hello@mint.gg" class="text-muted underline decoration-[#3a3a3a] underline-offset-4 hover:text-white hover:decoration-white">Email sales</a></p>
+          </li>
+          <li class="price-card corner-card" data-reveal data-reveal-delay="60">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Team</h3><span class="price-tag">10 seats</span></div>
+            <p class="mt-2 text-[14px] text-muted">For production teams — dedicated queue &amp; 10 seats</p>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white"><span data-only="annual">$374.25</span><span data-only="monthly">$499</span></span><span class="text-dim"><span data-only="annual">/mo · $4,491/yr (-25%)</span><span data-only="monthly">/mo · or $4,491/yr (-25%)</span></span></p>
+            <p class="mt-3 text-[13px] text-muted"><span data-only="annual">$0.50 / 1k Credits · 750,000 Credits/mo</span><span data-only="monthly">$0.67 / 1k Credits · 750,000 Credits/mo</span></p>
+            <!-- TODO: start Mint's checkout for this plan (data-checkout); links to mint.gg/pricing until then -->
+            <a href="https://mint.gg/pricing" class="btn btn-secondary mt-8 h-11 w-full justify-center" data-checkout="team"><span data-only="annual">Get Team — $4,491/yr</span><span data-only="monthly">Subscribe · $499/mo</span></a>
+            <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-billing-set="monthly" data-only="annual">or $499/mo billed monthly</button><button type="button" class="price-alt" data-billing-set="annual" data-only="monthly">or $4,491/year, save 25%</button></p>
+            <ul class="price-feats mt-8 border-t border-line pt-6">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>750,000 Credits every month</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>10 seats included</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Dedicated modeler queue lane</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>2,400 API req/min · 120 gen/min · 50 concurrent jobs</span></li>
+            </ul>
+            <p class="mt-auto pt-8 text-[12px] text-dim">Need an invoice / PO? <a href="mailto:hello@mint.gg" class="text-muted underline decoration-[#3a3a3a] underline-offset-4 hover:text-white hover:decoration-white">Email sales</a></p>
+          </li>
+      </ul>
+
       <!-- no-subscription nudge -->
       <div class="mt-6 flex flex-col gap-4 border border-line p-6 md:flex-row md:items-center md:justify-between md:p-7">
-        <p class="text-[15px] text-muted"><span class="text-white">No subscription?</span> Start with 5,000 never-expiring Credits for $5 one-time.</p>
+        <p class="text-[15px] text-muted"><span class="text-white">Prefer a one-time top-up?</span> Credit Packs start at $5 and never expire.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href="https://mint.gg/packs" class="btn btn-secondary" data-checkout="intro">Buy $5 intro pack · 5K Credits</a>
-          <button type="button" class="link-under text-[14px]" data-view-set="packs">All one-time packs ($5–$2,499)</button>
+          <a href="https://mint.gg/packs" class="btn btn-secondary" data-checkout="intro">Buy Intro Pack · $5</a>
+          <button type="button" class="link-under text-[14px]" data-view-set="packs">View Credit Packs ($5–$2,499)</button>
         </div>
       </div>
     </section>
@@ -291,29 +350,29 @@
     <!-- packs -->
     <section data-only="packs" class="mx-auto mt-10 max-w-[1376px] px-6 md:px-12" aria-label="Credit packs">
       <ul class="grid gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-3">
-          <li class="price-card corner-card" data-reveal data-reveal-delay="0">
-            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Intro Pack</h3></div>
+          <li class="price-card corner-card is-featured" data-reveal data-reveal-delay="0">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Intro Pack</h3><span class="price-tag">Starter</span></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$5</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Quick top-up · No sub</p>
+            <p class="mt-3 text-[13px] text-muted">$1.00 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">5,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">5,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 5 Low models · Never expires</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
-              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="intro">Buy Intro Pack · $5</a>
+              <a href="https://mint.gg/packs" class="btn btn-primary h-11 w-full justify-center" data-checkout="intro">Buy Intro Pack · $5</a>
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="60">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Trial Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$9</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Try Medium quality · No sub</p>
+            <p class="mt-3 text-[13px] text-muted">$0.90 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">10,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">10,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 10 Low or 2 Medium models</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
@@ -322,13 +381,41 @@
             </div>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="120">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">High-Quality Pass</h3></div>
+            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$25</span><span class="text-dim">one-time</span></p>
+            <p class="mt-3 text-[13px] text-muted">$1.00 / 1k Credits</p>
+            <ul class="price-feats mt-8 border-t border-line pt-6">
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">25,000 Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>1 High studio build + leftover for Medium/Low · Never expires</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
+            </ul>
+            <div class="mt-auto pt-8">
+              <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
+              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="hq">Buy High-Quality Pass · $25</a>
+              <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
+            </div>
+          </li>
+      </ul>
+
+      <!-- plans nudge -->
+      <div class="mt-6 flex flex-col gap-4 border border-line p-6 md:flex-row md:items-center md:justify-between md:p-7">
+        <div>
+          <p class="text-[15px] text-white">Building monthly? Creator $50/mo gives 60k Credits/mo + Priority Queue vs $49 once for 50k</p>
+          <p class="mt-1 text-[14px] text-muted">Explorer starts at $20/mo (20k Credits + Priority Queue), and Creator lowers your rate to $0.83 / 1k Credits vs $0.98 / 1k Credits on one-time packs.</p>
+        </div>
+        <button type="button" class="btn btn-secondary shrink-0" data-view-set="plans">Compare plans from $20/mo</button>
+      </div>
+
+      <h2 class="mt-20 text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">More Credit Packs<br /><span class="text-muted">For larger projects</span></h2>
+      <ul class="mt-10 grid gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-3">
+          <li class="price-card corner-card" data-reveal data-reveal-delay="0">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Starter Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$19</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">One-time · No subscription</p>
+            <p class="mt-3 text-[13px] text-muted">$0.95 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">20,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">20,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 20 Low or 3 Medium models</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
@@ -336,44 +423,29 @@
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
-          <li class="price-card corner-card is-featured" data-reveal data-reveal-delay="0">
-            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">High-Quality Pass</h3><span class="price-tag">High detail</span></div>
-            <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$25</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Unlocks High-tier studio builds · 25k non-expiring Credits</p>
-            <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">25,000 non-expiring Credits</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>1 High studio build + leftover for Medium/Low · Never expires</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
-            </ul>
-            <div class="mt-auto pt-8">
-              <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
-              <a href="https://mint.gg/packs" class="btn btn-primary h-11 w-full justify-center" data-checkout="hq">Buy High-Quality Pass · $25</a>
-              <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
-            </div>
-          </li>
-          <li class="price-card corner-card is-featured" data-reveal data-reveal-delay="60">
-            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Creator Pack</h3><span class="price-tag">Starter value</span></div>
+          <li class="price-card corner-card" data-reveal data-reveal-delay="60">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Creator Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$49</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Best for projects · Never expires</p>
+            <p class="mt-3 text-[13px] text-muted">$0.98 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">50,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">50,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 8 Medium or 2 High models</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
-              <a href="https://mint.gg/packs" class="btn btn-primary h-11 w-full justify-center" data-checkout="creator-pack">Buy Creator Pack · $49</a>
+              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="creator-pack">Buy Creator Pack · $49</a>
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="120">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Pro Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$149</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Unlocks Max quality · Never expires</p>
+            <p class="mt-3 text-[13px] text-muted">$0.96 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">155,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">155,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 8 High or 1 Max model + revisions</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Works in web Modeler, Claude/ChatGPT MCP &amp; REST API</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
@@ -381,47 +453,44 @@
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
-      </ul>
-      <h2 class="mt-20 text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">Studio, team &amp; API<br /><span class="text-muted">Volume blocks</span></h2>
-      <ul class="mt-10 grid gap-px border border-line bg-line md:grid-cols-2 xl:grid-cols-3">
           <li class="price-card corner-card" data-reveal data-reveal-delay="0">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Studio Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$499</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Agencies, teams &amp; API pipelines</p>
+            <p class="mt-3 text-[13px] text-muted">$0.95 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">525,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">525,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 28 High or 5 Max models · API &amp; MCP ready</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Corporate card / Apple Pay · Instant Stripe receipt</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
-              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="studio">Buy Studio Pack · $499</a>
+              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="studio-pack">Buy Studio Pack · $499</a>
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
-          <li class="price-card corner-card is-featured" data-reveal data-reveal-delay="60">
-            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Team / API Pack</h3><span class="price-tag">Studio value</span></div>
+          <li class="price-card corner-card" data-reveal data-reveal-delay="60">
+            <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Team / API Pack</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$999</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">High-volume 3D &amp; MCP/API production</p>
+            <p class="mt-3 text-[13px] text-muted">$0.91 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">1,100,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">1,100,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 59 High or 11 Max models · Instant receipt</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Corporate card / Apple Pay · Instant Stripe receipt</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
-              <a href="https://mint.gg/packs" class="btn btn-primary h-11 w-full justify-center" data-checkout="team">Buy Team / API Pack · $999</a>
+              <a href="https://mint.gg/packs" class="btn btn-secondary h-11 w-full justify-center" data-checkout="team-pack">Buy Team / API Pack · $999</a>
               <p class="mt-3 text-center text-[13px]"><button type="button" class="price-alt" data-signin aria-haspopup="dialog">or sign in to Mint first</button></p>
             </div>
           </li>
           <li class="price-card corner-card" data-reveal data-reveal-delay="120">
             <div class="flex items-center justify-between gap-3"><h3 class="text-xl text-white">Production Block</h3></div>
             <p class="mt-8 flex items-baseline gap-1.5"><span class="text-5xl leading-none tracking-[-0.03em] text-white">$2,499</span><span class="text-dim">one-time</span></p>
-            <p class="mt-3 text-[13px] text-muted">Studio &amp; enterprise Credit block</p>
+            <p class="mt-3 text-[13px] text-muted">$0.89 / 1k Credits</p>
             <ul class="price-feats mt-8 border-t border-line pt-6">
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">2,800,000 non-expiring Credits</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span class="text-white">2,800,000 Credits</span></li>
               <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Up to 150 High or 28 Max models · Never expires</span></li>
-              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Corporate card / Apple Pay · Instant Stripe receipt</span></li>
+              <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Never expires · Web, MCP &amp; API</span></li>
             </ul>
             <div class="mt-auto pt-8">
               <!-- TODO: start Mint's checkout for this pack (data-checkout); links to mint.gg/packs until then -->
@@ -432,92 +501,66 @@
       </ul>
     </section>
 
-    <!-- what every plan and pack includes -->
-    <section class="mx-auto mt-24 max-w-[1376px] px-6 md:mt-32 md:px-12">
-      <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10" data-reveal>Every plan and pack<br /><span class="text-muted">Production-ready by default</span></h2>
-      <ul class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 xl:grid-cols-4" data-reveal data-reveal-delay="60">
-          <li class="bg-ink p-6 md:p-7"><p class="text-[15px] text-white">Named-part geometry in real meters</p><p class="mt-1 text-[14px] text-muted">editable sub-meshes, not fused AI blobs</p></li>
-          <li class="bg-ink p-6 md:p-7"><p class="text-[15px] text-white">Direct GLB · FBX · OBJ · STL · USDZ export</p><p class="mt-1 text-[14px] text-muted">Blender, Unity, Unreal, Revit &amp; 3D print ready</p></li>
-          <li class="bg-ink p-6 md:p-7"><p class="text-[15px] text-white">Free color &amp; finish chat revisions</p><p class="mt-1 text-[14px] text-muted">refine materials without re-rolling broken seeds</p></li>
-          <li class="bg-ink p-6 md:p-7"><p class="text-[15px] text-white">Web, Claude/ChatGPT/Cursor MCP &amp; REST API</p><p class="mt-1 text-[14px] text-muted">commercial rights &amp; 14-day full refund</p></li>
-      </ul>
-      <a href="https://mint.gg/bundles" class="link-arrow mt-8 text-sm">
-        <span class="ring"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg></span>
-        Offline ZIPs of all 8,573 CC0 3D models + 1,767 transparent PNGs: 3D library bundles ($19–$499)
-      </a>
-    </section>
-
-    <!-- enterprise -->
-    <section class="mx-auto mt-24 max-w-[1376px] px-6 md:mt-32 md:px-12">
-      <div class="grid gap-10 border-y border-line py-12 md:py-16 lg:grid-cols-12">
-        <div class="lg:col-span-5" data-reveal>
-          <h2 class="text-2xl font-normal leading-8 text-white md:text-3xl md:leading-10">Enterprise &amp; studio pilots<br /><span class="text-muted">Built around your pipeline</span></h2>
-        </div>
-        <div class="lg:col-span-7" data-reveal data-reveal-delay="60">
-          <p class="max-w-[620px] text-[15px] leading-7 text-muted">Need bespoke 3D hero props in 48 hours, a 2.8M Credit block, or team seats? Check out immediately with corporate card + Stripe invoice or email <a href="mailto:hello@mint.gg" class="text-white underline decoration-[#3a3a3a] underline-offset-4 hover:decoration-white">hello@mint.gg</a>.</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="https://buy.stripe.com/bJedRadoA6gSgIC1Ct8Ra03" class="btn btn-primary">Book 3-prop studio pilot · $2,500</a>
-            <a href="https://mint.gg/pricing" class="btn btn-secondary" data-checkout="max">Max annual (teams &amp; studios) · $999/yr</a>
-            <a href="https://mint.gg/packs" class="btn btn-secondary" data-checkout="production">Production block · $2,499</a>
-            <a href="mailto:hello@mint.gg" class="btn btn-secondary">Contact us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- questions -->
     <section class="mx-auto max-w-[1376px] px-6 py-24 md:px-12 md:py-32">
       <div class="grid gap-12 lg:grid-cols-12">
         <h2 class="text-[30px] font-normal leading-[41.25px] text-white lg:col-span-4 lg:self-start" data-reveal>Questions<br /><span class="text-muted">About pricing</span></h2>
         <div class="border-t border-line lg:col-span-8" data-reveal data-reveal-delay="80">
-            <details class="faq group border-b border-line" open>
+            <details class="faq group border-b border-line" data-only="plans" open>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
                 <span>How do Credits work?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
               <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Each build uses Credits. A Low-quality model reserves up to 2,000 and usually uses about 930; Medium reserves up to 8,000. Failed builds are refunded. Your plan’s Credits refresh on the same day every month.</p></div>
             </details>
-            <details class="faq group border-b border-line">
+            <details class="faq group border-b border-line" data-only="plans">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
                 <span>Do unused Credits roll over?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
-              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">No. Each month starts again with your plan’s full allowance. Credits from one-time packs never expire.</p></div>
+              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">No. Each month starts again with your plan’s full allowance.</p></div>
             </details>
-            <details class="faq group border-b border-line">
+            <details class="faq group border-b border-line" data-only="plans">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
-                <span>What happens after the year?</span>
+                <span>Can I cancel?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
-              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Your plan renews at your Founder price. Cancel anytime from Account and it won’t renew.</p></div>
+              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Yes. Cancel anytime from Account and your plan won’t renew.</p></div>
             </details>
-            <details class="faq group border-b border-line">
+            <details class="faq group border-b border-line" data-only="plans">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
                 <span>What if it isn’t for me?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
               <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Email hello@mint.gg within 14 days of buying and we’ll refund you in full.</p></div>
             </details>
-            <details class="faq group border-b border-line">
+            <details class="faq group border-b border-line" data-only="plans">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
                 <span>What is the Premium 3D Prompt Library?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
               <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Every active paid subscription unlocks 600 production-ready 3D prompt blueprints across 200 topics on mint.gg/prompts, with live material/scale controls, 2nd-pass revision prompts, and engine/print export checklists. Free accounts still have full access to all 1,200 Basic prompts.</p></div>
             </details>
-            <details class="faq group border-b border-line">
+            <details class="faq group border-b border-line" data-only="packs" open>
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
-                <span>When does Founder pricing end?</span>
+                <span>Will I be charged again?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
-              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Sunday, December 13, at 11:59 pm Pacific time. Monthly plans stay available after that.</p></div>
+              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">No. A pack adds Credits once and never renews.</p></div>
+            </details>
+            <details class="faq group border-b border-line" data-only="packs">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
+                <span>Which pack do I need?</span>
+                <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">A Low build reserves up to 2,000 Credits, Medium reserves 8,000, and High reserves 25,000. Unused Credits return to your balance. Failed builds are refunded.</p></div>
             </details>
             <details class="faq group border-b border-line">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg text-white md:text-xl">
                 <span>Can I use my Credits in Claude, ChatGPT or Cursor?</span>
                 <span class="faq-icon relative size-4 shrink-0 text-muted" aria-hidden="true"></span>
               </summary>
-              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Yes. Every plan, welcome Credit grant and Credit Pack works both in the browser and remotely through Mint MCP (https://mcp.mint.gg/mcp) with OAuth sign-in — no API key required.</p></div>
+              <div class="faq-body"><p class="max-w-2xl pb-7 text-base leading-7 text-muted">Yes. Every plan and one-time Credit Pack works both in the browser and remotely through Mint MCP (https://mcp.mint.gg/mcp) with OAuth sign-in — no API key required.</p></div>
             </details>
         </div>
       </div>
