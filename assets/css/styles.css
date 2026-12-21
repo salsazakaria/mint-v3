@@ -746,3 +746,7 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
   background-image: linear-gradient(#161616 1px, transparent 1px), linear-gradient(90deg, #161616 1px, transparent 1px); background-size: 24px 24px; }
 .brand-space-box { padding: 24px; border: 1px dashed #5c5c5c; background: #090909; }
 @media (min-width: 768px) { .brand-space-box { padding: 32px; } }
+/* brand kit hero: pixel field on the right, full-bleed to the viewport edge, fading out toward the copy */
+.brand-field { top: -88px; bottom: -64px; right: calc((100% - 100vw) / 2); width: min(100vw, 62vw);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
+@media (max-width: 767px) { .brand-field { width: 100vw; opacity: 0.6; } }

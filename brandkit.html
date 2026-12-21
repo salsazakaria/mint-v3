@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=868826" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=868826" />
-  <script src="assets/js/dither.js?v=868826" defer></script>
-  <script src="assets/js/ring-field.js?v=868826" defer></script>
-  <script src="assets/js/pixel-field.js?v=868826" defer></script>
-  <script src="assets/js/main.js?v=868826" defer></script>
-  <script src="assets/js/library.js?v=868826" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=869187" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=869187" />
+  <script src="assets/js/dither.js?v=869187" defer></script>
+  <script src="assets/js/ring-field.js?v=869187" defer></script>
+  <script src="assets/js/pixel-field.js?v=869187" defer></script>
+  <script src="assets/js/main.js?v=869187" defer></script>
+  <script src="assets/js/library.js?v=869187" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -213,7 +213,9 @@
          Colours and type follow tokens.json / DESIGN.md; keep them in step.
          [data-copy] buttons copy a value (assets/js/library.js).
          ===================================================================== -->
-    <section class="mx-auto max-w-[1376px] px-6 pt-12 md:px-12 md:pt-16">
+    <section class="relative isolate mx-auto max-w-[1376px] px-6 pt-12 md:px-12 md:pt-16">
+      <!-- cursor pixel field (assets/js/pixel-field.js), as in the footer but with Mint red on some cells; brand kit only -->
+      <div data-pixel-field data-cell="8" data-radius="170" data-red="0.22" data-strength="0.7" class="brand-field pointer-events-none absolute -z-10" aria-hidden="true"></div>
       <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim" data-reveal>Brand kit · Press</p>
       <h1 class="mt-5 max-w-[960px] text-[34px] font-normal leading-[1.1] tracking-[-0.04em] text-white md:text-[56px]" data-reveal data-reveal-delay="60">Mint brand kit<br /><span class="text-muted">Logos, colour and type</span></h1>
       <p class="mt-6 max-w-[760px] text-[15px] leading-6 text-muted" data-reveal data-reveal-delay="120">Everything you need to write about Mint or show it next to your work. Use the files as they are, keep the logo on a calm background, and let the red mark be the only colour.</p>
