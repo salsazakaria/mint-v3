@@ -5,6 +5,9 @@
 @source "../../dashboard.html";
 @source "../../chat.html";
 @source "../../pricing.html";
+@source "../../free-models.html";
+@source "../../explore.html";
+@source "../../prompts.html";
 @source "../js";
 
 @theme {

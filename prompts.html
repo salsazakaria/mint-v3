@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 3D Prompt Library &amp; Generator (1,800 prompts) — Mint</title>
+  <meta name="description" content="Build text-to-3D prompts with Mint’s 4-part formula. 1,200 free Basic prompts across 200 topics and 600 Premium PBR blueprints." />
+  <meta name="theme-color" content="#090909" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="AI 3D Prompt Library — Mint" />
+  <meta property="og:description" content="1,200 free Basic prompts and 600 Premium blueprints across 200 topics." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mint.gg/prompts" />
+  <meta property="og:image" content="https://mint-v3.netlify.app/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mint" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mint-v3.netlify.app/assets/img/og.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=868119" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=868119" />
+  <script src="assets/js/dither.js?v=868119" defer></script>
+  <script src="assets/js/ring-field.js?v=868119" defer></script>
+  <script src="assets/js/pixel-field.js?v=868119" defer></script>
+  <script src="assets/js/main.js?v=868119" defer></script>
+  <script src="assets/js/library.js?v=868119" defer></script>
+</head>
+
+<body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
+
+  <!-- =====================================================================
+       Agent bar: "Add to [your agent]"
+       Desktop: hovering/focusing "your agent" morphs it into a row of every
+       supported agent. Phone: tapping opens a dropdown list.
+       TODO: point each agent link at its connector / setup prompt.
+       ===================================================================== -->
+  <div data-agentbar class="relative z-[55] border-b border-line bg-ink">
+    <div class="mx-auto flex h-10 max-w-[1376px] items-center justify-center px-6 text-[13px] md:px-12">
+      <span class="dot-live mr-2.5 inline-block size-1.5 shrink-0 rounded-full bg-mint text-mint"></span>
+      <span class="mr-1.5 text-white">Add Mint to</span>
+      <div data-agents class="agent-switch">
+        <button type="button" data-agents-trigger class="agent-trigger" aria-expanded="false" aria-controls="agent-row agent-menu">
+          <span>your agent</span>
+          <svg viewBox="0 0 16 16" class="agent-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <ul id="agent-row" data-agents-row class="agent-row" aria-label="Supported AI agents">
+          <li class="agent-item" style="--i:0"><a href="#" class="agent-link" data-agent-setup="Claude">Claude</a></li>
+          <li class="agent-item" style="--i:1"><a href="#" class="agent-link" data-agent-setup="Claude Code">Claude Code</a></li>
+          <li class="agent-item" style="--i:2"><a href="#" class="agent-link" data-agent-setup="ChatGPT">ChatGPT</a></li>
+          <li class="agent-item" style="--i:3"><a href="#" class="agent-link" data-agent-setup="Codex">Codex</a></li>
+          <li class="agent-item" style="--i:4"><a href="#" class="agent-link" data-agent-setup="Cursor">Cursor</a></li>
+          <li class="agent-item" style="--i:5"><a href="#" class="agent-link" data-agent-setup="Gemini">Gemini</a></li>
+          <li class="agent-item" style="--i:6"><a href="#" class="agent-link" data-agent-setup="Devin">Devin</a></li>
+          <li class="agent-item" style="--i:7"><a href="#" class="agent-link" data-agent-setup="Grok Bot">Grok Bot</a></li>
+          <li class="agent-item" style="--i:8"><a href="#" class="agent-link" data-agent-setup="Nebula">Nebula</a></li>
+          <li class="agent-item" style="--i:9"><a href="#" class="agent-link" data-agent-setup="Instinct">Instinct</a></li>
+          <li class="agent-item" style="--i:10"><a href="#" class="agent-link" data-agent-setup="OpenClaw">OpenClaw</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- phone dropdown -->
+    <div id="agent-menu" data-agents-menu class="agent-menu md:hidden" inert>
+      <div class="px-6 pb-4 pt-1">
+        <p class="agent-mitem pb-1 text-[12px] text-dim" style="--i:0">Supported agents</p>
+        <ul class="divide-y divide-line text-[15px]">
+          <li class="agent-mitem" style="--i:0"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Claude">Claude<span class="text-[12px] text-dim">Add connector</span></a></li>
+          <li class="agent-mitem" style="--i:1"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Claude Code">Claude Code<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:2"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="ChatGPT">ChatGPT<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:3"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Codex">Codex<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:4"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Cursor">Cursor<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:5"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Gemini">Gemini<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:6"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Devin">Devin<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:7"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Grok Bot">Grok Bot<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:8"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Nebula">Nebula<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:9"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="Instinct">Instinct<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+          <li class="agent-mitem" style="--i:10"><a href="#" class="flex items-center justify-between py-2.5 text-white" data-agent-setup="OpenClaw">OpenClaw<span class="text-[12px] text-dim">Copy prompt</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Navigation
+       ===================================================================== -->
+  <header data-nav class="nav-blur sticky top-0 z-50 border-b border-transparent transition-colors">
+    <nav class="relative mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-6 md:px-12" aria-label="Main">
+      <a href="index.html" class="flex items-center gap-2.5 text-white" aria-label="Mint home">
+        <span class="grid size-7 place-items-center rounded-md bg-mint">
+          <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto invert-0" style="filter:brightness(0) invert(1)" />
+        </span>
+        <!-- pixel wordmark -->
+        <svg class="h-[15px] w-auto" viewBox="0 0 49.2115 17.5847" fill="currentColor" aria-hidden="true">
+          <path d="M0 14.0543H3.51382V17.5677H0V14.0543ZM0 10.5409H3.51382V14.0543H0V10.5409ZM0 7.02746H3.51382V10.5409H0V7.02746ZM0 3.51402H3.51382V7.02746H0V3.51402ZM3.51382 3.51402H7.02726V7.02746H3.51382V3.51402ZM7.02726 7.02746H10.5407V10.5409H7.02726V7.02746ZM7.02726 10.5409H10.5407V14.0543H7.02726V10.5409ZM7.02726 14.0543H10.5407V17.5677H7.02726V14.0543ZM10.5407 3.51402H14.0541V7.02746H10.5407V3.51402ZM14.0541 7.02746H17.5675V10.5409H14.0541V7.02746ZM14.0541 10.5409H17.5675V14.0543H14.0541V10.5409ZM14.0541 14.0543H17.5675V17.5677H14.0541V14.0543Z"/>
+          <path d="M21.0961 14.0536H24.6096V17.567H21.0961V14.0536ZM21.0961 10.5401H24.6096V14.0536H21.0961V10.5401ZM21.0961 7.02674H24.6096V10.5401H21.0961V7.02674ZM21.0961 0H24.6096V3.5133H21.0961V0Z"/>
+          <path d="M28.1175 14.0543H31.631V17.5677H28.1175V14.0543ZM28.1175 10.5409H31.631V14.0543H28.1175V10.5409ZM28.1175 7.02746H31.631V10.5409H28.1175V7.02746ZM28.1175 3.51402H31.631V7.02746H28.1175V3.51402ZM31.631 3.51402H35.1444V7.02746H31.631V3.51402ZM35.1444 7.02746H38.6579V10.5409H35.1444V7.02746ZM35.1444 10.5409H38.6579V14.0543H35.1444V10.5409ZM35.1444 14.0543H38.6579V17.5677H35.1444V14.0543Z"/>
+          <path d="M42.1575 0H45.671V3.5133H42.1575V0ZM42.1575 3.5133H45.671V7.02674H42.1575V3.5133ZM42.1575 7.02674H45.671V10.5401H42.1575V7.02674ZM42.1575 10.5401H45.671V14.0536H42.1575V10.5401ZM42.1575 14.0536H45.671V17.567H42.1575V14.0536ZM45.671 14.0536H49.1844V17.567H45.671V14.0536ZM45.671 3.5133H49.1844V7.02674H45.671V3.5133Z"/>
+        </svg>
+      </a>
+
+      <!-- links are centred on the viewport, independent of logo / button widths -->
+      <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-base md:flex">
+        <li><a class="nav-link" href="index.html#benchmark">Benchmark</a></li>
+        <li class="relative" data-products>
+          <button type="button" class="nav-link inline-flex items-center gap-1" data-products-trigger aria-expanded="false" aria-controls="products-menu">Products<svg viewBox="0 0 16 16" class="products-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          <!-- Products dropdown: the core product, then Library and Free Tools -->
+          <div id="products-menu" class="products-menu" data-products-menu inert>
+            <a href="chat.html" class="products-hero">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[13px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+              <span class="min-w-0">
+                <span class="flex items-center gap-1.5 text-[15px] text-white">Mint 3D Agent<svg viewBox="0 0 16 16" class="products-arrow size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                <span class="mt-0.5 block text-[13px] text-muted">Text &amp; image to production-ready 3D</span>
+              </span>
+            </a>
+            <div class="products-cols">
+              <div>
+                <p class="products-label">Library</p>
+                <ul>
+                  <li><a href="free-models.html" class="products-link">Free 3D Models</a></li>
+                  <li><a href="explore.html" class="products-link">Explore Featured 3D</a></li>
+                  <li><a href="prompts.html" class="products-link">Prompt Library</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="products-label">Free Tools</p>
+                <ul>
+                  <li><a href="https://mint-glb-to-code.netlify.app/" class="products-link">GLB-to-Code Inspector</a></li>
+                  <li><a href="https://mint-glb-comparator.netlify.app/" class="products-link">GLB Diff</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+        <li><a class="nav-link" href="https://mint.gg/guides">Guides</a></li>
+        <li><a class="nav-link" href="https://docs.mint.gg">Docs</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="chat.html" class="btn btn-secondary hidden lg:inline-flex" aria-label="Create a 3D model">Create</a>
+        <button type="button" class="btn btn-primary hidden md:inline-flex" data-signin aria-haspopup="dialog">Sign in</button>
+        <!-- mobile: sidebar toggle, opens the drawer from the right -->
+        <button data-menu-btn type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+          class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70 md:hidden">
+          <!-- sidebar icon, square corners; the bar is on the right because the panel opens from the right -->
+          <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+            <rect x="3" y="3.5" width="14" height="13"/><path d="M12.5 3.5v13"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- =====================================================================
+       Mobile drawer (sidebar, slides in from the right).
+       Lives outside <header>: the header's backdrop-filter would otherwise
+       trap position:fixed children inside the header box.
+       ===================================================================== -->
+  <div data-menu-overlay class="menu-overlay fixed inset-0 z-[60] bg-black/80 md:hidden" aria-hidden="true"></div>
+  <aside id="mobile-menu" data-menu class="menu-drawer fixed inset-y-0 right-0 z-[70] flex w-[288px] max-w-[85vw] flex-col border-l border-line bg-ink md:hidden"
+    role="dialog" aria-modal="true" aria-label="Menu" inert>
+    <div class="flex h-16 items-center justify-between px-6">
+      <a href="#" class="grid size-7 place-items-center rounded-md bg-mint" aria-label="Mint home">
+        <img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" />
+      </a>
+      <button data-menu-close type="button" aria-label="Close menu" class="-mr-2 grid size-10 place-items-center text-white transition-opacity hover:opacity-70">
+        <!-- close: the same square-cornered sidebar icon -->
+        <svg viewBox="0 0 20 20" class="size-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+          <rect x="3" y="3.5" width="14" height="13"/><path d="M12.5 3.5v13"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-1 flex-col px-6 pt-2 pb-8" aria-label="Mobile">
+      <ul class="flex flex-col gap-2 text-base">
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="index.html#benchmark">Benchmark</a></li>
+        <li class="menu-item">
+          <details class="products-m">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-1 text-muted transition-colors hover:text-white">Products<svg viewBox="0 0 16 16" class="products-chev size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="mt-2 mb-2 flex flex-col gap-4 border-l border-line pl-4">
+              <a href="chat.html" class="block text-white">Mint 3D Agent<span class="mt-0.5 block text-[13px] text-muted">Text &amp; image to production-ready 3D</span></a>
+              <div>
+                <p class="products-label">Library</p>
+                <a href="free-models.html" class="products-link">Free 3D Models</a>
+                <a href="explore.html" class="products-link">Explore Featured 3D</a>
+                <a href="prompts.html" class="products-link">Prompt Library</a>
+              </div>
+              <div>
+                <p class="products-label">Free Tools</p>
+                <a href="https://mint-glb-to-code.netlify.app/" class="products-link">GLB-to-Code Inspector</a>
+                <a href="https://mint-glb-comparator.netlify.app/" class="products-link">GLB Diff</a>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="pricing.html">Pricing</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://mint.gg/guides">Guides</a></li>
+        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://docs.mint.gg">Docs</a></li>
+      </ul>
+      <div class="menu-item mt-10 flex flex-wrap gap-2">
+        <a href="chat.html" class="btn btn-secondary" aria-label="Create a 3D model">Create</a>
+        <button type="button" class="btn btn-primary" data-signin aria-haspopup="dialog">Sign in</button>
+      </div>
+    </nav>
+  </aside>
+
+  <main data-library="prompts">
+    <!-- =====================================================================
+         Prompt Library (content from mint.gg/prompts, synced 2026-12-21).
+         Prompt builder: [data-gen-*] (assets/js/library.js) joins the 4-part formula:
+         subject + style + material + engine, then "single centered 3D object on a clean neutral studio background".
+         Topic links go to mint.gg/prompts/<topic>; the topic browser uses [data-lib-tab] + [data-lib-search].
+         ===================================================================== -->
+    <section class="mx-auto max-w-[1376px] px-6 pt-12 md:px-12 md:pt-16">
+      <p class="font-mono text-[12px] uppercase tracking-[0.06em] text-dim" data-reveal>AI 3D prompt library · 1,800 prompts</p>
+      <h1 class="mt-5 max-w-[960px] text-[34px] font-normal leading-[1.1] tracking-[-0.04em] text-white md:text-[56px]" data-reveal data-reveal-delay="60">AI 3D model prompt library<br /><span class="text-muted">&amp; free prompt generator</span></h1>
+      <p class="mt-6 max-w-[760px] text-[15px] leading-6 text-muted" data-reveal data-reveal-delay="120">Build single-object text-to-3D prompts with Mint’s 4-part formula: <span class="text-white">[single subject] + [silhouette &amp; art style] + [concrete PBR materials &amp; colors] + [grounded flat base, neutral studio backdrop]</span>. Copy 1,200 free Basic prompts across 200 topics, or unlock 600 Premium PBR blueprints with live material controls and 2nd-pass revision prompts from $20/mo.</p>
+      <div class="mt-8 flex flex-wrap gap-2" data-reveal data-reveal-delay="160">
+        <a href="#builder" class="lib-chip">Free prompt generator</a>
+        <a href="#premium" class="lib-chip">600 Premium blueprints</a>
+        <a href="#packs" class="lib-chip">Flagship packs</a>
+        <a href="#topics" class="lib-chip">Browse 200 topics</a>
+        <a href="index.html#connect-agent" class="lib-chip">Use in Claude / ChatGPT</a>
+      </div>
+    </section>
+
+    <section id="builder" class="mt-20 border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:text-3xl md:leading-10" data-reveal>Build a custom prompt<br /><span class="text-muted">In 10 seconds. Free, no sign-up.</span></h2>
+        </div>
+        <div class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-12" data-gen data-reveal>
+          <div class="min-w-0 bg-ink p-5 md:p-8 lg:col-span-5">
+            <div class="space-y-6">
+              <label class="block">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">1. Single 3D subject</span>
+                <input type="text" data-gen="subject" value="medieval wooden treasure chest" maxlength="120" autocomplete="off" class="prompt-input mt-2 h-11 w-full rounded-xl border border-line-strong bg-[#121212] px-4 text-[15px] text-white placeholder:text-dim" placeholder="Describe one object" />
+              </label>
+              <div class="-mt-3 flex flex-wrap gap-1.5">
+                <button type="button" class="prompt-chip" data-gen-subject>medieval wooden treasure chest</button>
+                <button type="button" class="prompt-chip" data-gen-subject>stylized red fox figurine</button>
+                <button type="button" class="prompt-chip" data-gen-subject>wireless over-ear studio headphones</button>
+                <button type="button" class="prompt-chip" data-gen-subject>armored tabletop paladin miniature</button>
+                <button type="button" class="prompt-chip" data-gen-subject>compact sci-fi lunar rover</button>
+              </div>
+              <label class="block">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">2. Silhouette &amp; art style</span>
+                <span class="lib-select mt-2"><select data-gen="style"><option value="stylized hand-painted game-ready proportions with clean readable bevels">Stylized game-ready</option><option value="photorealistic studio proportions with crisp hardware fillets and realistic surface wear">Photorealistic PBR studio</option><option value="clean faceted low-poly geometry with bold readable silhouette">Low-poly retro</option><option value="solid print-ready geometry cues with sturdy wall thickness and overhang-safe sculpted relief">Solid 3D-printable</option><option value="clean isometric showcase aesthetic with chunky readable geometry">Isometric diorama</option></select></span>
+              </label>
+              <label class="block">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">3. Target engine or output</span>
+                <span class="lib-select mt-2"><select data-gen="engine"><option value="flat ground contact, centered origin, real-time game asset silhouette">Unity / Unreal / Godot GLB</option><option value="balanced PBR material zones ready for studio lighting and web display">Blender / Three.js WebGL</option><option value="integrated flat resting base, solid continuous mass, no floating thin planes">3D Printing (GLB → STL/3MF)</option><option value="bold gameplay-distance silhouette with clean high-contrast color blocking">Roblox UGC Accessory</option></select></span>
+              </label>
+              <label class="block">
+                <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">4. Primary PBR material</span>
+                <span class="lib-select mt-2"><select data-gen="material"><option value="weathered dark oak planks, forged blackened iron straps, and subtle brass hardware">Weathered dark oak &amp; aged iron</option><option value="matte anodized aluminum casing, soft-touch dark rubber grips, and satin steel accents">Anodized aluminum &amp; matte rubber</option><option value="matte light-gray collector sculpt resin with crisp deep-cut relief shading">Matte light-gray sculpt resin</option><option value="carved weathered stone, burnished brass trim, and subtle moss crevices">Hand-painted stone &amp; burnished brass</option><option value="satin painted alloy body panels, recessed matte graphite vents, and tinted glass">Satin painted alloy &amp; tinted glass</option></select></span>
+              </label>
+            </div>
+          </div>
+          <div class="flex min-w-0 flex-col bg-panel p-5 md:p-8 lg:col-span-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Generated free Basic prompt</p>
+            <p class="mt-4 text-[17px] leading-[28px] text-white md:text-lg" data-gen-out aria-live="polite">A medieval wooden treasure chest, stylized hand-painted game-ready proportions with clean readable bevels, made of weathered dark oak planks, forged blackened iron straps, and subtle brass hardware, flat ground contact, centered origin, real-time game asset silhouette, single centered 3D object on a clean neutral studio background</p>
+            <div class="mt-8 flex flex-wrap gap-2">
+              <a href="chat.html" class="btn btn-primary" data-gen-build>Build GLB <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg></a>
+              <button type="button" class="btn btn-secondary" data-gen-copy="plain">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" data-gen-copy="agent">Copy for Claude / ChatGPT</button>
+            </div>
+            <div class="mt-auto pt-10">
+              <div class="rounded-xl border border-dashed border-[#3a3a3a] p-5">
+                <p class="text-[15px] text-white">What Premium blueprints add</p>
+                <ul class="mt-3 space-y-1.5 text-[14px] text-muted">
+                  <li>Named structural sub-parts &amp; silhouette anchors</li>
+                  <li>Real-world meter / mm scale lock</li>
+                  <li>Explicit PBR roughness vs. metallic edge-wear separation</li>
+                  <li>2nd-pass revision prompt, polygon-reducer &amp; engine import checklist</li>
+                </ul>
+                <a href="pricing.html" class="btn btn-secondary mt-5 h-9 px-4">Unlock 600 blueprints · from $20/mo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-[13px] text-dim">All 1,200 Basic prompts are free to copy. Building a GLB needs paid Credits; Credit Packs start at $5.</p>
+      </div>
+    </section>
+
+    <section id="compare" class="border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:text-3xl md:leading-10" data-reveal>Basic vs. Premium<br /><span class="text-muted">Every topic has 6 free starters and 3 Premium blueprints.</span></h2>
+        </div>
+        <div class="mt-12 overflow-x-auto" data-reveal>
+          <table class="lib-table min-w-[720px]">
+            <thead><tr><th>Capability</th><th>Basic <span class="text-dim">(free)</span></th><th>Premium <span class="text-dim">(paid plans)</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Access</th><td>Free for guests and free accounts</td><td>Included with any active paid plan, from $20/mo</td></tr>
+              <tr><th scope="row">Library size</th><td>1,200 starter prompts (6 per topic)</td><td>600 production blueprints (3 per topic)</td></tr>
+              <tr><th scope="row">Prompt depth</th><td>Single-sentence style &amp; silhouette starters</td><td>Named-part decomposition, meter scale &amp; PBR roughness / metallic specs</td></tr>
+              <tr><th scope="row">Variables</th><td>Manual text editing</td><td>Interactive {MATERIAL}, {FINISH}, {SCALE} and {ACCENT} controls</td></tr>
+              <tr><th scope="row">Revisions</th><td>Single-pass starter build</td><td>2nd-pass chat revision prompts &amp; export checklists</td></tr>
+              <tr><th scope="row">Modeler tier</th><td>Low (paid Credits)</td><td>Medium, High and Max production builds</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="premium" class="border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:text-3xl md:leading-10" data-reveal>Featured Premium blueprints<br /><span class="text-muted">600 production blueprints across 200 topics.</span></h2>
+        <a href="pricing.html" class="btn btn-primary">Unlock · $20/mo</a>
+        </div>
+        <ul class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Lamp Hero PBR Production Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Named-part decomposition, real-world meter scale, PBR roughness/metallic contrast, and 2nd-pass revision prompt.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Crate Hero PBR Production Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Named structural sub-parts, grounded flat base, clean material separation, and export checklist.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Knight Hero PBR Production Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Deep-cut readable relief, reinforced proportions, scale controls, and 2nd-pass revision prompt.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Knight Character Hero PBR Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Balanced armor/fabric PBR roughness contrast, named parts, and close-up refinement prompt.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Chair Archviz Hero PBR Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Real-world 1.0 m architectural scale, wood grain &amp; fabric separation, and studio inspection checklist.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+          <li class="bg-ink p-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Hero PBR Spec · High</p>
+            <h3 class="mt-3 text-[17px] tracking-[-0.02em] text-white">Spaceship Hard-Surface Hero Blueprint</h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-muted">Recessed panel seams, balanced clearcoat PBR contrast, scale controls, and revision pass.</p>
+            <p class="mt-4 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="packs" class="border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:text-3xl md:leading-10" data-reveal>Flagship prompt packs<br /><span class="text-muted">Tested against measured CC0 GLB outputs.</span></h2>
+        </div>
+        <ul class="mt-12 grid gap-px border border-line bg-line xl:grid-cols-2">
+          <li class="bg-ink">
+            <article class="grid h-full gap-6 p-6 md:grid-cols-[180px_1fr]">
+              <a href="https://mint.gg/free-3d-models/wooden-treasure-chest" class="block" aria-label="Inspect the Wooden Treasure Chest CC0 GLB on mint.gg">
+                <div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/wooden-treasure-chest.webp" alt="Wooden Treasure Chest, measured CC0 3D model" loading="lazy" /></div>
+                <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Measured CC0 GLB</p>
+                <p class="mt-1 text-[13px] text-white">Wooden Treasure Chest</p>
+                <p class="font-mono text-[11px] text-dim">19,880 tris · 1.76 MB · 3 PBR textures</p>
+              </a>
+              <div class="flex min-w-0 flex-col">
+                <h3 class="text-xl tracking-[-0.04em] text-white">Unity RPG Props Pack</h3>
+                <p class="mt-1 text-[14px] text-muted">Unity / Unreal / Godot real-time GLB props · Medium / High</p>
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Free Basic starter prompt</p>
+                <p class="mt-2 rounded-xl border border-line bg-panel p-4 text-[14px] leading-[22px] text-[#d9d9d9]">A wooden treasure chest with iron straps and brass padlock, stylized game-ready PBR finish, single centered 3D object</p>
+                <p class="mt-4 text-[14px] leading-[22px] text-muted"><span class="text-white">Premium upgrade:</span> Adds named sub-parts (planks, straps, latch), real-world scale in meters, roughness separation, and a Unity / polygon-reducer export checklist.</p>
+                <div class="mt-auto flex flex-wrap gap-2 pt-6">
+                  <a href="chat.html?prompt=A%20wooden%20treasure%20chest%20with%20iron%20straps%20and%20brass%20padlock%2C%20stylized%20game-ready%20PBR%20finish%2C%20single%20centered%203D%20object" class="btn btn-secondary h-9 px-4">Use prompt</a>
+                  <a href="https://mint.gg/prompts/unity-indie-game-asset-prompts" class="btn btn-secondary h-9 px-4">Open topic guide</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="bg-ink">
+            <article class="grid h-full gap-6 p-6 md:grid-cols-[180px_1fr]">
+              <a href="https://mint.gg/free-3d-models/anime-knight-character" class="block" aria-label="Inspect the Anime Knight Character CC0 GLB on mint.gg">
+                <div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/anime-knight-character.webp" alt="Anime Knight Character, measured CC0 3D model" loading="lazy" /></div>
+                <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Measured CC0 GLB</p>
+                <p class="mt-1 text-[13px] text-white">Anime Knight Character</p>
+                <p class="font-mono text-[11px] text-dim">18,986 tris · 1.81 MB · 3 PBR textures</p>
+              </a>
+              <div class="flex min-w-0 flex-col">
+                <h3 class="text-xl tracking-[-0.04em] text-white">Resin D&amp;D Miniatures Pack</h3>
+                <p class="mt-1 text-[14px] text-muted">SLA resin &amp; FDM tabletop miniatures (GLB → STL/3MF) · High / Max</p>
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Free Basic starter prompt</p>
+                <p class="mt-2 rounded-xl border border-line bg-panel p-4 text-[14px] leading-[22px] text-[#d9d9d9]">An armored medieval paladin resting hands on a broadsword, solid 3D-printable miniature proportions, single centered 3D object</p>
+                <p class="mt-4 text-[14px] leading-[22px] text-muted"><span class="text-white">Premium upgrade:</span> Adds 28/32/75 mm scale slots, reinforced extremities, overhang-safe sculpted relief, and a wall-thickness / STL conversion checklist.</p>
+                <div class="mt-auto flex flex-wrap gap-2 pt-6">
+                  <a href="chat.html?prompt=An%20armored%20medieval%20paladin%20resting%20hands%20on%20a%20broadsword%2C%20solid%203D-printable%20miniature%20proportions%2C%20single%20centered%203D%20object" class="btn btn-secondary h-9 px-4">Use prompt</a>
+                  <a href="https://mint.gg/prompts/dnd-hero-miniature-prompts" class="btn btn-secondary h-9 px-4">Open topic guide</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="bg-ink">
+            <article class="grid h-full gap-6 p-6 md:grid-cols-[180px_1fr]">
+              <a href="https://mint.gg/free-3d-models/black-over-ear-headphones" class="block" aria-label="Inspect the Black Over-Ear Headphones CC0 GLB on mint.gg">
+                <div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/black-over-ear-headphones.webp" alt="Black Over-Ear Headphones, measured CC0 3D model" loading="lazy" /></div>
+                <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Measured CC0 GLB</p>
+                <p class="mt-1 text-[13px] text-white">Black Over-Ear Headphones</p>
+                <p class="font-mono text-[11px] text-dim">19,326 tris · 1.54 MB · 3 PBR textures</p>
+              </a>
+              <div class="flex min-w-0 flex-col">
+                <h3 class="text-xl tracking-[-0.04em] text-white">Three.js Product Showcase Pack</h3>
+                <p class="mt-1 text-[14px] text-muted">Interactive WebGL / e-commerce GLB product viewers · High / Max</p>
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Free Basic starter prompt</p>
+                <p class="mt-2 rounded-xl border border-line bg-panel p-4 text-[14px] leading-[22px] text-[#d9d9d9]">Matte black over-ear studio headphones with padded headband and satin aluminum yokes, realistic studio PBR finish, single centered 3D object</p>
+                <p class="mt-4 text-[14px] leading-[22px] text-muted"><span class="text-white">Premium upgrade:</span> Adds industrial fillets, satin vs. matte roughness separation, tabletop meter scale, and a web-delivery compression checklist.</p>
+                <div class="mt-auto flex flex-wrap gap-2 pt-6">
+                  <a href="chat.html?prompt=Matte%20black%20over-ear%20studio%20headphones%20with%20padded%20headband%20and%20satin%20aluminum%20yokes%2C%20realistic%20studio%20PBR%20finish%2C%20single%20centered%203D%20object" class="btn btn-secondary h-9 px-4">Use prompt</a>
+                  <a href="https://mint.gg/prompts/webgl-product-showcase-prompts" class="btn btn-secondary h-9 px-4">Open topic guide</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="bg-ink">
+            <article class="grid h-full gap-6 p-6 md:grid-cols-[180px_1fr]">
+              <a href="https://mint.gg/free-3d-models/purple-wizard-hat" class="block" aria-label="Inspect the Purple Wizard Hat CC0 GLB on mint.gg">
+                <div class="photo-dither aspect-square" data-dither-reveal="6"><img src="https://mint.gg/free-3d-models/purple-wizard-hat.webp" alt="Purple Wizard Hat, measured CC0 3D model" loading="lazy" /></div>
+                <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Measured CC0 GLB</p>
+                <p class="mt-1 text-[13px] text-white">Purple Wizard Hat</p>
+                <p class="font-mono text-[11px] text-dim">19,932 tris · 1.19 MB · 3 PBR textures</p>
+              </a>
+              <div class="flex min-w-0 flex-col">
+                <h3 class="text-xl tracking-[-0.04em] text-white">Roblox UGC Accessories Pack</h3>
+                <p class="mt-1 text-[14px] text-muted">Stylized wearable hats, wings and avatar accessories · Low / Medium</p>
+                <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-dim">Free Basic starter prompt</p>
+                <p class="mt-2 rounded-xl border border-line bg-panel p-4 text-[14px] leading-[22px] text-[#d9d9d9]">A stylized purple wizard hat with wide brim, folded pointed crown, and gold star accents, clean low-poly silhouette, single centered 3D object</p>
+                <p class="mt-4 text-[14px] leading-[22px] text-muted"><span class="text-white">Premium upgrade:</span> Adds bold gameplay-distance silhouette cues, centered grounding, color-block material zones, and a Roblox triangle budget checklist.</p>
+                <div class="mt-auto flex flex-wrap gap-2 pt-6">
+                  <a href="chat.html?prompt=A%20stylized%20purple%20wizard%20hat%20with%20wide%20brim%2C%20folded%20pointed%20crown%2C%20and%20gold%20star%20accents%2C%20clean%20low-poly%20silhouette%2C%20single%20centered%203D%20object" class="btn btn-secondary h-9 px-4">Use prompt</a>
+                  <a href="https://mint.gg/prompts/roblox-ugc-accessory-prompts" class="btn btn-secondary h-9 px-4">Open topic guide</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section id="topics" class="border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:text-3xl md:leading-10" data-reveal>Browse 200 topics<br /><span class="text-muted">1,200 free Basic prompts · 600 Premium blueprints.</span></h2>
+        </div>
+        <div class="mt-10 flex flex-col gap-4">
+          <div class="relative w-full sm:w-[320px]">
+            <label for="lib-search" class="sr-only">Search topics</label>
+            <svg viewBox="0 0 16 16" class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-dim" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+            <input id="lib-search" type="search" autocomplete="off" data-lib-search placeholder="Search 200 topics…" class="prompt-input h-10 w-full rounded-full border border-line-strong bg-[#121212] pl-11 pr-4 text-[14px] text-white placeholder:text-dim" />
+          </div>
+          <div class="lib-tabs" role="tablist" aria-label="Topic group">
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="All" aria-selected="true">All<span class="lib-count">200</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="0" aria-selected="false">Game Engines &amp; Art Styles<span class="lib-count">35</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="1" aria-selected="false">3D Printing &amp; Miniatures<span class="lib-count">30</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="2" aria-selected="false">Characters &amp; Creatures<span class="lib-count">30</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="3" aria-selected="false">Weapons, Props &amp; Loot<span class="lib-count">25</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="4" aria-selected="false">Architecture &amp; Interiors<span class="lib-count">30</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="5" aria-selected="false">Vehicles &amp; Sci-Fi<span class="lib-count">25</span></button>
+          <button type="button" role="tab" class="lib-tab" data-lib-tab="6" aria-selected="false">Products, Icons &amp; Nature<span class="lib-count">25</span></button>
+          </div>
+        </div>
+        <p class="mt-6 text-[13px] text-dim" data-lib-status aria-live="polite">Showing 200 of 200 topics.</p>
+        <ul class="mt-4 grid border-t border-line sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3" data-lib-group>
+          <li data-lib-item data-lib-cat="0" data-lib-text="blender low-poly models game engines &amp; art styles"><a href="https://mint.gg/prompts/blender-low-poly-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Blender Low-Poly Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="blender stylized game assets game engines &amp; art styles"><a href="https://mint.gg/prompts/blender-stylized-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Blender Stylized Game Assets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="blender realistic scene props game engines &amp; art styles"><a href="https://mint.gg/prompts/blender-photorealistic-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Blender Realistic Scene Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="unity indie game assets game engines &amp; art styles"><a href="https://mint.gg/prompts/unity-indie-game-asset-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Unity Indie Game Assets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="unity first-person shooter props game engines &amp; art styles"><a href="https://mint.gg/prompts/unity-fps-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Unity First-Person Shooter Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="unity rpg environment pieces game engines &amp; art styles"><a href="https://mint.gg/prompts/unity-rpg-environment-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Unity RPG Environment Pieces</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="unreal engine 5 environment props game engines &amp; art styles"><a href="https://mint.gg/prompts/unreal-engine-5-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Unreal Engine 5 Environment Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="unreal engine architectural decor game engines &amp; art styles"><a href="https://mint.gg/prompts/unreal-engine-archviz-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Unreal Engine Architectural Decor</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="godot 3d game props game engines &amp; art styles"><a href="https://mint.gg/prompts/godot-3d-game-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Godot 3D Game Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="roblox ugc wearable accessories game engines &amp; art styles"><a href="https://mint.gg/prompts/roblox-ugc-accessory-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Roblox UGC Wearable Accessories</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="roblox simulator pets game engines &amp; art styles"><a href="https://mint.gg/prompts/roblox-simulator-pet-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Roblox Simulator Pets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="roblox obby &amp; tycoon props game engines &amp; art styles"><a href="https://mint.gg/prompts/roblox-obby-world-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Roblox Obby &amp; Tycoon Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="three.js website hero models game engines &amp; art styles"><a href="https://mint.gg/prompts/threejs-web-hero-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Three.js Website Hero Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="webgl interactive showcase objects game engines &amp; art styles"><a href="https://mint.gg/prompts/webgl-product-showcase-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">WebGL Interactive Showcase Objects</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="vrchat world hangout props game engines &amp; art styles"><a href="https://mint.gg/prompts/vrchat-hangout-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">VRChat World Hangout Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="ps1 retro low-poly models game engines &amp; art styles"><a href="https://mint.gg/prompts/ps1-retro-3d-model-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">PS1 Retro Low-Poly Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="retro 64-bit stylized game models game engines &amp; art styles"><a href="https://mint.gg/prompts/n64-retro-game-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Retro 64-Bit Stylized Game Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="isometric mini diorama objects game engines &amp; art styles"><a href="https://mint.gg/prompts/isometric-diorama-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Isometric Mini Diorama Objects</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="voxel blocky 3d models game engines &amp; art styles"><a href="https://mint.gg/prompts/voxel-block-art-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Voxel Blocky 3D Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="hand-painted stylized rpg assets game engines &amp; art styles"><a href="https://mint.gg/prompts/hand-painted-stylized-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Hand-Painted Stylized RPG Assets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="cyberpunk neon street props game engines &amp; art styles"><a href="https://mint.gg/prompts/cyberpunk-neon-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cyberpunk Neon Street Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="steampunk brass contraptions game engines &amp; art styles"><a href="https://mint.gg/prompts/steampunk-brass-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Steampunk Brass Contraptions</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="medieval village props game engines &amp; art styles"><a href="https://mint.gg/prompts/medieval-village-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Medieval Village Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="post-apocalyptic wasteland props game engines &amp; art styles"><a href="https://mint.gg/prompts/post-apocalyptic-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Post-Apocalyptic Wasteland Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="cozy cottagecore props game engines &amp; art styles"><a href="https://mint.gg/prompts/cozy-cottagecore-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cozy Cottagecore Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="dark fantasy gothic assets game engines &amp; art styles"><a href="https://mint.gg/prompts/dark-fantasy-gothic-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Dark Fantasy Gothic Assets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="horror survival game props game engines &amp; art styles"><a href="https://mint.gg/prompts/horror-survival-game-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Horror Survival Game Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="cartoon mobile game assets game engines &amp; art styles"><a href="https://mint.gg/prompts/cartoon-mobile-game-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cartoon Mobile Game Assets</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="stylized anime 3d props game engines &amp; art styles"><a href="https://mint.gg/prompts/anime-cel-shaded-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Stylized Anime 3D Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="kawaii cute collectible models game engines &amp; art styles"><a href="https://mint.gg/prompts/kawaii-cute-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Kawaii Cute Collectible Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="soft clay-style 3d icons game engines &amp; art styles"><a href="https://mint.gg/prompts/claymorphism-3d-icon-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Soft Clay-Style 3D Icons</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="minimalist flat-shaded models game engines &amp; art styles"><a href="https://mint.gg/prompts/minimalist-flat-shaded-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Minimalist Flat-Shaded Models</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="sci-fi station corridor props game engines &amp; art styles"><a href="https://mint.gg/prompts/sci-fi-corridor-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sci-Fi Station Corridor Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="fantasy dungeon crawler props game engines &amp; art styles"><a href="https://mint.gg/prompts/fantasy-dungeon-crawl-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Fantasy Dungeon Crawler Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="0" data-lib-text="wild west frontier props game engines &amp; art styles"><a href="https://mint.gg/prompts/western-frontier-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Wild West Frontier Props</span><span class="block font-mono text-[11px] text-dim">Game Engines &amp; Art Styles</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="fdm 3d-printable solid models 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/fdm-3d-printing-model-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">FDM 3D-Printable Solid Models</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="resin miniature tabletop figures 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/resin-miniature-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Resin Miniature Tabletop Figures</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="d&amp;d player hero miniatures 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/dnd-hero-miniature-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">D&amp;D Player Hero Miniatures</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="d&amp;d boss monster miniatures 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/dnd-boss-monster-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">D&amp;D Boss Monster Miniatures</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="tabletop wargaming terrain 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/tabletop-wargaming-terrain-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Tabletop Wargaming Terrain</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="modular tabletop dungeon tiles 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/dungeon-tile-stl-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Modular Tabletop Dungeon Tiles</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="cosplay wearable props &amp; masks 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/cosplay-prop-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cosplay Wearable Props &amp; Masks</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="3d-printable desk organizers 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/desk-organizer-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">3D-Printable Desk Organizers</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="sculpted planters &amp; vases 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/planter-and-vase-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sculpted Planters &amp; Vases</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="3d-printable keychains &amp; charms 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/keychain-charm-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">3D-Printable Keychains &amp; Charms</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="custom themed chess pieces 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/chess-piece-set-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Custom Themed Chess Pieces</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="tabletop sculpted dice towers 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/dice-tower-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Tabletop Sculpted Dice Towers</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="board game tokens &amp; markers 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/board-game-token-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Board Game Tokens &amp; Markers</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="display shelf collectible figurines 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/figurine-collectible-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Display Shelf Collectible Figurines</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="holiday 3d-printable ornaments 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/christmas-ornament-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Holiday 3D-Printable Ornaments</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="halloween 3d-printable props 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/halloween-decor-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Halloween 3D-Printable Props</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="desktop phone &amp; tablet stands 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/phone-and-tablet-stand-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Desktop Phone &amp; Tablet Stands</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="gaming controller display stands 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/controller-holder-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Gaming Controller Display Stands</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="sculpted bookshelf bookends 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/bookend-sculpture-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sculpted Bookshelf Bookends</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="sculpted rings &amp; pendants 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/jewelry-ring-pendant-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sculpted Rings &amp; Pendants</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="custom themed cookie cutters 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/cookie-cutter-shape-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Custom Themed Cookie Cutters</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="1:12 dollhouse furniture miniatures 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/dollhouse-miniature-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">1:12 Dollhouse Furniture Miniatures</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="scale model train scenery 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/model-railroad-scenery-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Scale Model Train Scenery</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="architectural presentation models 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/architectural-scale-model-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Architectural Presentation Models</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="geometric 3d-printed lamp shades 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/lamp-shade-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Geometric 3D-Printed Lamp Shades</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="geometric drink coaster sets 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/coaster-set-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Geometric Drink Coaster Sets</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="custom trophies &amp; award cups 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/trophy-and-award-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Custom Trophies &amp; Award Cups</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="sculpted wall medallions &amp; plaques 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/wall-art-relief-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sculpted Wall Medallions &amp; Plaques</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="desktop headphone display stands 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/headphone-stand-3d-print-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Desktop Headphone Display Stands</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="1" data-lib-text="sculpted pen &amp; brush cups 3d printing &amp; miniatures"><a href="https://mint.gg/prompts/pen-cup-organizer-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sculpted Pen &amp; Brush Cups</span><span class="block font-mono text-[11px] text-dim">3D Printing &amp; Miniatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="armored medieval knights characters &amp; creatures"><a href="https://mint.gg/prompts/fantasy-knight-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Armored Medieval Knights</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="robed wizards &amp; spellcasters characters &amp; creatures"><a href="https://mint.gg/prompts/fantasy-wizard-mage-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Robed Wizards &amp; Spellcasters</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="samurai &amp; ninja warriors characters &amp; creatures"><a href="https://mint.gg/prompts/samurai-and-ninja-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Samurai &amp; Ninja Warriors</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="norse viking warriors characters &amp; creatures"><a href="https://mint.gg/prompts/viking-warrior-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Norse Viking Warriors</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="pirate captains &amp; buccaneers characters &amp; creatures"><a href="https://mint.gg/prompts/pirate-crew-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Pirate Captains &amp; Buccaneers</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="space astronauts &amp; explorers characters &amp; creatures"><a href="https://mint.gg/prompts/sci-fi-astronaut-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Space Astronauts &amp; Explorers</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="robots, droids &amp; battle mechs characters &amp; creatures"><a href="https://mint.gg/prompts/mecha-and-robot-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Robots, Droids &amp; Battle Mechs</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="winged dragons &amp; wyverns characters &amp; creatures"><a href="https://mint.gg/prompts/fantasy-dragon-creature-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Winged Dragons &amp; Wyverns</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="goblins, orcs &amp; dungeon raiders characters &amp; creatures"><a href="https://mint.gg/prompts/goblin-and-orc-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Goblins, Orcs &amp; Dungeon Raiders</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="skeletons, liches &amp; undead characters &amp; creatures"><a href="https://mint.gg/prompts/undead-skeleton-zombie-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Skeletons, Liches &amp; Undead</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="griffins, phoenixes &amp; unicorns characters &amp; creatures"><a href="https://mint.gg/prompts/mythical-beast-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Griffins, Phoenixes &amp; Unicorns</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="brand &amp; game mascot characters characters &amp; creatures"><a href="https://mint.gg/prompts/cute-mascot-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Brand &amp; Game Mascot Characters</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="chibi big-head figurines characters &amp; creatures"><a href="https://mint.gg/prompts/chibi-collectible-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Chibi Big-Head Figurines</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="steampunk inventors &amp; airship crew characters &amp; creatures"><a href="https://mint.gg/prompts/steampunk-character-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Steampunk Inventors &amp; Airship Crew</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="cyberpunk street runners &amp; cyborgs characters &amp; creatures"><a href="https://mint.gg/prompts/cyberpunk-character-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cyberpunk Street Runners &amp; Cyborgs</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="fantasy elves &amp; armored dwarves characters &amp; creatures"><a href="https://mint.gg/prompts/elf-and-dwarf-character-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Fantasy Elves &amp; Armored Dwarves</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="realistic &amp; stylized dinosaurs characters &amp; creatures"><a href="https://mint.gg/prompts/dinosaur-prehistoric-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Realistic &amp; Stylized Dinosaurs</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="forest foxes, bears, deer &amp; owls characters &amp; creatures"><a href="https://mint.gg/prompts/woodland-animal-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Forest Foxes, Bears, Deer &amp; Owls</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="whales, sharks, turtles &amp; octopuses characters &amp; creatures"><a href="https://mint.gg/prompts/ocean-sea-creature-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Whales, Sharks, Turtles &amp; Octopuses</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="dogs, cats &amp; playful house pets characters &amp; creatures"><a href="https://mint.gg/prompts/domestic-pet-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Dogs, Cats &amp; Playful House Pets</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="lions, elephants &amp; giraffes characters &amp; creatures"><a href="https://mint.gg/prompts/african-safari-animal-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Lions, Elephants &amp; Giraffes</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="horses, cows, pigs &amp; barn animals characters &amp; creatures"><a href="https://mint.gg/prompts/farm-animal-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Horses, Cows, Pigs &amp; Barn Animals</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="eagles, owls, parrots &amp; songbirds characters &amp; creatures"><a href="https://mint.gg/prompts/bird-and-raptor-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Eagles, Owls, Parrots &amp; Songbirds</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="butterflies, beetles &amp; fantasy bugs characters &amp; creatures"><a href="https://mint.gg/prompts/insect-and-butterfly-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Butterflies, Beetles &amp; Fantasy Bugs</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="stone golems &amp; crystal elementals characters &amp; creatures"><a href="https://mint.gg/prompts/golem-and-elemental-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Stone Golems &amp; Crystal Elementals</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="gothic vampires &amp; werewolves characters &amp; creatures"><a href="https://mint.gg/prompts/vampire-and-werewolf-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Gothic Vampires &amp; Werewolves</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="sci-fi aliens &amp; exo-creatures characters &amp; creatures"><a href="https://mint.gg/prompts/alien-extraterrestrial-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sci-Fi Aliens &amp; Exo-Creatures</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="classical roman &amp; spartan soldiers characters &amp; creatures"><a href="https://mint.gg/prompts/roman-and-spartan-warrior-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Classical Roman &amp; Spartan Soldiers</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="urban vinyl art toys characters &amp; creatures"><a href="https://mint.gg/prompts/vinyl-designer-toy-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Urban Vinyl Art Toys</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="2" data-lib-text="skulls, busts &amp; anatomy studies characters &amp; creatures"><a href="https://mint.gg/prompts/anatomy-reference-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Skulls, Busts &amp; Anatomy Studies</span><span class="block font-mono text-[11px] text-dim">Characters &amp; Creatures</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="swords, katanas &amp; greatswords weapons, props &amp; loot"><a href="https://mint.gg/prompts/fantasy-sword-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Swords, Katanas &amp; Greatswords</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="battle axes, warhammers &amp; maces weapons, props &amp; loot"><a href="https://mint.gg/prompts/medieval-axe-and-hammer-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Battle Axes, Warhammers &amp; Maces</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="bows, crossbows &amp; quivers weapons, props &amp; loot"><a href="https://mint.gg/prompts/bow-crossbow-weapon-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Bows, Crossbows &amp; Quivers</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="shields, helms &amp; plate armor weapons, props &amp; loot"><a href="https://mint.gg/prompts/medieval-shield-armor-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Shields, Helms &amp; Plate Armor</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="arcane staffs, wands &amp; orbs weapons, props &amp; loot"><a href="https://mint.gg/prompts/magic-staff-and-wand-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Arcane Staffs, Wands &amp; Orbs</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="potion bottles, flasks &amp; spellbooks weapons, props &amp; loot"><a href="https://mint.gg/prompts/potion-and-alchemy-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Potion Bottles, Flasks &amp; Spellbooks</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="treasure chests, crowns &amp; gold coins weapons, props &amp; loot"><a href="https://mint.gg/prompts/treasure-chest-loot-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Treasure Chests, Crowns &amp; Gold Coins</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="sci-fi plasma rifles &amp; energy blasters weapons, props &amp; loot"><a href="https://mint.gg/prompts/sci-fi-blaster-rifle-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sci-Fi Plasma Rifles &amp; Energy Blasters</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="barrels, wooden crates &amp; sacks weapons, props &amp; loot"><a href="https://mint.gg/prompts/dungeon-barrel-crate-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Barrels, Wooden Crates &amp; Sacks</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="iron lanterns, torches &amp; candelabras weapons, props &amp; loot"><a href="https://mint.gg/prompts/medieval-lantern-torch-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Iron Lanterns, Torches &amp; Candelabras</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="anvils, bellows, tongs &amp; weapons weapons, props &amp; loot"><a href="https://mint.gg/prompts/blacksmith-forge-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Anvils, Bellows, Tongs &amp; Weapons</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="tankards, wine barrels &amp; tavern props weapons, props &amp; loot"><a href="https://mint.gg/prompts/tavern-mug-table-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Tankards, Wine Barrels &amp; Tavern Props</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="cannons, anchors, spyglasses &amp; chests weapons, props &amp; loot"><a href="https://mint.gg/prompts/pirate-nautical-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cannons, Anchors, Spyglasses &amp; Chests</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="crowns, rings, amulets &amp; chalices weapons, props &amp; loot"><a href="https://mint.gg/prompts/royal-crown-jewelry-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Crowns, Rings, Amulets &amp; Chalices</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="sci-fi medkits, jetpacks &amp; scanners weapons, props &amp; loot"><a href="https://mint.gg/prompts/sci-fi-gadget-scanner-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sci-Fi Medkits, Jetpacks &amp; Scanners</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="tents, campfires, lanterns &amp; packs weapons, props &amp; loot"><a href="https://mint.gg/prompts/camping-survival-gear-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Tents, Campfires, Lanterns &amp; Packs</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="books, globes, scrolls &amp; inkwells weapons, props &amp; loot"><a href="https://mint.gg/prompts/school-and-library-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Books, Globes, Scrolls &amp; Inkwells</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="microscopes, flasks &amp; telescopes weapons, props &amp; loot"><a href="https://mint.gg/prompts/science-lab-equipment-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Microscopes, Flasks &amp; Telescopes</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="guitars, pianos, violins &amp; drums weapons, props &amp; loot"><a href="https://mint.gg/prompts/musical-instrument-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Guitars, Pianos, Violins &amp; Drums</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="balls, helmets, skates &amp; gym gear weapons, props &amp; loot"><a href="https://mint.gg/prompts/sports-equipment-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Balls, Helmets, Skates &amp; Gym Gear</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="arcade cabinets, jukeboxes &amp; consoles weapons, props &amp; loot"><a href="https://mint.gg/prompts/arcade-and-retro-tech-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Arcade Cabinets, Jukeboxes &amp; Consoles</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="hammers, wrenches, saws &amp; toolboxes weapons, props &amp; loot"><a href="https://mint.gg/prompts/workshop-hand-tool-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Hammers, Wrenches, Saws &amp; Toolboxes</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="hourglasses, pocket watches &amp; clocks weapons, props &amp; loot"><a href="https://mint.gg/prompts/antique-clock-compass-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Hourglasses, Pocket Watches &amp; Clocks</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="idols, stone urns &amp; carved relics weapons, props &amp; loot"><a href="https://mint.gg/prompts/ancient-temple-artifact-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Idols, Stone Urns &amp; Carved Relics</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="3" data-lib-text="torii gates, lanterns &amp; katana stands weapons, props &amp; loot"><a href="https://mint.gg/prompts/japanese-shrine-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Torii Gates, Lanterns &amp; Katana Stands</span><span class="block font-mono text-[11px] text-dim">Weapons, Props &amp; Loot</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="modern minimalist homes &amp; villas architecture &amp; interiors"><a href="https://mint.gg/prompts/modern-residential-house-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Modern Minimalist Homes &amp; Villas</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="log cabins &amp; storybook cottages architecture &amp; interiors"><a href="https://mint.gg/prompts/cozy-cabin-cottage-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Log Cabins &amp; Storybook Cottages</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="stone castles, keeps &amp; watchtowers architecture &amp; interiors"><a href="https://mint.gg/prompts/medieval-castle-tower-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Stone Castles, Keeps &amp; Watchtowers</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="urban skyscrapers &amp; office towers architecture &amp; interiors"><a href="https://mint.gg/prompts/city-skyscraper-building-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Urban Skyscrapers &amp; Office Towers</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="corner cafes, bakeries &amp; storefronts architecture &amp; interiors"><a href="https://mint.gg/prompts/corner-cafe-shop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Corner Cafes, Bakeries &amp; Storefronts</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="red barns, windmills &amp; silos architecture &amp; interiors"><a href="https://mint.gg/prompts/farm-barn-windmill-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Red Barns, Windmills &amp; Silos</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="coastal lighthouses &amp; harbor piers architecture &amp; interiors"><a href="https://mint.gg/prompts/coastal-lighthouse-dock-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Coastal Lighthouses &amp; Harbor Piers</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="sofas, armchairs &amp; coffee tables architecture &amp; interiors"><a href="https://mint.gg/prompts/living-room-sofa-chair-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sofas, Armchairs &amp; Coffee Tables</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="office desks, chairs &amp; monitors architecture &amp; interiors"><a href="https://mint.gg/prompts/home-office-desk-setup-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Office Desks, Chairs &amp; Monitors</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="beds, nightstands &amp; wardrobes architecture &amp; interiors"><a href="https://mint.gg/prompts/bedroom-furniture-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Beds, Nightstands &amp; Wardrobes</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="dining tables, chairs &amp; sideboards architecture &amp; interiors"><a href="https://mint.gg/prompts/dining-room-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Dining Tables, Chairs &amp; Sideboards</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="kitchen islands, stoves &amp; appliances architecture &amp; interiors"><a href="https://mint.gg/prompts/kitchen-cabinet-appliance-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Kitchen Islands, Stoves &amp; Appliances</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="bathtubs, vanities &amp; mirrors architecture &amp; interiors"><a href="https://mint.gg/prompts/bathroom-fixture-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Bathtubs, Vanities &amp; Mirrors</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="chandeliers, floor lamps &amp; sconces architecture &amp; interiors"><a href="https://mint.gg/prompts/interior-lighting-lamp-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Chandeliers, Floor Lamps &amp; Sconces</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="potted monsteras, palms &amp; bonsai architecture &amp; interiors"><a href="https://mint.gg/prompts/indoor-houseplant-decor-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Potted Monsteras, Palms &amp; Bonsai</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="gazebos, benches, fountains &amp; pergolas architecture &amp; interiors"><a href="https://mint.gg/prompts/garden-patio-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Gazebos, Benches, Fountains &amp; Pergolas</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="street lamps, benches, hydrants &amp; booths architecture &amp; interiors"><a href="https://mint.gg/prompts/urban-street-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Street Lamps, Benches, Hydrants &amp; Booths</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="stone bridges, steel spans &amp; arches architecture &amp; interiors"><a href="https://mint.gg/prompts/bridge-and-archway-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Stone Bridges, Steel Spans &amp; Arches</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="carved doors, gates &amp; arched windows architecture &amp; interiors"><a href="https://mint.gg/prompts/wooden-door-window-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Carved Doors, Gates &amp; Arched Windows</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="stone fireplaces &amp; cozy hearths architecture &amp; interiors"><a href="https://mint.gg/prompts/fireplace-and-hearth-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Stone Fireplaces &amp; Cozy Hearths</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="bookshelves, display cases &amp; chests architecture &amp; interiors"><a href="https://mint.gg/prompts/bookshelf-and-cabinet-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Bookshelves, Display Cases &amp; Chests</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="spiral &amp; floating architectural stairs architecture &amp; interiors"><a href="https://mint.gg/prompts/staircase-and-railing-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Spiral &amp; Floating Architectural Stairs</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="pagodas, shrine halls &amp; zen gardens architecture &amp; interiors"><a href="https://mint.gg/prompts/asian-pagoda-temple-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Pagodas, Shrine Halls &amp; Zen Gardens</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="greek columns, marble arches &amp; ruins architecture &amp; interiors"><a href="https://mint.gg/prompts/classical-temple-ruins-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Greek Columns, Marble Arches &amp; Ruins</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="glass greenhouses &amp; raised beds architecture &amp; interiors"><a href="https://mint.gg/prompts/glass-greenhouse-garden-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Glass Greenhouses &amp; Raised Beds</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="wooden backyard treehouses architecture &amp; interiors"><a href="https://mint.gg/prompts/treehouse-and-fort-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Wooden Backyard Treehouses</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="bar stools, counters &amp; booths architecture &amp; interiors"><a href="https://mint.gg/prompts/bar-and-lounge-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Bar Stools, Counters &amp; Booths</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="gaming chairs, pc towers &amp; desks architecture &amp; interiors"><a href="https://mint.gg/prompts/gaming-room-desk-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Gaming Chairs, PC Towers &amp; Desks</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="shop counters, displays &amp; signage architecture &amp; interiors"><a href="https://mint.gg/prompts/retail-display-shelf-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Shop Counters, Displays &amp; Signage</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="4" data-lib-text="nordic oak chairs, tables &amp; lamps architecture &amp; interiors"><a href="https://mint.gg/prompts/minimalist-scandinavian-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Nordic Oak Chairs, Tables &amp; Lamps</span><span class="block font-mono text-[11px] text-dim">Architecture &amp; Interiors</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="modern &amp; classic sports cars vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/sports-car-3d-model-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Modern &amp; Classic Sports Cars</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="vintage muscle cars &amp; roadsters vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/classic-muscle-car-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Vintage Muscle Cars &amp; Roadsters</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="pickup trucks, jeeps &amp; off-road suvs vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/pickup-truck-suv-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Pickup Trucks, Jeeps &amp; Off-Road SUVs</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="police cruisers, fire trucks &amp; ambulances vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/emergency-vehicle-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Police Cruisers, Fire Trucks &amp; Ambulances</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="excavators, bulldozers, cranes &amp; loaders vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/construction-machinery-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Excavators, Bulldozers, Cranes &amp; Loaders</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="buses, trams, subways &amp; taxis vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/city-transit-bus-train-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Buses, Trams, Subways &amp; Taxis</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="sportbikes, dirt bikes &amp; scooters vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/motorcycle-and-scooter-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sportbikes, Dirt Bikes &amp; Scooters</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="mountain bikes, bmx &amp; city bicycles vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/bicycle-and-ebike-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Mountain Bikes, BMX &amp; City Bicycles</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="supersonic jets, biplanes &amp; airliners vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/fighter-jet-aircraft-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Supersonic Jets, Biplanes &amp; Airliners</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="utility helicopters &amp; fpv drones vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/helicopter-and-drone-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Utility Helicopters &amp; FPV Drones</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="sailboats, motor yachts &amp; speedboats vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/sailboat-and-yacht-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sailboats, Motor Yachts &amp; Speedboats</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="wooden galleons &amp; viking longships vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/pirate-and-viking-ship-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Wooden Galleons &amp; Viking Longships</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="research submersibles &amp; submarines vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/submarine-and-deep-sea-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Research Submersibles &amp; Submarines</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="armored tanks &amp; tactical trucks vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/armored-tank-military-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Armored Tanks &amp; Tactical Trucks</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="sci-fi starfighters &amp; cargo shuttles vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/spaceship-and-starfighter-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Sci-Fi Starfighters &amp; Cargo Shuttles</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="launch rockets, satellites &amp; rovers vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/orbital-rocket-satellite-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Launch Rockets, Satellites &amp; Rovers</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="futuristic hovercars &amp; neon bikes vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/cyberpunk-hover-vehicle-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Futuristic Hovercars &amp; Neon Bikes</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="vintage steam trains &amp; rail cars vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/steam-train-locomotive-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Vintage Steam Trains &amp; Rail Cars</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="open-wheel race cars &amp; go-karts vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/racing-kart-rally-car-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Open-Wheel Race Cars &amp; Go-Karts</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="farm tractors &amp; combine harvesters vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/farm-tractor-harvester-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Farm Tractors &amp; Combine Harvesters</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="camper vans &amp; street food trucks vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/camper-van-food-truck-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Camper Vans &amp; Street Food Trucks</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="hot air balloons &amp; brass airships vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/hot-air-balloon-airship-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Hot Air Balloons &amp; Brass Airships</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="off-road buggies &amp; quad atvs vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/desert-dune-buggy-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Off-Road Buggies &amp; Quad ATVs</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="semi tractor trucks &amp; delivery vans vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/cargo-semi-truck-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Semi Tractor Trucks &amp; Delivery Vans</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="5" data-lib-text="snowmobiles, jet skis &amp; kayaks vehicles &amp; sci-fi"><a href="https://mint.gg/prompts/snowmobile-and-jetski-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Snowmobiles, Jet Skis &amp; Kayaks</span><span class="block font-mono text-[11px] text-dim">Vehicles &amp; Sci-Fi</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="athletic sneakers, boots &amp; shoes products, icons &amp; nature"><a href="https://mint.gg/prompts/sneaker-and-footwear-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Athletic Sneakers, Boots &amp; Shoes</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="handbags, backpacks, caps &amp; sunglasses products, icons &amp; nature"><a href="https://mint.gg/prompts/fashion-bag-eyewear-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Handbags, Backpacks, Caps &amp; Sunglasses</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="mechanical watches &amp; luxury goods products, icons &amp; nature"><a href="https://mint.gg/prompts/wristwatch-and-luxury-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Mechanical Watches &amp; Luxury Goods</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="smartphones, laptops, cameras &amp; audio products, icons &amp; nature"><a href="https://mint.gg/prompts/consumer-electronics-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Smartphones, Laptops, Cameras &amp; Audio</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="perfume bottles, jars &amp; skincare products, icons &amp; nature"><a href="https://mint.gg/prompts/perfume-and-cosmetic-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Perfume Bottles, Jars &amp; Skincare</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="soda cans, wine bottles &amp; coffee cups products, icons &amp; nature"><a href="https://mint.gg/prompts/beverage-can-bottle-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Soda Cans, Wine Bottles &amp; Coffee Cups</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="product boxes, pouches &amp; gift bags products, icons &amp; nature"><a href="https://mint.gg/prompts/retail-packaging-box-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Product Boxes, Pouches &amp; Gift Bags</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="cakes, donuts, croissants &amp; ice cream products, icons &amp; nature"><a href="https://mint.gg/prompts/bakery-dessert-food-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Cakes, Donuts, Croissants &amp; Ice Cream</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="burgers, pizza, sushi, ramen &amp; tacos products, icons &amp; nature"><a href="https://mint.gg/prompts/street-food-meal-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Burgers, Pizza, Sushi, Ramen &amp; Tacos</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="apples, citrus, berries &amp; produce products, icons &amp; nature"><a href="https://mint.gg/prompts/fresh-fruit-vegetable-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Apples, Citrus, Berries &amp; Produce</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="oak trees, pines, palms &amp; bushes products, icons &amp; nature"><a href="https://mint.gg/prompts/forest-tree-foliage-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Oak Trees, Pines, Palms &amp; Bushes</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="saguaro cacti &amp; potted succulents products, icons &amp; nature"><a href="https://mint.gg/prompts/desert-cactus-succulent-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Saguaro Cacti &amp; Potted Succulents</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="toadstool mushrooms &amp; forest logs products, icons &amp; nature"><a href="https://mint.gg/prompts/forest-mushroom-moss-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Toadstool Mushrooms &amp; Forest Logs</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="quartz crystals, boulders &amp; geodes products, icons &amp; nature"><a href="https://mint.gg/prompts/crystal-gemstone-rock-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Quartz Crystals, Boulders &amp; Geodes</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="mountain peaks, cliffs &amp; mini islands products, icons &amp; nature"><a href="https://mint.gg/prompts/mountain-island-terrain-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Mountain Peaks, Cliffs &amp; Mini Islands</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="espresso machines, mugs &amp; pour-overs products, icons &amp; nature"><a href="https://mint.gg/prompts/coffee-barista-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Espresso Machines, Mugs &amp; Pour-Overs</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="pots, pans, kettles &amp; blenders products, icons &amp; nature"><a href="https://mint.gg/prompts/kitchen-cookware-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Pots, Pans, Kettles &amp; Blenders</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="microphones, headphones &amp; studio monitors products, icons &amp; nature"><a href="https://mint.gg/prompts/audio-podcast-studio-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Microphones, Headphones &amp; Studio Monitors</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="skateboards, surfboards &amp; street gear products, icons &amp; nature"><a href="https://mint.gg/prompts/skateboard-surfboard-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Skateboards, Surfboards &amp; Street Gear</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="web ar furniture &amp; decor previews products, icons &amp; nature"><a href="https://mint.gg/prompts/e-commerce-ar-furniture-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Web AR Furniture &amp; Decor Previews</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="glossy 3d app icons &amp; badges products, icons &amp; nature"><a href="https://mint.gg/prompts/app-icon-badge-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Glossy 3D App Icons &amp; Badges</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="christmas, autumn &amp; seasonal decor products, icons &amp; nature"><a href="https://mint.gg/prompts/holiday-seasonal-3d-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Christmas, Autumn &amp; Seasonal Decor</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="floral bouquets, roses &amp; ceramic vases products, icons &amp; nature"><a href="https://mint.gg/prompts/flower-bouquet-vase-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Floral Bouquets, Roses &amp; Ceramic Vases</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="ceramic vases, bowls, mugs &amp; pitchers products, icons &amp; nature"><a href="https://mint.gg/prompts/ceramic-pottery-bowl-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Ceramic Vases, Bowls, Mugs &amp; Pitchers</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+          <li data-lib-item data-lib-cat="6" data-lib-text="palm trees, surfboards, shells &amp; umbrellas products, icons &amp; nature"><a href="https://mint.gg/prompts/beach-tropical-prop-prompts" class="lib-row"><span class="min-w-0"><span class="block truncate">Palm Trees, Surfboards, Shells &amp; Umbrellas</span><span class="block font-mono text-[11px] text-dim">Products, Icons &amp; Nature</span></span><span class="lib-count">6 + 3</span></a></li>
+        </ul>
+        <p class="mt-6 hidden text-[14px] text-muted" data-lib-empty>No topics match. <a href="chat.html" class="link-under">Describe it in Mint instead</a>.</p>
+      </div>
+    </section>
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-[1376px] px-6 py-20 md:px-12 md:py-28">
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <h2 class="text-2xl font-normal leading-8 tracking-[-0.04em] text-white md:col-span-7 md:text-3xl md:leading-10" data-reveal>Use these prompts in Claude or ChatGPT<br /><span class="text-muted">Connect Mint once, build from any prompt.</span></h2>
+          <div class="flex flex-wrap gap-3 md:col-span-5 md:justify-end" data-reveal data-reveal-delay="80">
+            <a href="chat.html" class="btn btn-primary">Create a 3D model <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4l4 4-4 4"/></svg></a>
+            <a href="index.html#connect-agent" class="btn btn-secondary">Connect your agent</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- =====================================================================
+       Sign in (content as on mint.gg). Native <dialog>: Escape closes,
+       focus is trapped, the page behind is inert. TODO: wire Google + email to Mint auth.
+       ===================================================================== -->
+  <dialog id="signin" class="signin" aria-labelledby="signin-title">
+    <div class="signin-card relative w-[min(420px,calc(100vw-32px))] overflow-hidden rounded-[12px] border border-line-strong bg-panel">
+      <!-- ring of dashes that follows the cursor (same field as "Connect to your …", assets/js/ring-field.js), finer spacing -->
+      <div data-ring-field data-hover-reveal data-spacing="12" data-radius="0.26" class="signin-field pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
+      <button type="button" class="absolute right-4 top-4 z-10 grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-raised hover:text-white" data-signin-close aria-label="Close">
+        <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+
+      <div class="relative p-8 pt-10">
+        <span class="grid size-12 place-items-center rounded-[12px] bg-mint shadow-[0_12px_32px_-12px_rgba(242,65,46,0.7)]"><img src="assets/img/logo-m.svg" alt="" class="h-[18px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+        <h2 id="signin-title" class="mt-7 text-[28px] font-normal leading-tight text-white">Welcome to Mint</h2>
+        <p class="mt-2 text-[15px] text-muted">Sign in or create an account to get started.</p>
+
+        <button type="button" class="btn btn-secondary mt-8 h-11 w-full justify-center gap-2.5" data-signin-google>
+          <svg viewBox="0 0 18 18" class="size-[18px]" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="my-6 flex items-center gap-3 text-[12px] text-dim" aria-hidden="true">
+          <span class="h-px flex-1 bg-line"></span>or<span class="h-px flex-1 bg-line"></span>
+        </div>
+
+        <form data-signin-form novalidate>
+          <label for="signin-email" class="text-[14px] text-white">Email address</label>
+          <input id="signin-email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="Enter your email address"
+            class="mt-2 h-11 w-full rounded-lg border border-line-strong bg-ink px-3.5 text-[15px] text-white placeholder:text-dim outline-none transition-colors focus:border-[#5c5c5c]" />
+          <p class="mt-2 hidden text-[13px] text-[#ff8a7a]" data-signin-error role="alert">Enter a valid email address.</p>
+          <button type="submit" class="btn btn-primary mt-4 h-11 w-full justify-center">
+            Continue
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-[12px] text-dim">New accounts get 5,000 free Credits, once per email address.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="relative isolate overflow-hidden border-t border-line">
+    <!-- cursor-reactive pixel grid (mint.gg v2 hero, assets/js/pixel-field.js): small cells, B&W, subtle -->
+    <div data-pixel-field data-cell="8" data-radius="150" data-red="0.4" data-accent="110,110,110" data-strength="0.5" class="footer-field pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <!-- supported-agent symbols (from the Figma "Partner Logos" frame, wordmarks removed); used with <use> -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <symbol id="agent-openai" viewBox="-0.50 -0.50 34.30 34.30"><path d="M30.60 13.59C30.98 12.47 31.11 11.29 30.98 10.12C30.86 8.94 30.49 7.81 29.89 6.79C29.01 5.26 27.66 4.04 26.04 3.32C24.42 2.60 22.61 2.41 20.88 2.78C20.10 1.90 19.14 1.19 18.06 0.71C16.98 0.23 15.82 -0.00 14.64 0.00C12.86 -0.00 11.14 0.55 9.70 1.59C8.27 2.63 7.20 4.11 6.65 5.79C5.50 6.03 4.41 6.51 3.46 7.20C2.50 7.9 1.71 8.78 1.12 9.81C0.23 11.34 -0.13 13.12 0.04 14.88C0.23 16.65 0.97 18.30 2.15 19.62C1.78 20.74 1.65 21.92 1.78 23.09C1.90 24.26 2.27 25.39 2.86 26.41C3.75 27.95 5.10 29.17 6.72 29.89C8.34 30.61 10.15 30.80 11.88 30.43C12.67 31.31 13.63 32.02 14.70 32.50C15.78 32.98 16.94 33.22 18.12 33.22C19.89 33.22 21.62 32.66 23.06 31.62C24.49 30.58 25.56 29.11 26.10 27.42C27.26 27.18 28.35 26.70 29.30 26.01C30.25 25.32 31.05 24.43 31.63 23.41C32.52 21.87 32.90 20.09 32.72 18.33C32.53 16.57 31.79 14.91 30.60 13.59ZM18.12 31.05C16.66 31.05 15.25 30.54 14.14 29.61C14.18 29.58 14.28 29.53 14.33 29.49L20.95 25.68C21.12 25.58 21.25 25.44 21.35 25.28C21.44 25.11 21.49 24.93 21.49 24.74V15.41L24.29 17.02C24.30 17.03 24.32 17.04 24.33 17.05C24.34 17.07 24.34 17.08 24.34 17.10V24.82C24.34 26.47 23.69 28.05 22.52 29.22C21.35 30.39 19.77 31.05 18.12 31.05ZM4.75 25.34C4.02 24.08 3.75 22.60 4.00 21.17C4.05 21.20 4.14 21.25 4.20 21.28L10.81 25.11C10.98 25.20 11.17 25.25 11.36 25.25C11.55 25.25 11.74 25.20 11.90 25.11L19.97 20.44V23.66C19.98 23.68 19.97 23.70 19.97 23.71C19.96 23.73 19.95 23.74 19.93 23.75L13.25 27.61C11.82 28.43 10.12 28.66 8.53 28.23C6.93 27.80 5.57 26.76 4.75 25.33V25.34ZM3.01 10.89C3.74 9.63 4.88 8.67 6.25 8.16V16.03C6.25 16.22 6.30 16.41 6.40 16.57C6.49 16.74 6.63 16.87 6.79 16.97L14.87 21.63L12.06 23.25C12.05 23.26 12.03 23.27 12.02 23.27C12.00 23.27 11.99 23.27 11.97 23.26L5.28 19.40C3.86 18.57 2.81 17.21 2.39 15.62C1.96 14.02 2.18 12.32 3.01 10.89H3.01ZM25.98 16.24L17.90 11.58L20.70 9.96C20.71 9.95 20.73 9.95 20.74 9.95C20.76 9.94 20.77 9.95 20.79 9.95L27.48 13.81C28.50 14.41 29.33 15.28 29.88 16.33C30.43 17.37 30.67 18.56 30.56 19.74C30.46 20.91 30.03 22.04 29.31 22.98C28.59 23.92 27.62 24.64 26.51 25.05V17.18C26.52 16.99 26.47 16.80 26.37 16.64C26.28 16.47 26.14 16.33 25.97 16.24H25.98ZM28.76 12.05C28.71 12.02 28.63 11.97 28.57 11.93L21.95 8.11C21.78 8.02 21.60 7.97 21.41 7.97C21.21 7.97 21.03 8.02 20.86 8.11L12.79 12.77V9.55C12.79 9.53 12.79 9.52 12.80 9.50C12.80 9.49 12.82 9.47 12.83 9.46L19.51 5.60C20.54 5.01 21.71 4.73 22.89 4.78C24.07 4.83 25.22 5.21 26.19 5.89C27.16 6.57 27.91 7.51 28.37 8.60C28.82 9.69 28.96 10.89 28.76 12.05L28.76 12.05ZM11.26 17.81L8.47 16.19C8.45 16.18 8.44 16.17 8.43 16.16C8.42 16.15 8.42 16.13 8.41 16.11V8.39C8.41 7.21 8.75 6.05 9.38 5.05C10.02 4.05 10.92 3.26 12.00 2.75C13.07 2.25 14.26 2.06 15.43 2.22C16.61 2.37 17.71 2.85 18.62 3.61C18.57 3.63 18.48 3.68 18.42 3.72L11.81 7.54C11.64 7.63 11.50 7.77 11.41 7.93C11.31 8.10 11.26 8.29 11.26 8.48V17.81ZM12.78 14.53L16.38 12.45L19.97 14.53V18.68L16.38 20.76L12.78 18.68L12.78 14.53Z" fill="currentColor"/></symbol>
+    <symbol id="agent-cursor" viewBox="-0.50 -0.50 28.56 32.42"><path d="M27.00 7.43L14.43 0.17C14.02 -0.05 13.52 -0.05 13.12 0.17L0.54 7.43C0.20 7.63 0 7.99 0 8.38V23.02C0 23.42 0.20 23.78 0.54 23.97L13.12 31.24C13.52 31.47 14.02 31.47 14.43 31.24L27.00 23.97C27.34 23.78 27.55 23.42 27.55 23.02V8.38C27.55 7.99 27.34 7.63 27.00 7.43H27.00ZM26.21 8.97L14.07 30.00C13.99 30.14 13.77 30.08 13.77 29.92V16.15C13.77 15.87 13.63 15.62 13.39 15.48L1.46 8.60C1.32 8.51 1.38 8.30 1.54 8.30H25.83C26.17 8.30 26.39 8.67 26.21 8.97H26.21V8.97Z" fill="currentColor"/></symbol>
+    <symbol id="agent-codex" viewBox="-0.50 -0.50 30.36 30.34"><path d="M9.88 0.54C11.06 0.06 12.35 -0.10 13.61 0.05C15.27 0.24 16.82 0.98 18.02 2.16H18.10C19.76 1.73 21.51 1.89 23.07 2.60L23.15 2.64L23.33 2.73C24.96 3.55 26.23 4.94 26.90 6.64C27.23 7.46 27.4 8.33 27.41 9.25C27.44 9.92 27.37 10.59 27.19 11.24C27.18 11.27 27.18 11.30 27.19 11.33C27.20 11.37 27.22 11.39 27.24 11.42C28.22 12.40 28.86 13.58 29.17 14.95C29.66 17.28 29.18 19.38 27.73 21.25L27.50 21.51C26.55 22.60 25.31 23.39 23.92 23.79C23.89 23.79 23.86 23.81 23.84 23.83C23.81 23.85 23.80 23.87 23.79 23.90C23.35 25.48 22.40 26.87 21.09 27.86C19.77 28.84 18.17 29.36 16.53 29.33C14.60 29.33 12.75 28.57 11.38 27.21C11.36 27.19 11.33 27.17 11.31 27.17C11.28 27.16 11.25 27.16 11.22 27.16C10.58 27.34 9.92 27.42 9.26 27.39C8.16 27.39 7.07 27.13 6.08 26.64C5.05 26.13 4.15 25.37 3.46 24.44C3.20 24.11 2.97 23.78 2.77 23.43C2.53 22.93 2.33 22.40 2.17 21.87C1.85 20.64 1.84 19.35 2.15 18.12V18.03L2.12 17.95C1.37 17.19 0.79 16.27 0.42 15.26C0.19 14.64 0.05 13.98 0.02 13.31C-0.04 12.43 0.03 11.55 0.25 10.70C0.61 9.47 1.28 8.36 2.18 7.45C3.09 6.55 4.20 5.89 5.43 5.53C5.46 5.52 5.48 5.51 5.50 5.49C5.52 5.48 5.53 5.46 5.54 5.43C5.83 4.48 6.29 3.58 6.90 2.79C7.68 1.79 8.71 1.01 9.88 0.52M15.57 17.76C15.32 17.79 15.09 17.91 14.92 18.10C14.75 18.29 14.66 18.54 14.66 18.79C14.66 19.05 14.75 19.29 14.92 19.48C15.09 19.67 15.32 19.80 15.57 19.83H21.49C21.63 19.85 21.78 19.83 21.93 19.79C22.07 19.75 22.20 19.67 22.31 19.57C22.42 19.48 22.51 19.36 22.57 19.22C22.63 19.09 22.66 18.94 22.66 18.79C22.66 18.64 22.63 18.50 22.57 18.36C22.51 18.23 22.42 18.11 22.31 18.01C22.20 17.91 22.07 17.84 21.93 17.79C21.78 17.75 21.63 17.74 21.49 17.76H15.57ZM8.90 10.14C8.75 9.94 8.53 9.81 8.28 9.76C8.03 9.71 7.78 9.75 7.56 9.88C7.34 10.00 7.17 10.20 7.09 10.44C7.01 10.68 7.02 10.94 7.11 11.17L9.18 14.81L7.11 18.28C7.03 18.40 6.97 18.53 6.95 18.67C6.92 18.81 6.92 18.95 6.96 19.09C6.99 19.23 7.05 19.36 7.13 19.48C7.21 19.59 7.32 19.69 7.44 19.76C7.57 19.83 7.70 19.88 7.84 19.90C7.98 19.92 8.13 19.90 8.26 19.86C8.40 19.82 8.53 19.76 8.64 19.67C8.75 19.58 8.84 19.46 8.90 19.34L11.27 15.34C11.36 15.19 11.42 15.01 11.42 14.82C11.42 14.64 11.36 14.46 11.27 14.30L8.90 10.14Z" fill="currentColor"/></symbol>
+    <symbol id="agent-openclaw" viewBox="-0.50 1.91 35.27 32.39"><path d="M17.13 3.66C8.09 3.66 3.57 11.20 3.57 17.22C3.57 23.25 8.09 29.27 12.61 30.78V33.79H15.62V30.78C15.62 30.78 17.13 31.38 18.64 30.78V33.79H21.64V30.78C26.16 29.27 30.68 23.25 30.68 17.22C30.68 11.20 26.17 3.66 17.13 3.66Z" fill="currentColor"/><path d="M5.08 14.21C0.56 12.70 -0.94 15.71 0.56 18.73C2.07 21.75 5.08 20.24 6.59 17.23C7.49 15.11 6.59 14.21 5.08 14.21" fill="currentColor"/><path d="M29.18 14.21C33.70 12.70 35.21 15.71 33.70 18.72C32.19 21.74 29.18 20.23 27.68 17.22C26.77 15.11 27.68 14.21 29.18 14.21Z" fill="currentColor"/><path d="M7.86 2.67C8.54 2.27 9.34 2.34 10.17 2.73C10.99 3.12 11.91 3.83 12.93 4.85C12.97 4.89 13.01 4.94 13.03 5.00C13.05 5.05 13.07 5.11 13.07 5.17C13.07 5.23 13.05 5.29 13.03 5.34C13.01 5.40 12.97 5.45 12.93 5.49C12.89 5.53 12.84 5.57 12.79 5.59C12.73 5.61 12.67 5.62 12.61 5.62C12.55 5.62 12.49 5.61 12.44 5.59C12.39 5.57 12.34 5.53 12.29 5.49C11.30 4.50 10.47 3.85 9.78 3.55C9.11 3.23 8.65 3.25 8.32 3.45C8.22 3.48 8.11 3.48 8.01 3.45C7.91 3.41 7.83 3.34 7.77 3.25C7.72 3.16 7.69 3.05 7.71 2.95C7.73 2.84 7.78 2.74 7.86 2.67ZM24.09 2.73C24.92 2.34 25.72 2.27 26.40 2.67C26.48 2.74 26.54 2.84 26.55 2.95C26.57 3.05 26.55 3.16 26.49 3.25C26.44 3.34 26.35 3.41 26.25 3.45C26.15 3.48 26.04 3.48 25.94 3.45C25.61 3.25 25.16 3.23 24.48 3.55C23.79 3.85 22.96 4.50 21.97 5.49C21.88 5.56 21.77 5.59 21.66 5.58C21.55 5.57 21.45 5.53 21.37 5.45C21.29 5.37 21.25 5.27 21.24 5.16C21.23 5.05 21.26 4.94 21.33 4.85C22.35 3.83 23.27 3.12 24.09 2.73" fill="currentColor"/><path d="M12.61 13.00C12.86 13.02 13.11 12.98 13.34 12.89C13.57 12.81 13.78 12.68 13.96 12.51C14.14 12.34 14.28 12.14 14.38 11.91C14.48 11.68 14.53 11.44 14.53 11.19C14.53 10.95 14.48 10.70 14.38 10.48C14.28 10.25 14.14 10.05 13.96 9.88C13.78 9.71 13.57 9.58 13.34 9.49C13.11 9.41 12.86 9.37 12.61 9.39C12.15 9.41 11.72 9.61 11.40 9.95C11.08 10.29 10.90 10.73 10.90 11.19C10.90 11.66 11.08 12.10 11.40 12.44C11.72 12.77 12.15 12.98 12.61 13.00ZM21.65 13.00C21.90 13.02 22.14 12.98 22.37 12.89C22.60 12.81 22.82 12.68 23 12.51C23.17 12.34 23.32 12.14 23.41 11.91C23.51 11.68 23.56 11.44 23.56 11.19C23.56 10.95 23.51 10.70 23.41 10.48C23.32 10.25 23.17 10.05 23 9.88C22.82 9.71 22.60 9.58 22.37 9.49C22.14 9.41 21.90 9.37 21.65 9.39C21.19 9.41 20.75 9.61 20.44 9.95C20.12 10.29 19.94 10.73 19.94 11.19C19.94 11.66 20.12 12.10 20.44 12.44C20.75 12.77 21.19 12.98 21.65 13.00Z" fill="#090909"/></symbol>
+    <symbol id="agent-claude" viewBox="-0.50 -0.50 28.64 28.65"><path d="M5.42 18.39L10.85 15.33L10.95 15.07L10.85 14.92H10.59L9.68 14.87L6.57 14.78L3.88 14.67L1.27 14.53L0.61 14.39L0 13.58L0.06 13.17L0.61 12.80L1.40 12.87L3.15 12.99L5.77 13.17L7.68 13.28L10.50 13.58H10.95L11.01 13.39L10.86 13.28L10.74 13.17L8.02 11.33L5.08 9.39L3.54 8.27L2.71 7.70L2.29 7.17L2.11 6.01L2.87 5.17L3.88 5.24L4.14 5.31L5.17 6.10L7.36 7.80L10.23 9.92L10.65 10.27L10.82 10.15L10.84 10.06L10.65 9.75L9.09 6.93L7.43 4.06L6.69 2.87L6.49 2.16C6.42 1.86 6.37 1.62 6.37 1.32L7.23 0.15L7.71 0L8.86 0.15L9.34 0.57L10.05 2.20L11.21 4.77L13.00 8.26L13.52 9.29L13.80 10.25L13.91 10.55H14.09V10.38L14.24 8.41L14.51 6.00L14.77 2.89L14.87 2.01L15.30 0.97L16.16 0.40L16.83 0.72L17.38 1.51L17.31 2.02L16.98 4.16L16.33 7.50L15.91 9.74H16.16L16.44 9.46L17.57 7.96L19.48 5.58L20.31 4.63L21.29 3.59L21.92 3.09H23.11L23.99 4.39L23.60 5.74L22.37 7.29L21.36 8.61L19.90 10.57L18.99 12.13L19.08 12.26L19.29 12.24L22.58 11.54L24.36 11.22L26.48 10.85L27.44 11.30L27.54 11.76L27.16 12.69L24.90 13.25L22.24 13.78L18.28 14.72L18.23 14.75L18.28 14.82L20.07 14.99L20.83 15.03H22.70L26.18 15.29L27.09 15.89L27.63 16.63L27.54 17.19L26.14 17.90L24.25 17.45L19.84 16.40L18.33 16.02H18.12V16.15L19.38 17.38L21.69 19.47L24.58 22.15L24.73 22.82L24.36 23.34L23.97 23.29L21.43 21.37L20.45 20.51L18.23 18.65H18.08V18.84L18.59 19.59L21.29 23.65L21.43 24.89L21.24 25.30L20.54 25.54L19.77 25.40L18.19 23.19L16.56 20.69L15.24 18.45L15.08 18.54L14.30 26.90L13.94 27.33L13.10 27.65L12.40 27.12L12.03 26.26L12.40 24.56L12.85 22.34L13.21 20.57L13.54 18.38L13.74 17.66L13.72 17.61L13.56 17.63L11.91 19.9L9.40 23.29L7.41 25.42L6.94 25.61L6.11 25.18L6.19 24.42L6.65 23.74L9.40 20.24L11.06 18.07L12.13 16.82L12.12 16.63H12.06L4.75 21.38L3.45 21.55L2.89 21.02L2.96 20.16L3.23 19.88L5.42 18.37L5.41 18.38L5.42 18.39Z" fill="currentColor"/></symbol>
+    <symbol id="agent-gemini" viewBox="0 0 24 24"><path d="M12 0C12.6 6.2 17.8 11.4 24 12C17.8 12.6 12.6 17.8 12 24C11.4 17.8 6.2 12.6 0 12C6.2 11.4 11.4 6.2 12 0Z" fill="currentColor"/></symbol>
+    <symbol id="agent-devin" viewBox="-0.50 -0.50 21.33 24.15"><path d="M9.58 9.47C8.83 9.04 7.91 9.04 7.15 9.47L5.22 10.59C5.15 10.62 5.09 10.65 5.02 10.67C5.00 10.68 4.99 10.68 4.98 10.68C4.91 10.70 4.84 10.70 4.78 10.71H4.77C4.77 10.71 4.75 10.71 4.75 10.70C4.68 10.70 4.62 10.70 4.56 10.68C4.55 10.68 4.54 10.68 4.53 10.67C4.46 10.65 4.40 10.63 4.34 10.59C4.33 10.59 4.32 10.59 4.32 10.58L0.45 8.36C0.17 8.20 0.00 7.90 0.00 7.58V3.12C0.00 2.80 0.17 2.50 0.45 2.35L4.32 0.11C4.60 -0.03 4.94 -0.03 5.21 0.11L9.09 2.35C9.09 2.35 9.10 2.35 9.10 2.35C9.16 2.39 9.22 2.43 9.27 2.48C9.28 2.49 9.28 2.50 9.29 2.50C9.33 2.55 9.37 2.60 9.40 2.66C9.41 2.66 9.41 2.67 9.42 2.68C9.45 2.74 9.48 2.80 9.50 2.87C9.50 2.89 9.51 2.90 9.51 2.91C9.52 2.98 9.53 3.05 9.53 3.12V5.36C9.53 6.22 10.00 7.02 10.74 7.45C11.49 7.88 12.42 7.88 13.17 7.45L15.11 6.33C15.17 6.30 15.24 6.27 15.31 6.25C15.32 6.25 15.33 6.24 15.35 6.24C15.41 6.23 15.48 6.22 15.55 6.22H15.58C15.65 6.22 15.71 6.22 15.77 6.24C15.78 6.24 15.79 6.24 15.80 6.25C15.86 6.26 15.93 6.29 15.99 6.32C16.00 6.33 16.01 6.33 16.01 6.33L19.88 8.56C20.16 8.72 20.33 9.02 20.33 9.34V13.80C20.33 14.12 20.16 14.41 19.88 14.57L16.01 16.80C16.01 16.80 15.99 16.81 15.99 16.81C15.93 16.84 15.87 16.87 15.80 16.89C15.79 16.89 15.78 16.90 15.77 16.90C15.70 16.91 15.64 16.92 15.58 16.92C15.57 16.92 15.56 16.93 15.56 16.93H15.55C15.48 16.93 15.41 16.92 15.35 16.90C15.33 16.90 15.32 16.89 15.31 16.89C15.24 16.87 15.17 16.84 15.11 16.81L13.17 15.69C12.42 15.26 11.50 15.26 10.75 15.69C10.00 16.12 9.54 16.93 9.54 17.79V20.02C9.54 20.09 9.53 20.16 9.51 20.23C9.51 20.24 9.50 20.26 9.50 20.27C9.48 20.34 9.45 20.40 9.42 20.46C9.42 20.47 9.41 20.48 9.40 20.49C9.37 20.54 9.33 20.59 9.29 20.64C9.28 20.65 9.27 20.65 9.26 20.66C9.22 20.71 9.16 20.75 9.10 20.79C9.09 20.79 9.09 20.80 9.08 20.80L5.21 23.03C5.07 23.11 4.92 23.15 4.76 23.15C4.61 23.15 4.45 23.11 4.32 23.03L0.44 20.80C0.17 20.64 0 20.34 0 20.03V15.56C0 15.24 0.16 14.95 0.44 14.79L4.32 12.56C4.32 12.56 4.33 12.55 4.33 12.55C4.40 12.52 4.46 12.49 4.52 12.47C4.53 12.47 4.54 12.47 4.55 12.47C4.62 12.45 4.68 12.44 4.74 12.44H4.77C4.84 12.44 4.91 12.45 4.97 12.47C4.99 12.47 5.00 12.48 5.01 12.48C5.08 12.50 5.15 12.52 5.21 12.56L7.15 13.68C7.89 14.10 8.82 14.10 9.57 13.68C10.32 13.25 10.78 12.44 10.78 11.58C10.78 10.72 10.32 9.92 9.57 9.48V9.47H9.58H9.58Z" fill="currentColor"/></symbol>
+    <symbol id="agent-grokbot" viewBox="-0.50 -0.50 27.06 27.06"><path d="M13.02 0C20.22 0.00 26.05 5.83 26.05 13.02C26.05 20.22 20.22 26.05 13.02 26.05C5.83 26.05 0.00 20.22 0 13.02C0 5.83 5.83 0 13.02 0ZM17.96 6.43C17.60 5.65 16.67 5.31 15.89 5.68C15.10 6.04 14.77 6.97 15.13 7.75L16.33 10.33C16.70 11.11 17.63 11.45 18.41 11.09C19.19 10.72 19.53 9.79 19.16 9.01L17.96 6.43ZM22.38 5.16C22.13 4.62 21.48 4.38 20.93 4.64C20.39 4.89 20.15 5.54 20.41 6.08L22.05 9.61C22.30 10.15 22.95 10.38 23.50 10.13C24.04 9.88 24.28 9.23 24.02 8.68L22.38 5.16Z" fill="currentColor"/></symbol>
+    <symbol id="agent-nebula" viewBox="-0.50 -0.50 31.96 28.76"><path d="M4.87 0H5.66C5.66 0.00 5.67 0.00 5.67 0.00C5.88 0.07 6.10 0.08 6.31 0.13C6.88 0.28 7.42 0.52 7.92 0.81C10.84 2.46 13.81 6.18 15.80 8.89C16.82 10.29 17.81 11.70 18.76 13.15L20.93 16.42C21.96 17.95 24.40 21.76 26.09 22.32C26.35 22.40 26.65 22.45 26.90 22.32C27.23 22.15 27.40 21.71 27.51 21.37C27.67 20.84 27.73 20.26 27.79 19.70C27.86 19.03 27.91 18.35 27.93 17.67C27.99 16.10 28.00 14.52 27.94 12.95C27.89 11.09 27.79 9.20 27.46 7.37C27.29 6.41 26.96 5.32 26.51 4.45C26.08 3.64 25.39 2.92 24.47 2.67C22.99 2.27 21.34 2.95 20.06 3.66C19.00 4.24 18.04 4.96 17.08 5.69C16.64 6.03 16.00 6.61 15.54 6.88C15.79 6.48 16.92 5.62 17.33 5.29C19.54 3.54 22.77 0.99 25.54 0.38C26.51 0.17 27.54 0.19 28.39 0.74C29.56 1.49 30.10 3.17 30.38 4.45C30.60 5.47 30.70 6.50 30.79 7.54C30.83 7.94 30.86 8.35 30.89 8.76C30.90 8.95 30.91 9.84 30.95 9.95V14.02C30.91 14.15 30.90 15.19 30.89 15.40C30.86 15.79 30.84 16.25 30.82 16.65C30.75 17.71 30.65 18.77 30.52 19.82C30.26 21.87 29.66 25.77 28.01 27.12C27.91 27.21 27.83 27.26 27.72 27.34C27.53 27.45 27.30 27.57 27.09 27.63C26.92 27.70 26.72 27.70 26.59 27.75H25.91C25.81 27.71 25.71 27.70 25.61 27.68C24.33 27.41 23.28 26.43 22.42 25.50C20.83 23.75 19.52 21.74 18.17 19.80L16.21 16.99C14.26 14.19 8.57 5.93 5.54 5.01C5.10 4.88 4.62 4.89 4.21 5.11C3.75 5.36 3.50 5.85 3.36 6.34C3.22 6.83 3.15 7.34 3.09 7.85C2.99 8.75 2.92 9.66 2.89 10.57C2.87 10.90 2.85 11.22 2.84 11.55C2.77 14.74 2.91 20.45 4.45 23.24C4.88 24.03 5.52 24.73 6.41 24.98C8.72 25.64 11.87 22.84 13.43 21.35C13.82 20.97 14.22 20.59 14.60 20.19C15.13 19.63 15.63 19.04 16.18 18.51C16.27 18.42 16.37 18.31 16.48 18.25L16.48 18.27C16.45 18.35 16.31 18.53 16.25 18.61C15.95 19.00 15.65 19.38 15.34 19.76C13.31 22.26 10.86 25.01 8.08 26.71C7.47 27.09 6.80 27.39 6.10 27.59C5.90 27.64 5.45 27.71 5.32 27.75H4.32C4.20 27.70 3.97 27.67 3.83 27.64C3.52 27.56 3.18 27.41 2.91 27.25C1.08 26.13 0.59 23.04 0.35 21.08C0.25 20.13 0.17 19.18 0.11 18.22C0.08 17.81 0.06 17.39 0.05 16.98C0.04 16.76 0.05 16.28 0 16.09V12.24C0.04 12.09 0.04 11.48 0.05 11.27C0.06 10.88 0.08 10.49 0.10 10.10C0.24 7.57 0.47 4.56 1.63 2.26C2.15 1.23 2.87 0.48 4.00 0.17C4.14 0.13 4.28 0.10 4.41 0.08C4.56 0.05 4.72 0.04 4.87 0Z" fill="currentColor"/></symbol>
+    <symbol id="agent-grok" viewBox="-0.50 -0.50 38.66 37.15"><path d="M14.54 23.20L27.06 13.95C27.67 13.49 28.55 13.67 28.84 14.38C30.38 18.09 29.69 22.56 26.63 25.62C23.57 28.69 19.31 29.36 15.41 27.83L11.16 29.80C17.26 33.98 24.67 32.94 29.30 28.31C32.97 24.63 34.11 19.62 33.05 15.10L33.06 15.11C31.51 8.47 33.44 5.81 37.37 0.38C37.46 0.26 37.56 0.13 37.65 0L32.47 5.18V5.16L14.54 23.20" fill="currentColor"/><path d="M11.95 25.45C7.57 21.26 8.33 14.78 12.07 11.04C14.83 8.27 19.36 7.14 23.31 8.80L27.55 6.84C26.79 6.29 25.81 5.69 24.69 5.27C19.60 3.18 13.52 4.22 9.38 8.35C5.41 12.33 4.16 18.45 6.31 23.67C7.91 27.58 5.28 30.34 2.63 33.12C1.69 34.11 0.75 35.10 0 36.14L11.95 25.45" fill="currentColor"/></symbol>
+  </svg>
+    <div class="mx-auto max-w-[1376px] px-6 pt-20 md:px-12 md:pt-24">
+      <div class="grid gap-14 lg:grid-cols-12">
+        <!-- brand, agents, language -->
+        <div class="lg:col-span-6">
+          <a href="index.html" class="flex items-center gap-3 text-white" aria-label="Mint home">
+            <span class="grid size-9 place-items-center rounded-[9px] bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[14px] w-auto" style="filter:brightness(0) invert(1)" /></span>
+            <!-- pixel wordmark (same as the header) -->
+            <svg class="h-[19px] w-auto" viewBox="0 0 49.2115 17.5847" fill="currentColor" aria-hidden="true">
+          <path d="M0 14.0543H3.51382V17.5677H0V14.0543ZM0 10.5409H3.51382V14.0543H0V10.5409ZM0 7.02746H3.51382V10.5409H0V7.02746ZM0 3.51402H3.51382V7.02746H0V3.51402ZM3.51382 3.51402H7.02726V7.02746H3.51382V3.51402ZM7.02726 7.02746H10.5407V10.5409H7.02726V7.02746ZM7.02726 10.5409H10.5407V14.0543H7.02726V10.5409ZM7.02726 14.0543H10.5407V17.5677H7.02726V14.0543ZM10.5407 3.51402H14.0541V7.02746H10.5407V3.51402ZM14.0541 7.02746H17.5675V10.5409H14.0541V7.02746ZM14.0541 10.5409H17.5675V14.0543H14.0541V10.5409ZM14.0541 14.0543H17.5675V17.5677H14.0541V14.0543Z"/>
+          <path d="M21.0961 14.0536H24.6096V17.567H21.0961V14.0536ZM21.0961 10.5401H24.6096V14.0536H21.0961V10.5401ZM21.0961 7.02674H24.6096V10.5401H21.0961V7.02674ZM21.0961 0H24.6096V3.5133H21.0961V0Z"/>
+          <path d="M28.1175 14.0543H31.631V17.5677H28.1175V14.0543ZM28.1175 10.5409H31.631V14.0543H28.1175V10.5409ZM28.1175 7.02746H31.631V10.5409H28.1175V7.02746ZM28.1175 3.51402H31.631V7.02746H28.1175V3.51402ZM31.631 3.51402H35.1444V7.02746H31.631V3.51402ZM35.1444 7.02746H38.6579V10.5409H35.1444V7.02746ZM35.1444 10.5409H38.6579V14.0543H35.1444V10.5409ZM35.1444 14.0543H38.6579V17.5677H35.1444V14.0543Z"/>
+          <path d="M42.1575 0H45.671V3.5133H42.1575V0ZM42.1575 3.5133H45.671V7.02674H42.1575V3.5133ZM42.1575 7.02674H45.671V10.5401H42.1575V7.02674ZM42.1575 10.5401H45.671V14.0536H42.1575V10.5401ZM42.1575 14.0536H45.671V17.567H42.1575V14.0536ZM45.671 14.0536H49.1844V17.567H45.671V14.0536ZM45.671 3.5133H49.1844V7.02674H45.671V3.5133Z"/>
+        </svg>
+          </a>
+          <p class="mt-6 text-lg leading-7 text-muted">Production-ready 3D, made in your browser<br class="hidden sm:inline" /> or by your agent.</p>
+
+          <p class="mt-10 font-mono text-[12px] uppercase tracking-[0.12em] text-dim">Works with your agent</p>
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Supported AI agents">
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenAI" data-agent-setup="ChatGPT"><svg class="size-5" aria-hidden="true"><use href="#agent-openai"/></svg><span class="sr-only">Set up Mint in OpenAI</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Cursor" data-agent-setup="Cursor"><svg class="size-5" aria-hidden="true"><use href="#agent-cursor"/></svg><span class="sr-only">Set up Mint in Cursor</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Codex" data-agent-setup="Codex"><svg class="size-5" aria-hidden="true"><use href="#agent-codex"/></svg><span class="sr-only">Set up Mint in Codex</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="OpenClaw" data-agent-setup="OpenClaw"><svg class="size-5" aria-hidden="true"><use href="#agent-openclaw"/></svg><span class="sr-only">Set up Mint in OpenClaw</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Claude" data-agent-setup="Claude"><svg class="size-5" aria-hidden="true"><use href="#agent-claude"/></svg><span class="sr-only">Set up Mint in Claude</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Gemini" data-agent-setup="Gemini"><svg class="size-5" aria-hidden="true"><use href="#agent-gemini"/></svg><span class="sr-only">Set up Mint in Gemini</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Devin" data-agent-setup="Devin"><svg class="size-5" aria-hidden="true"><use href="#agent-devin"/></svg><span class="sr-only">Set up Mint in Devin</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok Bot" data-agent-setup="Grok Bot"><svg class="size-5" aria-hidden="true"><use href="#agent-grokbot"/></svg><span class="sr-only">Set up Mint in Grok Bot</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Nebula" data-agent-setup="Nebula"><svg class="size-5" aria-hidden="true"><use href="#agent-nebula"/></svg><span class="sr-only">Set up Mint in Nebula</span></button></li>
+              <li><button type="button" class="agent-ico grid size-8 cursor-pointer place-items-center text-dim transition-colors duration-200 hover:text-white" title="Grok" data-agent-setup="Grok"><svg class="size-5" aria-hidden="true"><use href="#agent-grok"/></svg><span class="sr-only">Set up Mint in Grok</span></button></li>
+          </ul>
+
+          <!-- language (locales as listed on mint.gg; each links to that locale's free-model library) -->
+          <div class="relative mt-8 w-fit" data-lang>
+            <button type="button" class="flex h-10 items-center gap-2.5 rounded-lg border border-line-strong px-3.5 text-[15px] text-muted transition-colors hover:border-[#3a3a3a] hover:text-white" aria-haspopup="menu" aria-expanded="false" data-lang-trigger>
+              <svg viewBox="0 0 20 20" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.3 3.2 4.8 3.2 7.5s-1 5.2-3.2 7.5M10 2.5C7.8 4.8 6.8 7.3 6.8 10s1 5.2 3.2 7.5"/></svg>
+              <span data-lang-current>English</span>
+              <svg viewBox="0 0 16 16" class="lang-chev size-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+            </button>
+            <div class="lang-menu absolute bottom-full left-0 z-20 mb-2 w-60 overflow-hidden rounded-lg border border-line-strong bg-panel shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]" data-lang-menu inert>
+              <ul role="menu" class="max-h-72 overflow-y-auto py-1.5" aria-label="Language">
+                <li role="none"><a role="menuitem" href="#" hreflang="en" lang="en" class="flex items-center justify-between px-3 py-2 text-[14px] text-white transition-colors hover:bg-raised hover:text-white" aria-current="true">English<svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8.5l3 3 6-7"/></svg></a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/es/modelos-3d-gratis" hreflang="es" lang="es" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Español</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/pt/modelos-3d-gratis" hreflang="pt-BR" lang="pt-BR" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Português (Brasil)</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/de/kostenlose-3d-modelle" hreflang="de" lang="de" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Deutsch</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/fr/modeles-3d-gratuits" hreflang="fr" lang="fr" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Français</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/ja/muryo-3d-moderu" hreflang="ja" lang="ja" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">日本語</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/ko/muryo-3d-model" hreflang="ko" lang="ko" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">한국어</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/it/modelli-3d-gratis" hreflang="it" lang="it" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Italiano</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/nl/gratis-3d-modellen" hreflang="nl" lang="nl" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Nederlands</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/pl/darmowe-modele-3d" hreflang="pl" lang="pl" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Polski</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/tr/ucretsiz-3d-modeller" hreflang="tr" lang="tr" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Türkçe</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/id/model-3d-gratis" hreflang="id" lang="id" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Bahasa Indonesia</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/ru/besplatnye-3d-modeli" hreflang="ru" lang="ru" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Русский</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/vi/mo-hinh-3d-mien-phi" hreflang="vi" lang="vi" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Tiếng Việt</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/th/free-3d-models" hreflang="th" lang="th" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">ไทย</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/zh-tw/free-3d-models" hreflang="zh-TW" lang="zh-TW" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">繁體中文</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/sv/gratis-3d-modeller" hreflang="sv" lang="sv" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Svenska</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/uk/bezkoshtovni-3d-modeli" hreflang="uk" lang="uk" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Українська</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/hi/free-3d-models" hreflang="hi" lang="hi" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">हिन्दी</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/ro/modele-3d-gratuite" hreflang="ro" lang="ro" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Română</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/cs/3d-modely-zdarma" hreflang="cs" lang="cs" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Čeština</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/hu/ingyenes-3d-modellek" hreflang="hu" lang="hu" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Magyar</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/da/gratis-3d-modeller" hreflang="da" lang="da" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Dansk</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/el/dorean-3d-montela" hreflang="el" lang="el" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Ελληνικά</a></li>
+                <li role="none"><a role="menuitem" href="https://mint.gg/fi/ilmaiset-3d-mallit" hreflang="fi" lang="fi" class="flex items-center justify-between px-3 py-2 text-[14px] text-muted transition-colors hover:bg-raised hover:text-white">Suomi</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- link columns -->
+        <nav class="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6" aria-label="Footer">
+        <div>
+          <p class="text-base text-muted">Product</p>
+          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="chat.html" class="transition-opacity hover:opacity-60">Create a model</a></li>
+            <li><a href="free-models.html" class="transition-opacity hover:opacity-60">Free 3D models</a></li>
+            <li><a href="https://mint.gg/benchmark" class="transition-opacity hover:opacity-60">Benchmark</a></li>
+            <li><a href="pricing.html" class="transition-opacity hover:opacity-60">Pricing</a></li>
+            <li><a href="index.html#faq" class="transition-opacity hover:opacity-60">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-base text-muted">Resources</p>
+          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="https://mint.gg/guides" class="transition-opacity hover:opacity-60">Guides</a></li>
+            <li><a href="https://docs.mint.gg" class="transition-opacity hover:opacity-60">Docs</a></li>
+            <li><a href="#" class="transition-opacity hover:opacity-60">Tools</a></li>
+            <li><a href="explore.html" class="transition-opacity hover:opacity-60">Explore</a></li>
+            <li><a href="prompts.html" class="transition-opacity hover:opacity-60">Prompt Library</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-base text-muted">Company</p>
+          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="#" class="transition-opacity hover:opacity-60">Brandkit</a></li>
+            <li><a href="#" class="transition-opacity hover:opacity-60">X</a></li>
+          </ul>
+        </div>
+        </nav>
+      </div>
+
+      <div class="mt-20 flex flex-wrap items-center justify-between gap-4 pb-10 text-[15px]">
+        <p class="text-muted">© Mint 2027</p>
+        <p class="text-[13px] text-white">Production-ready 3D, made in your browser</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -31,6 +31,10 @@ index.html                    the whole page; every section starts with a commen
 dashboard.html                signed-in "My assets" dashboard (sidebar, agent picker, empty states)
 chat.html                     "Create a 3D model": prompt composer and build thread (rework of mint.gg/chat)
 pricing.html                  plans + one-time Credit packs in one page (rework of mint.gg/pricing and /packs)
+free-models.html              free CC0 3D models library (rework of mint.gg/free-3d-models)
+explore.html                  featured models made with Mint Modeler (rework of mint.gg/explore)
+prompts.html                  prompt library + free prompt generator (rework of mint.gg/prompts)
+assets/js/library.js          search / tabs for the three library pages, prompt generator
 assets/css/tailwind.css       Tailwind entry + design tokens (@theme)
 assets/css/tailwind.build.css compiled output (don't edit by hand)
 assets/css/styles.css         custom CSS (buttons, reveals, drawer, agent bar, FAQ, dialog…), one commented block per feature
@@ -70,6 +74,8 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | 12 | Closing CTA with the M field | `[data-m-field-host]` | m-field.js |
 | 13 | Sign-in dialog | `#signin`, `[data-signin]` | `initSignin`, ring-field.js |
 | 14 | Footer: agents, language menu, links, pixel field | `footer` | `initLangMenu`, `initAgentSetup`, pixel-field.js |
+
+**Library pages** (free-models.html, explore.html, prompts.html; content synced from mint.gg 2026-12-21, open from the navbar Products menu). They share the pricing page's agent bar, header, drawer, sign-in dialog and footer. `[data-lib-search]` and `[data-lib-tab]` filter every `[data-lib-item]` on the page (`data-lib-text`, `data-lib-cat`); `[data-lib-status]` and `[data-lib-empty]` report the result. Model, category, collection and topic links go to their pages on mint.gg (not rebuilt here). The prompts.html builder (`[data-gen]`) joins Mint's 4-part formula, opens chat.html with it (`?prompt=`) or copies it. Explore's Remix opens chat.html with a starter prompt.
 
 **pricing.html** (mint.gg/pricing + /packs). A toggle at the top switches Plans and Packs (`<main data-view>`, also `#plans` / `#packs` in the URL); Plans has an Annual / Monthly switch (`data-billing`). Elements marked `data-only="plans|packs|annual|monthly"` show in that state only. Shares the landing page's agent bar, header, drawer, sign-in dialog and footer (copied in; keep them in step when you change index.html). The nav and footer link to it as "Pricing"; the create page’s Packs / Annual buttons open it.
 
