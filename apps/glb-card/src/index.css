@@ -209,5 +209,5 @@ input[type='range'].mint-slider:focus-visible {
 .mint-home:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .mint-home-tile { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #f2412e; }
 .mint-home-word { display: none; height: 13px; width: auto; }
-@media (min-width: 640px) { .mint-home-word { display: block; } }
+@media (min-width: 1024px) { .mint-home-word { display: block; } }
 .mint-home-sep { flex-shrink: 0; width: 1px; height: 16px; background: #262626; }
