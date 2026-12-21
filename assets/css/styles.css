@@ -704,6 +704,7 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .pm-ico svg { width: 16px; height: 16px; }
 .pm-ico-mint { border-color: transparent; background: #f2412e; }
 .pm-item:hover .pm-ico-mint { border-color: transparent; }
+.pm-ico-light, .pm-item:hover .pm-ico-light { border-color: transparent; background: #fff; }
 .pm-item:hover .pm-ico { color: #fff; border-color: #3a3a3a; }
 .pm-title { display: block; color: #fff; font-size: 14px; line-height: 20px; }
 .pm-desc { display: block; color: #858585; font-size: 13px; line-height: 18px; }
