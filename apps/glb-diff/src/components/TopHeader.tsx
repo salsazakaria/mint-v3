@@ -32,7 +32,7 @@ export function TopHeader({
   return (
     <header className="relative z-30 flex h-12 shrink-0 items-center justify-between border-b border-line bg-ink px-3 md:px-5">
       {/* Left: Mint mark + GLB Diff title + 100% Client-Side pill */}
-      <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-2.5">
         <MintHome />
         <h1 className="truncate text-[14px] font-normal tracking-[-0.02em] text-white">
           GLB Diff
@@ -77,7 +77,7 @@ export function TopHeader({
           }`}
         >
           <Grid3x3 className="size-3.5" strokeWidth={1.6} />
-          <span className="hidden sm:inline">Wireframe</span>
+          <span className="hidden lg:inline">Wireframe</span>
         </button>
       </div>
 
@@ -97,10 +97,11 @@ export function TopHeader({
           type="button"
           onClick={onLoadDemoPair}
           className="btn btn-secondary hidden sm:inline-flex"
+          aria-label="Load demo pair"
           title="Reload built-in procedural Clean Topology vs. Melted Blob demo pair"
         >
           <RotateCcw className="size-3.5" strokeWidth={1.6} />
-          <span>Load Demo Pair</span>
+          <span className="hidden lg:inline">Load Demo Pair</span>
         </button>
 
         <button
@@ -110,7 +111,7 @@ export function TopHeader({
           className="btn btn-primary disabled:opacity-60"
         >
           <Download className="size-3.5" strokeWidth={1.8} />
-          <span>{exporting ? 'Exporting...' : 'Export PNG Card'}</span>
+          <span>{exporting ? 'Exporting...' : <>Export<span className="hidden lg:inline"> PNG Card</span></>}</span>
         </button>
       </div>
     </header>
