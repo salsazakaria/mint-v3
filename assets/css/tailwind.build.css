@@ -536,9 +536,6 @@
   .h-28 {
     height: calc(var(--spacing) * 28);
   }
-  .h-\[10px\] {
-    height: 10px;
-  }
   .h-\[11px\] {
     height: 11px;
   }
@@ -1247,9 +1244,6 @@
   }
   .text-\[17px\] {
     font-size: 17px;
-  }
-  .text-\[18px\] {
-    font-size: 18px;
   }
   .text-\[22px\] {
     font-size: 22px;

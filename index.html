@@ -26,16 +26,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
 
   <!-- Tailwind v4, compiled from assets/css/tailwind.css (npm run build:css) -->
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=876688" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=876688" />
-  <script src="assets/js/dither.js?v=876688" defer></script>
-  <script src="assets/js/dot-icons.js?v=876688" defer></script>
-  <script src="assets/js/ring-field.js?v=876688" defer></script>
-  <script src="assets/js/topo-field.js?v=876688" defer></script>
-  <script src="assets/js/glow-field.js?v=876688" defer></script>
-  <script src="assets/js/m-field.js?v=876688" defer></script>
-  <script src="assets/js/pixel-field.js?v=876688" defer></script>
-  <script src="assets/js/main.js?v=876688" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=878004" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=878004" />
+  <script src="assets/js/dither.js?v=878004" defer></script>
+  <script src="assets/js/dot-icons.js?v=878004" defer></script>
+  <script src="assets/js/ring-field.js?v=878004" defer></script>
+  <script src="assets/js/topo-field.js?v=878004" defer></script>
+  <script src="assets/js/glow-field.js?v=878004" defer></script>
+  <script src="assets/js/m-field.js?v=878004" defer></script>
+  <script src="assets/js/pixel-field.js?v=878004" defer></script>
+  <script src="assets/js/main.js?v=878004" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -115,19 +115,16 @@
         <li><a class="nav-link" href="#benchmark">Benchmark</a></li>
         <li data-products>
           <button type="button" class="nav-link inline-flex items-center gap-1" data-products-trigger aria-expanded="false" aria-controls="products-menu">Products<svg viewBox="0 0 16 16" class="products-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-          <!-- Products dropdown: core product card, then Library and Free Tools lists, then a pricing bar. Anchored to the centred nav list, so it centres on the page. -->
+          <!-- Products dropdown: Agent, Library and Free Tools lists, then a pricing bar. Anchored to the centred nav list, so it centres on the page. -->
           <div id="products-menu" class="products-menu" data-products-menu inert>
             <div class="pm-grid">
-              <!-- core product card -->
-              <a href="chat.html" class="pm-card">
-                <span class="pm-card-media"><img src="assets/video/hero-01-poster.jpg" alt="" loading="lazy" /><span class="pm-badge">3D Agent</span></span>
-                <span class="block p-4">
-                  <span class="flex items-center gap-2.5"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[10px] w-auto" style="filter:brightness(0) invert(1)" /></span><span class="text-[18px] tracking-[-0.04em] text-white">Mint 3D Agent</span></span>
-                  <span class="mt-2 block text-[13px] text-muted">Text &amp; image to production-ready 3D.</span>
-                  <span class="pm-input"><svg viewBox="0 0 16 16" class="size-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span class="truncate">A green café racer motorcycle</span><span class="pm-caret" aria-hidden="true"></span></span>
-                  <span class="pm-try">Try it <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-                </span>
-              </a>
+              <div>
+                <p class="products-label">Agent</p>
+                <ul class="pm-list">
+                  <li><a href="chat.html" class="pm-item"><span class="pm-ico pm-ico-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[11px] w-auto" style="filter:brightness(0) invert(1)" /></span><span class="min-w-0"><span class="pm-title">Mint 3D Agent</span><span class="pm-desc">Text &amp; image to ready 3D models</span></span></a></li>
+                  <li><a href="index.html#connect-agent" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M6 1.75v3M10 1.75v3M4 4.75h8v3a4 4 0 0 1-8 0zM8 11.75v2.5"/></svg></span><span class="min-w-0"><span class="pm-title">Mint MCP</span><span class="pm-desc">Use Mint in Claude &amp; ChatGPT</span></span></a></li>
+                </ul>
+              </div>
               <div>
                 <p class="products-label">Library</p>
                 <ul class="pm-list">
