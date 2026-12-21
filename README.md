@@ -6,6 +6,29 @@
 
 > **Moving this into the production mint.gg app?** Start with **[HANDOFF.md](./HANDOFF.md)**: integration paths, backend hooks to wire, and a copy-paste prompt for AI coding agents.
 
+## Live pages
+
+| Page | Link |
+| --- | --- |
+| Landing | [mint-v3.vercel.app](https://mint-v3.vercel.app/) |
+| Dashboard | [/dashboard.html](https://mint-v3.vercel.app/dashboard.html) |
+| Chat (create a 3D model) | [/chat.html](https://mint-v3.vercel.app/chat.html) |
+| Pricing: plans | [/pricing.html](https://mint-v3.vercel.app/pricing.html) |
+| Pricing: Credit Packs | [/pricing.html#packs](https://mint-v3.vercel.app/pricing.html#packs) |
+| Free 3D models | [/free-models.html](https://mint-v3.vercel.app/free-models.html) |
+| Explore featured 3D | [/explore.html](https://mint-v3.vercel.app/explore.html) |
+| Prompt library | [/prompts.html](https://mint-v3.vercel.app/prompts.html) |
+| Brand kit | [/brandkit.html](https://mint-v3.vercel.app/brandkit.html) |
+
+**Free tools** (100% client-side)
+
+| Tool | Link |
+| --- | --- |
+| GLB Card Maker | [/tools/glb-card/](https://mint-v3.vercel.app/tools/glb-card/) |
+| GLB → Code (code inspector) | [/tools/glb-to-code/](https://mint-v3.vercel.app/tools/glb-to-code/) |
+| GLB Brief (agent context generator) | [/tools/glb-brief/](https://mint-v3.vercel.app/tools/glb-brief/) |
+| GLB Diff (topology comparator) | [/tools/glb-diff/](https://mint-v3.vercel.app/tools/glb-diff/) |
+
 The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and the live dot.
 
 Static HTML + Tailwind v4 + vanilla JS. No framework, no runtime dependencies, no build step needed to serve it.
