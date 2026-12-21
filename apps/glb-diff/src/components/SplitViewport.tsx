@@ -79,14 +79,14 @@ function SlotCornerHeader({
                 setEditing(false)
               }
             }}
-            className="h-6 w-36 rounded-md border border-dim bg-control px-2 font-mono text-[12px] text-white outline-none sm:w-44"
+            className="h-6 w-24 rounded-md border border-dim bg-control px-2 font-mono text-[12px] text-white outline-none sm:w-36 md:w-44"
           />
         ) : (
           <button
             type="button"
             onClick={() => setEditing(true)}
             title="Click to rename label for PNG export"
-            className="group inline-flex h-6 max-w-[150px] cursor-text items-center gap-1.5 rounded-full px-2 font-mono text-[12px] text-light transition-colors hover:bg-control-hover hover:text-white sm:max-w-[210px]"
+            className="group inline-flex h-6 max-w-[96px] cursor-text items-center gap-1.5 rounded-full px-2 font-mono text-[12px] text-light transition-colors hover:bg-control-hover hover:text-white sm:max-w-[150px] md:max-w-[210px]"
           >
             <span className="truncate">{slot.label}</span>
             <Pencil
@@ -120,10 +120,12 @@ function SlotCornerHeader({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={slot.loading}
+          aria-label={`Upload .GLB for model ${slot.id}`}
           className="inline-flex h-6 cursor-pointer items-center gap-1.5 rounded-full border border-line-control bg-control px-2.5 text-[11px] font-semibold tracking-[-0.01em] text-white transition-colors hover:border-line-hover hover:bg-control-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50"
         >
           <Upload className="size-3" strokeWidth={1.7} />
-          <span>{slot.loading ? 'Loading...' : 'Upload .GLB'}</span>
+          {/* phones: icon only, so the A and B pills don't overlap */}
+          <span className="hidden sm:inline">{slot.loading ? 'Loading...' : 'Upload .GLB'}</span>
         </button>
 
         <input

@@ -16,6 +16,8 @@ interface MetricCellProps {
   valueB: string
   winner?: 'A' | 'B' | 'tie'
   delta?: string
+  /** Phones: full-width last row, so long values (dimensions) don't truncate. */
+  wide?: boolean
 }
 
 function MetricCell({
@@ -24,9 +26,10 @@ function MetricCell({
   valueB,
   winner = 'tie',
   delta,
+  wide = false,
 }: MetricCellProps) {
   return (
-    <div className="flex min-w-0 flex-col justify-between bg-ink px-3 py-2.5 transition-colors hover:bg-panel xl:px-3.5">
+    <div className={`flex min-w-0 flex-col justify-between bg-ink px-3 py-2.5 transition-colors hover:bg-panel xl:px-3.5 ${wide ? 'order-last col-span-2 md:order-none md:col-span-1' : ''}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
           {label}
@@ -185,6 +188,7 @@ export function MetricDiffBar({
             valueA={a ? formatDimensions(a.dimensionsMeters) : '—'}
             valueB={b ? formatDimensions(b.dimensionsMeters) : '—'}
             delta={dimsDiff}
+            wide
           />
           <MetricCell
             label="File Size"
