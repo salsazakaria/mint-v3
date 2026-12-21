@@ -2,14 +2,14 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /* --------------------------------------------------------------------------
    Mint site navbar for the tools in /tools/* (shared by glb-to-code,
-   glb-diff and glb-brief; keep the three copies identical).
+   glb-diff, glb-brief and glb-card; keep the four copies identical).
    Mirrors the main site's header: logo, Benchmark, Products (dropdown),
    Pricing, Guides, Docs, Create, Sign in. Links are root-relative, so they
    work on any host that serves the site with the tools under /tools/.
    Styles: the `sn-*` rules at the end of src/index.css.
    -------------------------------------------------------------------------- */
 
-type ToolId = 'glb-to-code' | 'glb-diff' | 'glb-brief';
+type ToolId = 'glb-to-code' | 'glb-diff' | 'glb-brief' | 'glb-card';
 
 const M_PATH =
   'M0 9.15757H3.05252V12.2101H0V9.15757ZM0 6.10502H3.05252V9.15757H0V6.10502ZM0 3.05252H3.05252V6.10502H0V3.05252ZM0 0H3.05252V3.05252H0V0ZM3.05252 0H6.10505V3.05252H3.05252V0ZM6.10505 3.05252H9.15754V6.10502H6.10505V3.05252ZM6.10505 6.10502H9.15754V9.15757H6.10505V6.10502ZM6.10505 9.15757H9.15754V12.2101H6.10505V9.15757ZM9.15754 0H12.2101V3.05252H9.15754V0ZM12.2101 3.05252H15.2626V6.10502H12.2101V3.05252ZM12.2101 6.10502H15.2626V9.15757H12.2101V6.10502ZM12.2101 9.15757H15.2626V12.2101H12.2101V9.15757Z';
@@ -53,7 +53,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
       { href: '/tools/glb-to-code/', title: 'GLB → Code', desc: 'Three.js & R3F exporter', icon: 'code', tool: 'glb-to-code' },
       { href: '/tools/glb-diff/', title: 'GLB Diff', desc: 'Side-by-side comparator', icon: 'diff', tool: 'glb-diff' },
       { href: '/tools/glb-brief/', title: 'GLB Brief', desc: 'Agent context generator', icon: 'brief', tool: 'glb-brief' },
-      { href: 'https://mint-glb-card.netlify.app/', title: 'GLB Card Maker', desc: 'Shareable model preview cards', icon: 'card' },
+      { href: '/tools/glb-card/', title: 'GLB Card Maker', desc: 'Shareable model preview cards', icon: 'card', tool: 'glb-card' },
     ],
   },
 ];

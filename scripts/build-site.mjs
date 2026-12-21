@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'dist');
-const TOOLS = process.env.SKIP_TOOLS ? [] : ['glb-to-code', 'glb-diff', 'glb-brief']; // SKIP_TOOLS=1: static site only
+const TOOLS = process.env.SKIP_TOOLS ? [] : ['glb-to-code', 'glb-diff', 'glb-brief', 'glb-card']; // SKIP_TOOLS=1: static site only
 const run = (cmd, cwd) => { console.log(`\n$ ${cmd}   (${cwd.replace(ROOT, '.') || '.'})`); execSync(cmd, { cwd, stdio: 'inherit' }); };
 
 rmSync(OUT, { recursive: true, force: true });
