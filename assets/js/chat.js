@@ -4,11 +4,15 @@
      data-state="empty"   intro + composer + starters, centred
      data-state="thread"  messages scroll, composer docked at the bottom
 
-     composer   textarea grows with the text (max ~38vh); Enter builds,
+     composer   textarea grows with the text (max ~38vh); Enter submits,
                 Shift+Enter adds a line; counter shows near the 8,000 limit.
-     1-click    [data-chat-build] starts a build with the chip's label;
+     credits    generation needs paid Credits (as on mint.gg/chat): while signed
+                out, submitting keeps the prompt and opens sign-in.
+                TODO: set SIGNED_IN from Mint auth (and check the Credit balance;
+                with none, send people to pricing.html#packs).
+     starters   [data-chat-start] fills the composer with the chip's idea;
                 the row hides once you type.
-     URL        ?prompt=… fills the composer, &build=1 starts the build
+     URL        ?prompt=… fills the composer, &build=1 submits it
                 (the landing page links here this way). The landing prompt is
                 also kept in sessionStorage('mint.prompt').
      build      each build appends a card from <template data-chat-build-tpl>
@@ -34,6 +38,8 @@
   const submitLabel = $('[data-chat-submit-label]');
   const newBtn = $('[data-chat-new]');
   const MAX = Number(input.maxLength) || 8000;
+  const SIGNED_IN = false;   // TODO: from Mint auth
+  const signin = (from) => document.dispatchEvent(new CustomEvent('mint:signin', { detail: { from } }));
 
   /* ---------- composer ---------- */
   const grow = () => {
@@ -54,14 +60,20 @@
     e.preventDefault();
     const text = input.value.trim();
     if (!text) { input.focus(); return; }
+    if (!SIGNED_IN) { try { sessionStorage.setItem('mint.prompt', text); } catch (e) {} signin(e.submitter || null); return; }   // keep the prompt for after sign-in
     input.value = '';
     sync();
     startBuild(text);
   });
 
   /* ---------- starters ---------- */
-  document.querySelectorAll('[data-chat-build]').forEach((b) =>
-    b.addEventListener('click', () => startBuild(b.dataset.chatBuild)));
+  document.querySelectorAll('[data-chat-start]').forEach((b) =>
+    b.addEventListener('click', () => {
+      input.value = b.dataset.chatStart;
+      sync();
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }));
 
   /* ---------- builds ---------- */
   // stand-in schedule (seconds at which each step starts), about five minutes in all
@@ -114,8 +126,8 @@
   if (!incoming) { try { incoming = sessionStorage.getItem('mint.prompt'); } catch (e) {} }
   try { sessionStorage.removeItem('mint.prompt'); } catch (e) {}
   if (incoming) {
-    if (params.get('build') === '1') startBuild(incoming.slice(0, MAX));
-    else { input.value = incoming.slice(0, MAX); }
+    input.value = incoming.slice(0, MAX);
+    if (params.get('build') === '1') requestAnimationFrame(() => form.requestSubmit());   // signed out: opens sign-in with the prompt kept
     history.replaceState(null, '', location.pathname);   // a reload doesn't build twice
   }
   sync();

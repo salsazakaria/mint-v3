@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=861174" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=861174" />
-  <script src="assets/js/dither.js?v=861174" defer></script>
-  <script src="assets/js/ring-field.js?v=861174" defer></script>
-  <script src="assets/js/main.js?v=861174" defer></script>
-  <script src="assets/js/chat.js?v=861174" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=861492" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=861492" />
+  <script src="assets/js/dither.js?v=861492" defer></script>
+  <script src="assets/js/ring-field.js?v=861492" defer></script>
+  <script src="assets/js/main.js?v=861492" defer></script>
+  <script src="assets/js/chat.js?v=861492" defer></script>
 </head>
 
 <!-- =========================================================================
@@ -51,11 +51,13 @@
           </svg>
         </a>
       <div class="flex items-center gap-2">
-        <!-- offers, as on mint.gg/chat -->
+        <!-- links and account, as on mint.gg/chat (synced 2026-12-21) -->
+        <a href="https://mint.gg/explore" class="nav-link hidden px-2 text-[15px] lg:inline">Explore</a>
+        <a href="pricing.html" class="nav-link hidden px-2 text-[15px] md:inline">Pricing</a>
         <a href="pricing.html#packs" class="btn btn-secondary hidden h-10 gap-1.5 px-4 md:inline-flex">Packs <span class="font-mono text-[13px] text-muted">$5+</span></a>
-        <a href="pricing.html" class="btn btn-secondary hidden h-10 gap-1.5 px-4 sm:inline-flex">Annual <span class="font-mono text-[13px] text-muted">−25%</span></a>
         <a href="chat.html" class="btn btn-secondary hidden h-10 px-4" data-chat-new>New build</a>
-        <button type="button" class="btn btn-primary h-10 px-4" data-signin aria-haspopup="dialog">Sign in</button>
+        <button type="button" class="btn btn-secondary hidden h-10 px-4 sm:inline-flex" data-signin aria-haspopup="dialog">Sign in</button>
+        <button type="button" class="btn btn-primary h-10 px-4" data-signin aria-haspopup="dialog">Sign up free</button>
       </div>
     </nav>
   </header>
@@ -73,7 +75,7 @@
       <div class="chat-inner mx-auto w-full max-w-[760px]">
         <div class="chat-intro" data-chat-intro>
           <h1 class="text-3xl font-normal leading-[1.15] text-white md:text-[42px]">Create a <span class="text-muted">3D model</span></h1>
-          <p class="mt-5 max-w-[620px] text-[15px] leading-6 text-muted">Describe the model and watch it build in your browser. A build usually takes about 5 minutes. Your first build is free, no account needed.</p>
+          <p class="mt-5 max-w-[640px] text-[15px] leading-6 text-muted"><span class="text-white">Generation requires paid Credits.</span> <a href="pricing.html#packs" class="text-white underline decoration-[#3a3a3a] underline-offset-4 hover:decoration-white">$5 Intro Credit Pack</a> = up to 5 Low 3D models · no subscription · Credits never expire. Buy Credits or subscribe to generate models. A Low quality build uses up to 2,000.</p>
         </div>
 
         <form class="composer mt-10" data-chat-form>
@@ -83,14 +85,20 @@
             class="block max-h-[38vh] min-h-[84px] w-full resize-none bg-transparent px-5 pt-4 text-[15px] leading-6 text-white placeholder:text-dim outline-none"></textarea>
           <div class="flex items-center justify-between gap-3 px-3 pb-3 pt-2">
             <!-- TODO: photo upload needs an account on mint.gg; until wired it opens sign-in -->
-            <button type="button" class="composer-tool" data-signin aria-haspopup="dialog" title="Sign in free (+5,000 Credits) to turn reference photos into 3D models">
+            <div class="flex items-center gap-2">
+            <button type="button" class="composer-tool" data-signin aria-haspopup="dialog" aria-label="Upload photo" title="Sign in to turn reference photos into 3D models">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.75" r="1.25"/><path d="M14 10.5l-3.5-3.5L4 13"/></svg>
-              <span>Upload photo</span>
+              <span class="hidden sm:inline">Upload photo</span>
             </button>
+            <a href="https://mint.gg/prompts" class="composer-tool" aria-label="Prompts" title="Browse the 3D prompt library">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4z"/></svg>
+              <span class="hidden sm:inline">Prompts</span>
+            </a>
+            </div>
             <div class="flex items-center gap-3">
               <span class="hidden font-mono text-[11px] text-dim sm:inline" data-chat-count aria-hidden="true"></span>
               <button type="submit" class="btn btn-primary h-10 px-4" data-chat-submit>
-                <span data-chat-submit-label>Build it free</span>
+                <span data-chat-submit-label>Sign in to continue</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
               </button>
             </div>
@@ -98,18 +106,18 @@
         </form>
 
         <div class="chat-starters" data-chat-starters>
-          <!-- start a build in one click (hidden once you type) -->
+          <!-- starting points: fill the composer with an idea (hidden once you type) -->
           <div class="mt-5 flex flex-wrap items-center gap-2" data-chat-oneclick>
-            <span class="mr-1 text-[13px] text-dim">Start a free build in 1 click:</span>
-            <button type="button" class="oneclick-chip" data-chat-build="Sports car" title="Start building a sports car immediately"><img src="https://mint.gg/free-3d-models/1960s-italian-sports-car.webp" alt="" loading="lazy" />Sports car</button>
-            <button type="button" class="oneclick-chip" data-chat-build="Dragon miniature" title="Start building a dragon miniature immediately"><img src="https://mint.gg/free-3d-models/blue-ice-dragon.webp" alt="" loading="lazy" />Dragon miniature</button>
-            <button type="button" class="oneclick-chip" data-chat-build="Cartoon robot" title="Start building a cartoon robot immediately"><img src="https://mint.gg/free-3d-models/cartoon-blue-robot.webp" alt="" loading="lazy" />Cartoon robot</button>
-            <button type="button" class="oneclick-chip" data-chat-build="Modern armchair" title="Start building a modern armchair immediately"><img src="https://mint.gg/free-3d-models/mid-century-modern-armchair.webp" alt="" loading="lazy" />Modern armchair</button>
-            <button type="button" class="oneclick-chip" data-chat-build="Medieval sword" title="Start building a medieval sword immediately"><img src="https://mint.gg/free-3d-models/medieval-longsword.webp" alt="" loading="lazy" />Medieval sword</button>
-            <button type="button" class="oneclick-chip" data-chat-build="Cozy cabin" title="Start building a cozy cabin immediately"><img src="https://mint.gg/free-3d-models/cabin-in-the-woods.webp" alt="" loading="lazy" />Cozy cabin</button>
+            <span class="mr-1 text-[13px] text-dim">Choose a starting point</span>
+            <button type="button" class="oneclick-chip" data-chat-start="Sports car" title="Start from a sports car"><img src="https://mint.gg/free-3d-models/1960s-italian-sports-car.webp" alt="" loading="lazy" />Sports car</button>
+            <button type="button" class="oneclick-chip" data-chat-start="Dragon miniature" title="Start from a dragon miniature"><img src="https://mint.gg/free-3d-models/blue-ice-dragon.webp" alt="" loading="lazy" />Dragon miniature</button>
+            <button type="button" class="oneclick-chip" data-chat-start="Cartoon robot" title="Start from a cartoon robot"><img src="https://mint.gg/free-3d-models/cartoon-blue-robot.webp" alt="" loading="lazy" />Cartoon robot</button>
+            <button type="button" class="oneclick-chip" data-chat-start="Modern armchair" title="Start from a modern armchair"><img src="https://mint.gg/free-3d-models/mid-century-modern-armchair.webp" alt="" loading="lazy" />Modern armchair</button>
+            <button type="button" class="oneclick-chip" data-chat-start="Medieval sword" title="Start from a medieval sword"><img src="https://mint.gg/free-3d-models/medieval-longsword.webp" alt="" loading="lazy" />Medieval sword</button>
+            <button type="button" class="oneclick-chip" data-chat-start="Cozy cabin" title="Start from a cozy cabin"><img src="https://mint.gg/free-3d-models/cabin-in-the-woods.webp" alt="" loading="lazy" />Cozy cabin</button>
           </div>
         </div>
-        <p class="chat-foot py-3 text-center text-[12px] text-dim">Enter to build · Shift + Enter for a new line</p>
+        <p class="chat-foot py-3 text-center text-[12px] text-dim">Enter to continue · Shift + Enter for a new line</p>
       </div>
     </div>
   </main>

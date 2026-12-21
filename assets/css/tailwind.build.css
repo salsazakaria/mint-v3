@@ -636,6 +636,9 @@
   .max-w-\[620px\] {
     max-width: 620px;
   }
+  .max-w-\[640px\] {
+    max-width: 640px;
+  }
   .max-w-\[680px\] {
     max-width: 680px;
   }
@@ -1432,6 +1435,9 @@
     .md\:hidden {
       display: none;
     }
+    .md\:inline {
+      display: inline;
+    }
     .md\:inline-flex {
       display: inline-flex;
     }
@@ -1571,6 +1577,9 @@
     }
     .lg\:hidden {
       display: none;
+    }
+    .lg\:inline {
+      display: inline;
     }
     .lg\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
