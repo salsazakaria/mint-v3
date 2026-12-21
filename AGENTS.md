@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-Read `README.md` first: it has the page map (section → markup hook → script), the design tokens and the launch TODOs.
+If you are integrating this site into the production mint.gg app, read `HANDOFF.md` first. Otherwise read `README.md` first: it has the page map (section → markup hook → script), the design tokens and the launch TODOs.
 
 **Design:** before any UI work, read `DESIGN.md` (the rules, written for agents) and `tokens.json` (every colour, type style, spacing step, radius, shadow and layout size, each with a usage note). The browsable Mint Design System, with live component previews, is https://claude.ai/artifact/VDNDG8tyKx9jebKKufy8co. Use only those tokens and the existing component classes; if you need something new, say so instead of inventing it. Keep `tokens.json` in step with `assets/css/tailwind.css` and `styles.css` when you change a value.
 
