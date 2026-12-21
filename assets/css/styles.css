@@ -684,3 +684,21 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .example-chip:hover { color: #fff; border-color: #3a3a3a; background: #181818; }
 .example-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 480px) { .example-row { flex-wrap: nowrap; overflow-x: auto; padding: 10px; scrollbar-width: none; } .example-row::-webkit-scrollbar { display: none; } }
+
+/* nav: Products dropdown (click to open; main.js initProducts) */
+.products-chev { transition: transform 200ms ease; }
+[data-products].is-open .products-chev, .products-m[open] .products-chev { transform: rotate(180deg); }
+[data-products].is-open [data-products-trigger] { color: #fff; }
+.products-menu { position: absolute; left: 50%; top: calc(100% + 18px); width: 460px; padding: 8px; border: 1px solid #262626; border-radius: 16px; background: #0f0f0f; box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8); opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 200ms; }
+[data-products].is-open .products-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.products-hero { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; transition: background-color 150ms ease; }
+.products-hero:hover { background: #181818; }
+.products-arrow { color: #858585; transition: transform 150ms ease, color 150ms ease; }
+.products-hero:hover .products-arrow { color: #fff; transform: translateX(2px); }
+.products-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 12px 12px 6px; border-top: 1px solid #212121; }
+.products-label { margin-bottom: 6px; color: #5c5c5c; font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.products-link { display: block; padding: 5px 0; color: #a3a3a3; font-size: 14px; transition: color 150ms ease; }
+.products-link:hover { color: #fff; }
+.products-hero:focus-visible, .products-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+.products-m summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { .products-menu, [data-products].is-open .products-menu { transition: none; } }

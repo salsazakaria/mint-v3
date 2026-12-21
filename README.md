@@ -57,7 +57,7 @@ Every script finds its elements through `data-*` attributes and does nothing if 
 | # | Section | Markup hook | Script |
 |---|---|---|---|
 | 1 | "Add Mint to [your agent]" bar | `[data-agentbar]` | `initAgentBar`, `initAgentSetup` (main.js) |
-| 2 | Header + phone drawer | `[data-nav]`, `#mobile-menu` | `initNav` |
+| 2 | Header + phone drawer (Products dropdown: Mint 3D Agent, Library, Free Tools) | `[data-nav]`, `[data-products]`, `#mobile-menu` | `initNav`, `initProducts` |
 | 3 | Hero: headline, prompt field with 1-click chips, three films, "Ship 3D" aside with the two CTAs, cursor glow | `[data-prompt]`, `[data-hero-videos]`, `[data-glow-zone]` | `initPrompt`, `initHeroVideos`, `heroIntro`, glow-field.js |
 | 4 | "Connect to your [agent]" (scroll-driven, ring field) | `[data-agents-scroll]` | `initAgentSlot`, ring-field.js |
 | 5 | Feature cards rail (Models, Packs, Worlds, Materials, Media) | `#features`, `[data-rail]` | `initRails`, dot-icons.js |

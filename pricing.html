@@ -20,16 +20,16 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=863894" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=863894" />
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=866153" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=866153" />
   <script>
     // pick the view before first paint, so #packs doesn't flash the plans
     if (location.hash === '#packs') document.documentElement.dataset.pricingView = 'packs';
   </script>
-  <script src="assets/js/ring-field.js?v=863894" defer></script>
-  <script src="assets/js/pixel-field.js?v=863894" defer></script>
-  <script src="assets/js/main.js?v=863894" defer></script>
-  <script src="assets/js/pricing.js?v=863894" defer></script>
+  <script src="assets/js/ring-field.js?v=866153" defer></script>
+  <script src="assets/js/pixel-field.js?v=866153" defer></script>
+  <script src="assets/js/main.js?v=866153" defer></script>
+  <script src="assets/js/pricing.js?v=866153" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -107,7 +107,36 @@
       <!-- links are centred on the viewport, independent of logo / button widths -->
       <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-base md:flex">
         <li><a class="nav-link" href="index.html#benchmark">Benchmark</a></li>
-        <li><a class="nav-link" href="index.html#free">Library</a></li>
+        <li class="relative" data-products>
+          <button type="button" class="nav-link inline-flex items-center gap-1" data-products-trigger aria-expanded="false" aria-controls="products-menu">Products<svg viewBox="0 0 16 16" class="products-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          <!-- Products dropdown: the core product, then Library and Free Tools -->
+          <div id="products-menu" class="products-menu" data-products-menu inert>
+            <a href="chat.html" class="products-hero">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-line bg-raised text-white"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1.5 13.6 4.75v6.5L8 14.5 2.4 11.25v-6.5z"/><path d="M2.4 4.75 8 8l5.6-3.25M8 8v6.5"/></svg></span>
+              <span class="min-w-0">
+                <span class="flex items-center gap-1.5 text-[15px] text-white">Mint 3D Agent<svg viewBox="0 0 16 16" class="products-arrow size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                <span class="mt-0.5 block text-[13px] text-muted">Text &amp; image to production-ready 3D</span>
+              </span>
+            </a>
+            <div class="products-cols">
+              <div>
+                <p class="products-label">Library</p>
+                <ul>
+                  <li><a href="https://mint.gg/free-3d-models" class="products-link">Free 3D Models</a></li>
+                  <li><a href="https://mint.gg/explore" class="products-link">Explore Featured 3D</a></li>
+                  <li><a href="https://mint.gg/prompts" class="products-link">Prompt Library</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="products-label">Free Tools</p>
+                <ul>
+                  <li><a href="https://mint-glb-to-code.netlify.app/" class="products-link">GLB-to-Code Inspector</a></li>
+                  <li><a href="https://mint-glb-comparator.netlify.app/" class="products-link">GLB Diff</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
         <li><a class="nav-link text-white" href="pricing.html" aria-current="page">Pricing</a></li>
         <li><a class="nav-link" href="https://mint.gg/guides">Guides</a></li>
         <li><a class="nav-link" href="https://docs.mint.gg">Docs</a></li>
@@ -150,7 +179,25 @@
     <nav class="flex flex-1 flex-col px-6 pt-2 pb-8" aria-label="Mobile">
       <ul class="flex flex-col gap-2 text-base">
         <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="index.html#benchmark">Benchmark</a></li>
-        <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="index.html#free">Library</a></li>
+        <li class="menu-item">
+          <details class="products-m">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-1 text-muted transition-colors hover:text-white">Products<svg viewBox="0 0 16 16" class="products-chev size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="mt-2 mb-2 flex flex-col gap-4 border-l border-line pl-4">
+              <a href="chat.html" class="block text-white">Mint 3D Agent<span class="mt-0.5 block text-[13px] text-muted">Text &amp; image to production-ready 3D</span></a>
+              <div>
+                <p class="products-label">Library</p>
+                <a href="https://mint.gg/free-3d-models" class="products-link">Free 3D Models</a>
+                <a href="https://mint.gg/explore" class="products-link">Explore Featured 3D</a>
+                <a href="https://mint.gg/prompts" class="products-link">Prompt Library</a>
+              </div>
+              <div>
+                <p class="products-label">Free Tools</p>
+                <a href="https://mint-glb-to-code.netlify.app/" class="products-link">GLB-to-Code Inspector</a>
+                <a href="https://mint-glb-comparator.netlify.app/" class="products-link">GLB Diff</a>
+              </div>
+            </div>
+          </details>
+        </li>
         <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="pricing.html" aria-current="page"><span class="text-white">Pricing</span></a></li>
         <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://mint.gg/guides">Guides</a></li>
         <li class="menu-item"><a class="block py-1 text-muted transition-colors hover:text-white" href="https://docs.mint.gg">Docs</a></li>

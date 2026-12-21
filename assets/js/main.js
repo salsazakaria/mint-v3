@@ -5,6 +5,7 @@
 
      initReveal       scroll reveals ([data-reveal], data-reveal-delay)
      initNav          phone drawer ([data-menu-btn]) + header border on scroll
+     initProducts     navbar Products dropdown ([data-products]): click toggles; outside click / Escape closes
      initRails        arrows for the horizontal feature-card rail ([data-rail])
      initTerminal     agent terminal playback in the bento ([data-terminal])
      initCounters     count-up numbers ([data-count])
@@ -329,6 +330,26 @@
     video.addEventListener('timeupdate', sync);
     video.addEventListener('seeked', sync);
     sync();
+  }
+
+  /* ---------- navbar Products dropdown ----------
+     Click toggles; outside click or Escape closes and returns focus to the trigger. */
+  function initProducts() {
+    const root = document.querySelector('[data-products]');
+    if (!root) return;
+    const trigger = root.querySelector('[data-products-trigger]');
+    const menu = root.querySelector('[data-products-menu]');
+    const isOpen = () => root.classList.contains('is-open');
+    const set = (open) => {
+      root.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
+    };
+    trigger.addEventListener('click', (e) => { e.stopPropagation(); set(!isOpen()); });
+    document.addEventListener('click', (e) => { if (isOpen() && !root.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { set(false); trigger.focus(); }
+    });
   }
 
   /* ---------- footer language menu ----------
@@ -657,6 +678,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initNav();
+    initProducts();
     initRails();
     initTerminal();
     initCounters();
