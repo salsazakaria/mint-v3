@@ -680,7 +680,7 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 
 /* chat: example chips pinned at the bottom of the prompt library (as on mint.gg/chat) */
 .example-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border-top: 1px solid #212121; }
-.example-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #262626; border-radius: 8px; color: #a3a3a3; font-size: 14px; white-space: nowrap; transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease; }
+.example-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border: 1px solid #262626; border-radius: 9999px; color: #a3a3a3; font-size: 14px; white-space: nowrap; transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease; }
 .example-chip:hover { color: #fff; border-color: #3a3a3a; background: #181818; }
 .example-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 480px) { .example-row { flex-wrap: nowrap; overflow-x: auto; padding: 10px; scrollbar-width: none; } .example-row::-webkit-scrollbar { display: none; } }
