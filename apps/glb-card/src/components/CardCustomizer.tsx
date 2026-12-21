@@ -62,21 +62,21 @@ export function CardCustomizer({
                   type="button"
                   onClick={() => onSelectRarity(id)}
                   aria-pressed={active}
-                  className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 rounded-lg border px-2 py-2 text-left transition-colors cursor-pointer xl:gap-2 xl:px-2.5 ${
                     active
                       ? 'border-white bg-raised text-white'
                       : 'border-line-control bg-field text-muted hover:border-line-hover hover:text-white'
                   }`}
                 >
                   <span
-                    className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/25"
+                    className="h-3 w-3 shrink-0 rounded-full border border-white/25 xl:h-3.5 xl:w-3.5"
                     style={{
                       background: preset.isLenticular
                         ? 'repeating-linear-gradient(90deg, #38bdf8 0px, #a78bfa 2px, #f472b6 4px, #facc15 6px)'
                         : `linear-gradient(135deg, ${preset.borderStops[0]}, ${preset.borderStops[1]}, ${preset.borderStops[3]})`,
                     }}
                   />
-                  <span className="min-w-0 flex-1 truncate text-[11px] font-medium">
+                  <span className="min-w-0 flex-1 truncate text-[11px] font-medium tracking-[-0.02em]">
                     {preset.shortLabel}
                   </span>
                 </button>
@@ -106,7 +106,7 @@ export function CardCustomizer({
                   onClick={() => onSelectBackdrop(id)}
                   aria-pressed={active}
                   title={preset.name}
-                  className={`group flex flex-col items-center gap-1.5 rounded-lg border p-1.5 transition-colors cursor-pointer ${
+                  className={`group flex flex-col items-center gap-1.5 rounded-lg border p-1 transition-colors cursor-pointer xl:p-1.5 ${
                     active
                       ? 'border-white bg-raised text-white'
                       : 'border-line-control bg-field text-muted hover:border-line-hover hover:text-white'
@@ -116,7 +116,7 @@ export function CardCustomizer({
                     className="h-7 w-full rounded-md border border-white/10"
                     style={{ background: preset.previewCss }}
                   />
-                  <span className="w-full truncate text-center text-[10px]">
+                  <span className="w-full truncate text-center text-[10px] tracking-[-0.03em]">
                     {preset.name.split(' ')[0]}
                   </span>
                 </button>

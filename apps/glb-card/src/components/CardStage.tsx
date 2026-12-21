@@ -670,8 +670,8 @@ export const CardStage = forwardRef<CardStageHandle, CardStageProps>(function Ca
         <span className="absolute -bottom-1.5 -right-1.5 font-mono text-[10px] text-dim">+</span>
       </div>
 
-      {/* Subtle mode status indicator top-left of stage */}
-      <div className="pointer-events-none absolute top-9 left-10 z-10 flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] uppercase text-muted">
+      {/* Subtle mode status indicator top-left of stage (lg+ only: on narrower stages the card reaches the top and covers it) */}
+      <div className="pointer-events-none absolute top-9 left-10 z-10 hidden items-center gap-2 font-mono text-[11px] tracking-[0.08em] uppercase text-muted lg:flex">
         <span>{stageSettings.orbitMode ? 'MODEL ORBIT · DRAG TO SPIN' : 'CARD TILT · MOVE POINTER'}</span>
         <span className="text-dim">·</span>
         <span className="text-dim">5:7 RATIO</span>
