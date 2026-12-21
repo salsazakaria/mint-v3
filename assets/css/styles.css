@@ -711,7 +711,8 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .pm-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-top: 1px solid #212121; background: #0a0a0a; font-size: 13px; }
 .pm-open { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; color: #fff; font-weight: 500; }
 .pm-open:hover svg { transform: translateX(2px); }
-@media (prefers-reduced-motion: reduce) { .products-menu, [data-products].is-open .products-menu { transition: none; } 
+@media (prefers-reduced-motion: reduce) { .products-menu, [data-products].is-open .products-menu { transition: none; } }
+.pm-item:focus-visible, .pm-open:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* hero prompt: "Image to 3D" label over the + button on hover / keyboard focus */
 .prompt-plus-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); padding: 6px 10px; border: 1px solid #262626; border-radius: 8px; background: #141414; color: #fff; font-size: 13px; line-height: 1; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 4px); transition: opacity 150ms ease, transform 150ms ease; }
 .prompt-plus:hover .prompt-plus-tip, .prompt-plus:focus-visible .prompt-plus-tip { opacity: 1; transform: translate(-50%, 0); }
