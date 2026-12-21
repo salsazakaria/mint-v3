@@ -106,6 +106,15 @@
     input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lib.hidden) setLib(false); });
   }
 
+  /* example row: [data-prompt-example] fills a full example prompt */
+  document.querySelectorAll('[data-prompt-example]').forEach((b) => b.addEventListener('click', () => {
+    input.value = b.dataset.promptExample;
+    sync();
+    if (lib && !lib.hidden) libToggle.click();
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }));
+
   /* ---------- builds ---------- */
   // stand-in schedule (seconds at which each step starts), about five minutes in all
   const STEPS_AT = [0, 8, 50, 190, 260];
