@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Upload, LampDesk, FileBox, HelpCircle } from 'lucide-react';
 import type { ParsedScene } from '../types/scene';
+import { MintHome } from './MintHome';
 
 interface TopHeaderProps {
   parsedScene: ParsedScene | null;
@@ -35,8 +36,9 @@ export function TopHeader({
 
   return (
     <header className="h-12 shrink-0 w-full bg-panel border-b border-line px-3.5 flex items-center justify-between gap-3 z-20">
-      {/* Left: tool title (the Mint logo lives in SiteNav above) */}
+      {/* Left: tool title (Mint logo links home) */}
       <div className="flex items-center gap-3 min-w-0">
+        <MintHome />
         <h1 className="text-[14px] text-white tracking-[-0.02em] font-normal whitespace-nowrap">
           GLB → Code
         </h1>

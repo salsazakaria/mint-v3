@@ -22,11 +22,11 @@ The four free GLB tools live in this repo and are served under `/tools/`:
 | `/tools/glb-brief/` | `apps/glb-brief` | salsazakaria/mint-glb-brief |
 | `/tools/glb-card/` | `apps/glb-card` | salsazakaria/mint-glb-card |
 
-They are Vite + React + three.js apps, 100% client-side. Each keeps its own `package.json`, README and tests; the changes made here are: `base: '/tools/<slug>/'` in `vite.config.ts`, the site navbar on top (`src/components/SiteNav.tsx` + the `sn-*` rules at the end of `src/index.css`, identical in all four), the Mint logo removed from each tool's own header (the navbar carries it), and base-aware asset paths (the Draco decoder in glb-to-code).
+They are Vite + React + three.js apps, 100% client-side. Each keeps its own `package.json`, README and tests; the changes made here are: `base: '/tools/<slug>/'` in `vite.config.ts`, the Mint logo at the top left of each tool's header linking to the home page (`src/components/MintHome.tsx` + the `mint-home*` rules at the end of `src/index.css`, identical in all four; the tools are client-side and need no sign-in, so there is no site navbar), and base-aware asset paths (the Draco decoder in glb-to-code).
 
 **Build:** `npm run build` (scripts/build-site.mjs) installs and builds each tool, then copies the static site and the tools into `dist/`. Netlify (`netlify.toml`) and Vercel (`vercel.json`) both run it and publish `dist/`. `SKIP_TOOLS=1 npm run build` copies the static site only. Work on one tool with `cd apps/<slug> && npm install && npm run dev`.
 
-The tool links in the Products menu point at `tools/<slug>/`. The tools' "Sign in" goes to `/index.html#signin`, which opens the sign-in dialog.
+The tool links in the Products menu point at `tools/<slug>/`.
 
 ## Run it
 

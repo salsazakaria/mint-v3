@@ -3,7 +3,6 @@ import { CardCustomizer } from './components/CardCustomizer';
 import { CardStage, type CardStageHandle } from './components/CardStage';
 import { ToastStack } from './components/ToastStack';
 import { TopHeader } from './components/TopHeader';
-import { SiteNav } from './components/SiteNav';
 import { WelcomeModal } from './components/WelcomeModal';
 import type {
   BackdropId,
@@ -339,7 +338,6 @@ export default function App() {
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-ink text-white">
-      <SiteNav current="glb-card" />
       <TopHeader
         filename={activeFilename}
         isDemo={isDemoModel}

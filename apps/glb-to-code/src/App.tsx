@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { AlertCircle, X } from 'lucide-react';
 import { TopHeader } from './components/TopHeader';
-import { SiteNav } from './components/SiteNav';
 import { HierarchyPanel } from './components/HierarchyPanel';
 import { Viewport3D } from './components/Viewport3D';
 import { CodePanel } from './components/CodePanel';
@@ -100,7 +99,6 @@ export function App() {
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-ink text-muted">
       {/* Compact Top Header (h-12) */}
-      <SiteNav current="glb-to-code" />
       <TopHeader
         parsedScene={parsedScene}
         onUploadFile={handleUploadFile}

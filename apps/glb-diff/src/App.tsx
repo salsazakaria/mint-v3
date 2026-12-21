@@ -3,7 +3,6 @@ import { MetricDiffBar } from './components/MetricDiffBar'
 import { SplitViewport } from './components/SplitViewport'
 import { ToastStack } from './components/Toast'
 import { TopHeader } from './components/TopHeader'
-import { SiteNav } from './components/SiteNav';
 import { WelcomeModal } from './components/WelcomeModal'
 import { SplitViewportEngine } from './engine/SplitViewportEngine'
 import type {
@@ -276,7 +275,6 @@ export function App() {
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-ink text-white">
-      <SiteNav current="glb-diff" />
       <TopHeader
         shadingMode={shadingMode}
         onShadingModeChange={setShadingMode}

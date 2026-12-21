@@ -9,6 +9,7 @@ import {
   Loader2,
   Upload,
 } from 'lucide-react';
+import { MintHome } from './MintHome';
 
 interface TopHeaderProps {
   filename: string;
@@ -49,8 +50,9 @@ export function TopHeader({
 
   return (
     <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-line bg-ink px-4">
-      {/* Left: tool title (the Mint logo lives in SiteNav above) */}
+      {/* Left: tool title (Mint logo links home) */}
       <div className="flex min-w-0 items-center gap-2.5">
+        <MintHome />
         <h1 className="text-[15px] font-normal tracking-[-0.04em] text-white whitespace-nowrap">
           GLB Card
         </h1>

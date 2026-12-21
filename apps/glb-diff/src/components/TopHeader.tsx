@@ -1,5 +1,6 @@
 import { Download, Grid3x3, HelpCircle, RotateCcw } from 'lucide-react'
 import type { ShadingMode } from '../types/comparator'
+import { MintHome } from './MintHome';
 
 interface TopHeaderProps {
   shadingMode: ShadingMode
@@ -32,6 +33,7 @@ export function TopHeader({
     <header className="relative z-30 flex h-12 shrink-0 items-center justify-between border-b border-line bg-ink px-3 md:px-5">
       {/* Left: Mint mark + GLB Diff title + 100% Client-Side pill */}
       <div className="flex min-w-0 items-center gap-2.5">
+        <MintHome />
         <h1 className="truncate text-[14px] font-normal tracking-[-0.02em] text-white">
           GLB Diff
         </h1>

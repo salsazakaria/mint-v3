@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { SceneReport } from '../types/brief';
 import { formatBytes } from '../utils/threeHelpers';
+import { MintHome } from './MintHome';
 
 interface TopHeaderProps {
   report: SceneReport | null;
@@ -49,6 +50,7 @@ export function TopHeader({
       {/* Left: Official Mint 28px red tile + pixel mark + pixel wordmark + GLB → Brief */}
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="flex items-center gap-2 min-w-0">
+          <MintHome />
           <h1 className="text-[14.5px] font-normal tracking-[-0.02em] text-white whitespace-nowrap">
             GLB <span className="text-muted">→</span> Brief
           </h1>

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type * as THREE from 'three';
 import { TopHeader } from './components/TopHeader';
-import { SiteNav } from './components/SiteNav';
 import { Viewport3D } from './components/Viewport3D';
 import { DiagnosticsStrip } from './components/DiagnosticsStrip';
 import { BriefComposer } from './components/BriefComposer';
@@ -181,7 +180,6 @@ export function App() {
 
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-ink text-muted">
-      <SiteNav current="glb-brief" />
       <TopHeader
         report={activeReport}
         approxTokens={brief.approxTokens}
