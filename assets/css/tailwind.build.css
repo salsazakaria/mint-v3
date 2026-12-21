@@ -1585,9 +1585,6 @@
     .lg\:my-auto {
       margin-block: auto;
     }
-    .lg\:mt-8 {
-      margin-top: calc(var(--spacing) * 8);
-    }
     .lg\:mt-20 {
       margin-top: calc(var(--spacing) * 20);
     }
@@ -1623,6 +1620,9 @@
     }
   }
   @media (width >= 80rem) {
+    .xl\:inline-flex {
+      display: inline-flex;
+    }
     .xl\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
