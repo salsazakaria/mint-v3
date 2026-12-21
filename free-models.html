@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=879877" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=879877" />
-  <script src="assets/js/dither.js?v=0" defer></script>
-  <script src="assets/js/ring-field.js?v=879877" defer></script>
-  <script src="assets/js/pixel-field.js?v=879877" defer></script>
-  <script src="assets/js/main.js?v=879877" defer></script>
-  <script src="assets/js/library.js?v=879877" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=883452" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=883452" />
+  <script src="assets/js/dither.js?v=883452" defer></script>
+  <script src="assets/js/ring-field.js?v=883452" defer></script>
+  <script src="assets/js/pixel-field.js?v=883452" defer></script>
+  <script src="assets/js/main.js?v=883452" defer></script>
+  <script src="assets/js/library.js?v=883452" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -568,7 +568,7 @@
     <div class="mx-auto max-w-[1376px] px-6 pt-20 md:px-12 md:pt-24">
       <div class="grid gap-14 lg:grid-cols-12">
         <!-- brand, agents, language -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-5">
           <a href="index.html" class="flex items-center gap-3 text-white" aria-label="Mint home">
             <span class="grid size-9 place-items-center rounded-[9px] bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[14px] w-auto" style="filter:brightness(0) invert(1)" /></span>
             <!-- pixel wordmark (same as the header) -->
@@ -635,15 +635,32 @@
         </div>
 
         <!-- link columns -->
-        <nav class="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6" aria-label="Footer">
+        <nav class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:col-span-7 lg:grid-cols-2 xl:grid-cols-4" aria-label="Footer">
+        <!-- same groups as the Products menu, plus resources and company -->
         <div>
           <p class="text-base text-muted">Product</p>
           <ul class="mt-5 space-y-3 text-base text-white">
-            <li><a href="chat.html" class="transition-opacity hover:opacity-60">Create a model</a></li>
-            <li><a href="free-models.html" class="transition-opacity hover:opacity-60">Free 3D models</a></li>
-            <li><a href="https://mint.gg/benchmark" class="transition-opacity hover:opacity-60">Benchmark</a></li>
+            <li><a href="chat.html" class="transition-opacity hover:opacity-60">Mint 3D Agent</a></li>
+            <li><a href="index.html#connect-agent" class="transition-opacity hover:opacity-60">Mint MCP Server</a></li>
             <li><a href="pricing.html" class="transition-opacity hover:opacity-60">Pricing</a></li>
-            <li><a href="index.html#faq" class="transition-opacity hover:opacity-60">FAQ</a></li>
+            <li><a href="https://mint.gg/benchmark" class="transition-opacity hover:opacity-60">Benchmark</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-base text-muted">Library</p>
+          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="free-models.html" class="transition-opacity hover:opacity-60">Free 3D Models</a></li>
+            <li><a href="explore.html" class="transition-opacity hover:opacity-60">Explore</a></li>
+            <li><a href="prompts.html" class="transition-opacity hover:opacity-60">Prompt Library</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-base text-muted">Free Tools</p>
+          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="tools/glb-to-code/" class="transition-opacity hover:opacity-60">GLB → Code</a></li>
+            <li><a href="tools/glb-diff/" class="transition-opacity hover:opacity-60">GLB Diff</a></li>
+            <li><a href="tools/glb-brief/" class="transition-opacity hover:opacity-60">GLB Brief</a></li>
+            <li><a href="tools/glb-card/" class="transition-opacity hover:opacity-60">GLB Card Maker</a></li>
           </ul>
         </div>
         <div>
@@ -651,19 +668,12 @@
           <ul class="mt-5 space-y-3 text-base text-white">
             <li><a href="https://mint.gg/guides" class="transition-opacity hover:opacity-60">Guides</a></li>
             <li><a href="https://docs.mint.gg" class="transition-opacity hover:opacity-60">Docs</a></li>
-            <li><a href="#" class="transition-opacity hover:opacity-60">Tools</a></li>
-            <li><a href="explore.html" class="transition-opacity hover:opacity-60">Explore</a></li>
-            <li><a href="prompts.html" class="transition-opacity hover:opacity-60">Prompt Library</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="text-base text-muted">Company</p>
-          <ul class="mt-5 space-y-3 text-base text-white">
+            <li><a href="index.html#faq" class="transition-opacity hover:opacity-60">FAQ</a></li>
             <li><a href="brandkit.html" class="transition-opacity hover:opacity-60">Brandkit</a></li>
             <li><a href="#" class="transition-opacity hover:opacity-60">X</a></li>
           </ul>
         </div>
-        </nav>
+      </nav>
       </div>
 
       <div class="mt-20 flex flex-wrap items-center justify-between gap-4 pb-10 text-[15px]">
