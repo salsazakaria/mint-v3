@@ -20,16 +20,16 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=872949" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=872949" />
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=876688" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=876688" />
   <script>
     // pick the view before first paint, so #packs doesn't flash the plans
     if (location.hash === '#packs') document.documentElement.dataset.pricingView = 'packs';
   </script>
-  <script src="assets/js/ring-field.js?v=872949" defer></script>
-  <script src="assets/js/pixel-field.js?v=872949" defer></script>
-  <script src="assets/js/main.js?v=872949" defer></script>
-  <script src="assets/js/pricing.js?v=872949" defer></script>
+  <script src="assets/js/ring-field.js?v=876688" defer></script>
+  <script src="assets/js/pixel-field.js?v=876688" defer></script>
+  <script src="assets/js/main.js?v=876688" defer></script>
+  <script src="assets/js/pricing.js?v=876688" defer></script>
 </head>
 
 <body class="bg-ink font-sans text-[15px] leading-6 text-muted antialiased">
@@ -107,34 +107,41 @@
       <!-- links are centred on the viewport, independent of logo / button widths -->
       <ul class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 text-base md:flex">
         <li><a class="nav-link" href="index.html#benchmark">Benchmark</a></li>
-        <li class="relative" data-products>
+        <li data-products>
           <button type="button" class="nav-link inline-flex items-center gap-1" data-products-trigger aria-expanded="false" aria-controls="products-menu">Products<svg viewBox="0 0 16 16" class="products-chev size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-          <!-- Products dropdown: the core product, then Library and Free Tools -->
+          <!-- Products dropdown: core product card, then Library and Free Tools lists, then a pricing bar. Anchored to the centred nav list, so it centres on the page. -->
           <div id="products-menu" class="products-menu" data-products-menu inert>
-            <a href="chat.html" class="products-hero">
-              <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[13px] w-auto" style="filter:brightness(0) invert(1)" /></span>
-              <span class="min-w-0">
-                <span class="flex items-center gap-1.5 text-[15px] text-white">Mint 3D Agent<svg viewBox="0 0 16 16" class="products-arrow size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-                <span class="mt-0.5 block text-[13px] text-muted">Text &amp; image to production-ready 3D</span>
-              </span>
-            </a>
-            <div class="products-cols">
+            <div class="pm-grid">
+              <!-- core product card -->
+              <a href="chat.html" class="pm-card">
+                <span class="pm-card-media"><img src="assets/video/hero-01-poster.jpg" alt="" loading="lazy" /><span class="pm-badge">3D Agent</span></span>
+                <span class="block p-4">
+                  <span class="flex items-center gap-2.5"><span class="grid size-7 shrink-0 place-items-center rounded-md bg-mint"><img src="assets/img/logo-m.svg" alt="" class="h-[10px] w-auto" style="filter:brightness(0) invert(1)" /></span><span class="text-[18px] tracking-[-0.04em] text-white">Mint 3D Agent</span></span>
+                  <span class="mt-2 block text-[13px] text-muted">Text &amp; image to production-ready 3D.</span>
+                  <span class="pm-input"><svg viewBox="0 0 16 16" class="size-3.5 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9"/></svg><span class="truncate">A green café racer motorcycle</span><span class="pm-caret" aria-hidden="true"></span></span>
+                  <span class="pm-try">Try it <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                </span>
+              </a>
               <div>
                 <p class="products-label">Library</p>
-                <ul>
-                  <li><a href="free-models.html" class="products-link">Free 3D Models</a></li>
-                  <li><a href="explore.html" class="products-link">Explore Featured 3D</a></li>
-                  <li><a href="prompts.html" class="products-link">Prompt Library</a></li>
+                <ul class="pm-list">
+                  <li><a href="free-models.html" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75 13.5 4.9v6.2L8 14.25 2.5 11.1V4.9z"/><path d="M2.5 4.9 8 8l5.5-3.1M8 8v6.25"/></svg></span><span class="min-w-0"><span class="pm-title">Free 3D Models</span><span class="pm-desc">9,251 CC0 downloads, no sign-up</span></span></a></li>
+                  <li><a href="explore.html" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="m10.6 5.4-1.5 3.7-3.7 1.5 1.5-3.7z"/></svg></span><span class="min-w-0"><span class="pm-title">Explore Featured 3D</span><span class="pm-desc">Made with Mint, measured GLBs</span></span></a></li>
+                  <li><a href="prompts.html" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4z"/></svg></span><span class="min-w-0"><span class="pm-title">Prompt Library</span><span class="pm-desc">1,200 free prompts, 200 topics</span></span></a></li>
                 </ul>
               </div>
               <div>
                 <p class="products-label">Free Tools</p>
-                <ul>
-                  <li><a href="https://mint-glb-to-code.netlify.app/" class="products-link">GLB → Code<span class="block text-[12px] text-dim">Three.js &amp; R3F exporter</span></a></li>
-                  <li><a href="https://mint-glb-comparator.netlify.app/" class="products-link">GLB Diff<span class="block text-[12px] text-dim">Side-by-side comparator</span></a></li>
-                  <li><a href="https://mint-glb-brief.netlify.app/" class="products-link">GLB Brief<span class="block text-[12px] text-dim">Agent context generator</span></a></li>
+                <ul class="pm-list">
+                  <li><a href="https://mint-glb-to-code.netlify.app/" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3l-2 10"/></svg></span><span class="min-w-0"><span class="pm-title">GLB → Code</span><span class="pm-desc">Three.js &amp; R3F exporter</span></span></a></li>
+                  <li><a href="https://mint-glb-comparator.netlify.app/" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3" width="5.5" height="10" rx="1"/><rect x="8.75" y="3" width="5.5" height="10" rx="1"/></svg></span><span class="min-w-0"><span class="pm-title">GLB Diff</span><span class="pm-desc">Side-by-side comparator</span></span></a></li>
+                  <li><a href="https://mint-glb-brief.netlify.app/" class="pm-item"><span class="pm-ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.5L12.5 4.75v9.5H4z"/><path d="M9.25 1.75v3.25h3.25M6 8h4.5M6 10.5h3"/></svg></span><span class="min-w-0"><span class="pm-title">GLB Brief</span><span class="pm-desc">Agent context generator</span></span></a></li>
                 </ul>
               </div>
+            </div>
+            <div class="pm-foot">
+              <span class="flex min-w-0 items-center gap-2 text-muted"><svg viewBox="0 0 16 16" class="size-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 1.75H14v5.5L7.25 14 2 8.75z"/><circle cx="11" cy="4.75" r=".9"/></svg><span class="truncate">Credit Packs from $5. Credits never expire.</span><a href="pricing.html" class="shrink-0 text-white hover:underline">See pricing</a></span>
+              <a href="chat.html" class="pm-open">Create a model <svg viewBox="0 0 16 16" class="size-3.5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
           </div>
         </li>
