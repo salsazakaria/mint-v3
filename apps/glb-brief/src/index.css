@@ -274,6 +274,13 @@
   -moz-appearance: none;
   background-image: none;
 }
+/* Chrome can still draw its own picker arrow next to our Lucide chevron: keep only ours */
+.mint-select::picker-icon {
+  display: none;
+}
+.mint-select::-ms-expand {
+  display: none;
+}
 
 /* Crisp dark scrollbars */
 .thin-scroll {
