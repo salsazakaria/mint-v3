@@ -16,12 +16,12 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
-  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=861492" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=861492" />
-  <script src="assets/js/dither.js?v=861492" defer></script>
-  <script src="assets/js/ring-field.js?v=861492" defer></script>
-  <script src="assets/js/main.js?v=861492" defer></script>
-  <script src="assets/js/chat.js?v=861492" defer></script>
+  <link rel="stylesheet" href="assets/css/tailwind.build.css?v=862369" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=862369" />
+  <script src="assets/js/dither.js?v=862369" defer></script>
+  <script src="assets/js/ring-field.js?v=862369" defer></script>
+  <script src="assets/js/main.js?v=862369" defer></script>
+  <script src="assets/js/chat.js?v=862369" defer></script>
 </head>
 
 <!-- =========================================================================
@@ -90,10 +90,10 @@
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.75" r="1.25"/><path d="M14 10.5l-3.5-3.5L4 13"/></svg>
               <span class="hidden sm:inline">Upload photo</span>
             </button>
-            <a href="https://mint.gg/prompts" class="composer-tool" aria-label="Prompts" title="Browse the 3D prompt library">
+            <button type="button" class="composer-tool" data-prompts-toggle aria-expanded="false" aria-controls="prompt-lib" aria-label="Prompts" title="Browse Basic (free) and Premium 3D prompt blueprints">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h4a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.5h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4z"/></svg>
               <span class="hidden sm:inline">Prompts</span>
-            </a>
+            </button>
             </div>
             <div class="flex items-center gap-3">
               <span class="hidden font-mono text-[11px] text-dim sm:inline" data-chat-count aria-hidden="true"></span>
@@ -101,6 +101,110 @@
                 <span data-chat-submit-label>Sign in to continue</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
               </button>
+            </div>
+          </div>
+          <!-- prompt library (as on mint.gg/chat): opens from the Prompts tool; "Use prompt" fills the composer -->
+          <div id="prompt-lib" class="plib" data-prompts role="region" aria-label="Prompt library" hidden>
+            <div class="plib-head">
+              <div class="plib-tabs" role="tablist" aria-label="Prompt library tier">
+                <button type="button" role="tab" class="plib-tab" data-prompts-tab="basic" aria-selected="true">Basic (Free)</button>
+                <button type="button" role="tab" class="plib-tab" data-prompts-tab="premium" aria-selected="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v3M8 11v3M2 8h3M11 8h3M4 4l1.5 1.5M10.5 10.5L12 12M12 4l-1.5 1.5M5.5 10.5L4 12"/></svg>Premium (600)</button>
+              </div>
+              <div class="flex items-center gap-1">
+                <a href="https://mint.gg/prompts" class="hidden px-2 text-[14px] text-muted transition-colors hover:text-white sm:inline">All 200 topics</a>
+                <button type="button" class="grid size-8 place-items-center rounded-md text-muted transition-colors hover:bg-raised hover:text-white" data-prompts-close aria-label="Close prompt library"><svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+              </div>
+            </div>
+            <div class="plib-body">
+              <div data-prompts-panel="basic">
+                <ul class="plib-list">
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Game Props</span><span class="text-[15px] text-white">Stylized RPG Treasure Chest</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">A wooden treasure chest with forged iron corner straps and brass lockplate, stylized hand-painted PBR finish, bold readable silhouette for Unity and Unreal, single centered 3D object on a clean neutral background</p>
+                <button type="button" class="plib-use" data-prompt-use="A wooden treasure chest with forged iron corner straps and brass lockplate, stylized hand-painted PBR finish, bold readable silhouette for Unity and Unreal, single centered 3D object on a clean neutral background">Use prompt</button>
+              </li>
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">3D Printing</span><span class="text-[15px] text-white">Watertight Paladin Miniature</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">An armored medieval knight holding a kite shield and broadsword, watertight solid manifold geometry, sturdy proportions with minimal thin overhangs, resting on a flat beveled circular base, single centered 3D object</p>
+                <button type="button" class="plib-use" data-prompt-use="An armored medieval knight holding a kite shield and broadsword, watertight solid manifold geometry, sturdy proportions with minimal thin overhangs, resting on a flat beveled circular base, single centered 3D object">Use prompt</button>
+              </li>
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Product / WebGL</span><span class="text-[15px] text-white">Studio Over-Ear Headphones</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">Modern matte black over-ear wireless headphones with brushed aluminum yokes and stitched leather ear cushions, photorealistic studio PBR proportions, crisp surface bevels, single centered 3D object on a clean neutral background</p>
+                <button type="button" class="plib-use" data-prompt-use="Modern matte black over-ear wireless headphones with brushed aluminum yokes and stitched leather ear cushions, photorealistic studio PBR proportions, crisp surface bevels, single centered 3D object on a clean neutral background">Use prompt</button>
+              </li>
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Architecture</span><span class="text-[15px] text-white">Nordic White Oak Armchair</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">A minimalist Scandinavian lounge armchair in natural white oak with cream bouclé seat and backrest cushions, realistic architectural proportions, matte wood grain PBR finish, single centered 3D object</p>
+                <button type="button" class="plib-use" data-prompt-use="A minimalist Scandinavian lounge armchair in natural white oak with cream bouclé seat and backrest cushions, realistic architectural proportions, matte wood grain PBR finish, single centered 3D object">Use prompt</button>
+              </li>
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Characters</span><span class="text-[15px] text-white">Stylized Armored Knight</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">A heroic medieval knight in articulated steel plate armor with a deep crimson surcoat and crested visor helmet, vibrant stylized proportions with crisp PBR roughness contrast, single centered 3D object</p>
+                <button type="button" class="plib-use" data-prompt-use="A heroic medieval knight in articulated steel plate armor with a deep crimson surcoat and crested visor helmet, vibrant stylized proportions with crisp PBR roughness contrast, single centered 3D object">Use prompt</button>
+              </li>
+              <li class="plib-item">
+                <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Vehicles &amp; Sci-Fi</span><span class="text-[15px] text-white">Orbital Recon Starfighter</span></p>
+                <p class="mt-2 text-[14px] leading-[22px] text-muted">A compact sci-fi starfighter with swept alloy wings, tinted cockpit canopy, and recessed rear thruster nozzles, crisp hard-surface panel seams and weathered satin clearcoat, single centered 3D object</p>
+                <button type="button" class="plib-use" data-prompt-use="A compact sci-fi starfighter with swept alloy wings, tinted cockpit canopy, and recessed rear thruster nozzles, crisp hard-surface panel seams and weathered satin clearcoat, single centered 3D object">Use prompt</button>
+              </li>
+                </ul>
+                <div class="plib-up">
+                  <p class="text-[14px] text-muted">Need multi-part PBR, live variable selectors &amp; 2nd-pass revision prompts?</p>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <button type="button" class="link-under text-[14px]" data-prompts-tab="premium">Preview 600 Premium blueprints</button>
+                    <a href="pricing.html" class="btn btn-secondary h-9 px-4">Unlock · $20/mo</a>
+                  </div>
+                </div>
+              </div>
+              <div data-prompts-panel="premium" hidden>
+                <div class="plib-lock">
+                  <svg viewBox="0 0 16 16" class="mt-0.5 size-4 shrink-0 text-[#d9d9d9]" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[15px] text-white">Unlock 600+ Premium 3D Prompt Blueprints</p>
+                    <p class="mt-1 text-[14px] leading-[22px] text-muted">Any active paid Mint subscription unlocks multi-part PBR, engine-ready, and solid 3D-printable blueprints with live material &amp; scale controls.</p>
+                  </div>
+                  <a href="pricing.html" class="btn btn-primary h-9 shrink-0 px-4">Unlock · $20/mo</a>
+                </div>
+                <ul class="plib-list">
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Lamp Hero PBR Production Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Named-part decomposition, real-world meter scale, PBR roughness/metallic contrast, and 2nd-pass revision prompt.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Lamp Hero PBR Production Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Crate Hero PBR Production Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Named structural sub-parts, grounded flat base, clean material separation, and export checklist.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Crate Hero PBR Production Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Knight Hero PBR Production Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Deep-cut readable relief, reinforced proportions, scale controls, and 2nd-pass revision prompt.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Knight Hero PBR Production Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Knight Character Hero PBR Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Balanced armor/fabric PBR roughness contrast, named parts, and close-up refinement prompt.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Knight Character Hero PBR Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Chair Archviz Hero PBR Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Real-world 1.0 m architectural scale, wood grain &amp; fabric separation, and studio inspection checklist.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Chair Archviz Hero PBR Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                <li class="plib-item">
+                  <p class="flex flex-wrap items-center gap-2"><span class="plib-tag">Hero PBR Spec · High</span><span class="text-[15px] text-white">Spaceship Hard-Surface Hero Blueprint</span></p>
+                  <p class="mt-2 text-[14px] leading-[22px] text-muted">Recessed panel seams, balanced clearcoat PBR contrast, scale controls, and revision pass.</p>
+                  <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Variables"><span class="plib-var">{MATERIAL}</span><span class="plib-var">{FINISH}</span><span class="plib-var">{SCALE}</span><span class="plib-var">{ACCENT}</span></p>
+                  <button type="button" class="plib-use" data-prompt-use="Make a new 3D model: Spaceship Hard-Surface Hero Blueprint, clean topology.">Use Basic starter</button>
+                </li>
+                </ul>
+              </div>
             </div>
           </div>
         </form>

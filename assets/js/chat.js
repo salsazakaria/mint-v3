@@ -10,6 +10,9 @@
                 out, submitting keeps the prompt and opens sign-in.
                 TODO: set SIGNED_IN from Mint auth (and check the Credit balance;
                 with none, send people to pricing.html#packs).
+     prompts    [data-prompts-toggle] opens the prompt library inside the composer
+                ([data-prompts]: Basic (Free) / Premium (600) tabs, as on mint.gg/chat);
+                [data-prompt-use] fills the composer and closes it; Escape closes.
      starters   [data-chat-start] fills the composer with the chip's idea;
                 the row hides once you type.
      URL        ?prompt=… fills the composer, &build=1 submits it
@@ -74,6 +77,34 @@
       input.focus();
       input.setSelectionRange(input.value.length, input.value.length);
     }));
+
+  /* ---------- prompt library ---------- */
+  const lib = $('[data-prompts]');
+  const libToggle = $('[data-prompts-toggle]');
+  if (lib && libToggle) {
+    const setLib = (open) => {
+      lib.hidden = !open;
+      libToggle.setAttribute('aria-expanded', String(open));
+      if (!open && lib.contains(document.activeElement)) libToggle.focus();
+    };
+    const setTab = (tab) => {
+      lib.querySelectorAll('[role=tab][data-prompts-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.promptsTab === tab)));
+      lib.querySelectorAll('[data-prompts-panel]').forEach((p) => { p.hidden = p.dataset.promptsPanel !== tab; });
+      lib.querySelector('.plib-body').scrollTop = 0;
+    };
+    libToggle.addEventListener('click', () => setLib(lib.hidden));
+    lib.querySelector('[data-prompts-close]').addEventListener('click', () => setLib(false));
+    lib.querySelectorAll('[data-prompts-tab]').forEach((t) => t.addEventListener('click', () => setTab(t.dataset.promptsTab)));
+    lib.querySelectorAll('[data-prompt-use]').forEach((b) => b.addEventListener('click', () => {
+      input.value = b.dataset.promptUse;
+      sync();
+      setLib(false);
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }));
+    lib.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); setLib(false); } });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lib.hidden) setLib(false); });
+  }
 
   /* ---------- builds ---------- */
   // stand-in schedule (seconds at which each step starts), about five minutes in all
