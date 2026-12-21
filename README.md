@@ -154,7 +154,7 @@ ffmpeg -i benchmark.mp4 -an -vf "scale=1600:-2" -c:v libx264 -crf 25 -pix_fmt yu
 - **Agent setup.** Set `CLAUDE_URL` (the Claude connector link) and the real per-agent `AGENT_PROMPT` in main.js.
 - **Placeholder links (`href="#"`).** the agent links in the top bar, Tools, Explore, Brandkit, X, and the Mint logo links.
 - **Library.** The 12 thumbnails load from `https://mint.gg/free-3d-models/...` and match mint.gg's "New free 3D models" at handoff. Refresh them, or render the grid from Mint's API. Same-origin images would also allow real canvas dithering instead of the CSS `.photo-dither` treatment.
-- **Numbers to keep in sync with mint.gg.** Free models (5,107), welcome Credits (5,000), Low build (2,000), benchmark scores, FAQ copy, and every price, Credit amount and plan feature on pricing.html.
+- **Numbers to keep in sync with mint.gg.** Free models (9,251), the $5 Intro Credit Pack, Low build (2,000), benchmark scores, FAQ copy, and every price, Credit amount and plan feature on pricing.html.
 - **Illustrative UI.** The GLB file card and the agent terminal in the bento are mock-ups; check the file name, size, part count and `mint.create_model` against the real product.
 - **Languages.** Point the footer language menu at localized versions of this page once they exist.
 - **Copyright year.** Fixed at 2027 in the footer.
