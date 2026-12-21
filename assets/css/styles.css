@@ -665,13 +665,11 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 .plib-tab svg { width: 14px; height: 14px; }
 .plib-tab:hover { color: #fff; border-color: #3a3a3a; }
 .plib-tab[aria-selected='true'] { color: #fff; border-color: #fff; background: #141414; }
-.plib-tab:focus-visible, .plib-use:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.plib-tab:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .plib-body { max-height: min(360px, 42vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2a2a2a transparent; }
 .plib-list > .plib-item { padding: 16px 16px 14px; border-bottom: 1px solid #212121; }
 .plib-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid #262626; border-radius: 9999px; color: #858585; font-size: 12px; white-space: nowrap; }
 .plib-var { padding: 2px 6px; border: 1px solid #262626; border-radius: 4px; color: #858585; font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; letter-spacing: 0.02em; }
-.plib-use { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; color: #fff; font-size: 14px; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 4px; transition: text-decoration-color 150ms ease; }
-.plib-use:hover { text-decoration-color: #fff; }
 .plib-up { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
 .plib-lock { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: 12px; padding: 14px; border: 1px dashed #3a3a3a; border-radius: 8px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -680,9 +678,9 @@ html[data-pricing-view='packs'] .pricing [data-only='plans'] { display: none !im
 }
 @media (max-width: 480px) { .plib { margin: 0 8px 8px; } .plib-head { padding: 10px; } .plib-tab { padding: 0 10px; font-size: 13px; } .plib-list > .plib-item { padding: 14px 12px 12px; } }
 
-/* chat: example row under the prompt library (as on mint.gg/chat) */
-.example-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 14px; }
+/* chat: example chips pinned at the bottom of the prompt library (as on mint.gg/chat) */
+.example-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border-top: 1px solid #212121; }
 .example-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid #262626; border-radius: 8px; color: #a3a3a3; font-size: 14px; white-space: nowrap; transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease; }
 .example-chip:hover { color: #fff; border-color: #3a3a3a; background: #181818; }
 .example-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (max-width: 480px) { .example-row { flex-wrap: nowrap; overflow-x: auto; padding: 0 8px 10px; scrollbar-width: none; } .example-row::-webkit-scrollbar { display: none; } }
+@media (max-width: 480px) { .example-row { flex-wrap: nowrap; overflow-x: auto; padding: 10px; scrollbar-width: none; } .example-row::-webkit-scrollbar { display: none; } }
