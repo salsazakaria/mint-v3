@@ -68,6 +68,41 @@ Copied from mint.gg on 2026-12-21; keep these in step with the source of truth (
 
 Dark only, black & white; mint red `#f2412e` only for the logo mark and the live dot (one exception: the brand kit hero's pixel field). Headlines two-tone (white, then muted), regular weight, letter-spacing −0.04em; body −0.01em. Container `max-w-[1376px] px-6 md:px-12`. Buttons `.btn .btn-primary` / `.btn-secondary`. Full rules: `DESIGN.md`; browsable design system: https://claude.ai/artifact/VDNDG8tyKx9jebKKufy8co.
 
+## 7. Known issues on mint.gg (production port) — fix these first
+
+Checked on 2026-12-22 by comparing https://mint.gg/ with https://mint-v3.vercel.app/. Both bugs work in mint-v3 and fail on mint.gg for **one shared reason**: production scopes the site CSS under a wrapper (`<div class="mint-v3">`, so every rule became `.mint-v3 .something`), but `assets/js/main.js` puts some state **outside** that wrapper, on `<html>` or `<body>`. Those scoped rules can never match.
+
+### 7.1 Phone menu doesn't open (reported on Android; it fails on every phone)
+
+- **Symptom:** tapping the menu button does nothing visible.
+- **Cause:** `initNav` (main.js) toggles `menu-open` on `<html>` (`document.documentElement`). Production CSS is `.mint-v3 .menu-open .menu-drawer { transform: none }`, which needs `.menu-open` *inside* `.mint-v3`. `<html>` is outside, so the drawer stays at `translateX(100%)` and the overlay stays at `opacity: 0`, even though `aria-expanded` flips to `true`.
+- **How to confirm:** at a phone width, run `document.querySelector('[data-menu-btn]').click()` in the console. `<html>` gets `menu-open`, but `getComputedStyle(document.getElementById('mobile-menu')).transform` still reads `matrix(1, 0, 0, 1, 288, 0)`.
+- **Fix (pick one):**
+  1. CSS (smallest change): write the open-state rules from `<html>` down, outside the wrapper scope:
+     ```css
+     html.menu-open .mint-v3 .menu-overlay { opacity: 1; pointer-events: auto; }
+     html.menu-open .mint-v3 .menu-drawer { transform: none; }
+     html.menu-open .mint-v3 .menu-drawer .menu-item { opacity: 1; transform: none; }
+     /* + the .menu-item:nth-child(n) transition-delay rules, same prefix */
+     ```
+  2. JS: toggle the class on the wrapper instead: in `initNav`, `const root = document.querySelector('.mint-v3') || document.documentElement;`. Do the same in `initSignin`, which reads `menu-open` from `document.documentElement`.
+- **Same pattern, fix it too:** the dashboard drawer (`dashboard.js` toggles `dash-drawer-open` on `<html>`; CSS `html.dash-drawer-open …`) and the pricing view (`html[data-pricing-view='packs']` in styles.css, set in `pricing.html` / `pricing.js`). Keep these selectors starting at `html`, not under `.mint-v3`.
+
+### 7.2 No feedback after clicking an agent in the top bar ("Add Mint to … Claude Code, ChatGPT, …")
+
+- **Symptom:** clicking an agent copies its setup prompt (or opens Claude), but nothing tells the user. On mint-v3 a tooltip appears under the agent: "✓ Setup prompt copied — Paste it into Codex to connect Mint." On Claude: "Add Mint to Claude".
+- **Cause:** `initAgentSetup` (main.js) creates the tooltip `<div class="setup-tip">` and appends it to `document.body`, outside `.mint-v3`. Production's `.mint-v3 .setup-tip { position: fixed; … }` never applies, so the tooltip renders as unstyled static text at the bottom of the page. The same tooltip serves the agent icons in the footer, so those are broken too.
+- **How to confirm:** click an agent, then run `getComputedStyle(document.querySelector('.setup-tip')).position` in the console. It returns `static`; on mint-v3 it's `fixed`.
+- **Fix (pick one):**
+  1. JS: append the tooltip inside the wrapper: in `initAgentSetup`, `(document.querySelector('.mint-v3') || document.body).appendChild(tip);`
+  2. CSS: un-scope the tooltip rules (`.setup-tip`, `.setup-tip.is-on`, `.setup-tip.is-above`, `.setup-tip-title`, `.setup-tip-body`, the arrow `::before`, and the phone rule that hides the arrow).
+  3. In React, render the tooltip inside the page tree, e.g. a portal into the `.mint-v3` element.
+- Also wire the real targets while you're there: `CLAUDE_URL` and `AGENT_PROMPT` in main.js (section 4).
+
+### 7.3 Rule for the rest of the port
+
+Anything main.js creates or flags **outside** the page wrapper must not depend on wrapper-scoped CSS. That covers classes or data attributes on `<html>`/`<body>`, and elements appended to `<body>`. Either put that state inside `.mint-v3`, or keep those selectors unscoped. Native `<dialog>` (sign-in) is fine as long as it stays inside the wrapper in the DOM. After the fix, test at 390px on a real Android and iPhone: menu open/close, sign-in from the menu, agent tooltip in the top bar and the footer.
+
 ---
 
 ## Prompt for your AI coding agent
@@ -91,6 +126,8 @@ Rules:
   Port them as effects; keep prefers-reduced-motion handling and off-screen pausing in the canvas effects.
 - The four GLB tools in apps/ are client-side Vite apps; mount them at /tools/<name>/ (or update base in
   vite.config.ts). Do not rewrite their engines. Run each tool's npm test and e2e script after moving it.
+- First fix the two production bugs in HANDOFF.md section 7 (phone menu, agent tooltip): same root cause,
+  wrapper-scoped CSS vs state on <html>/<body>.
 - Wire the backend points listed in HANDOFF.md section 4 to our real auth, build API, checkout and
   assets API. Search for TODO in mint-v3 to find each one. Ask before changing pricing or copy.
 - Content (prices, Credits, counts, FAQ) must come from our real source of truth, not hard-coded.
