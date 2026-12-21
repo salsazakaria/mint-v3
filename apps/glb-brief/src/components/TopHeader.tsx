@@ -57,11 +57,11 @@ export function TopHeader({
         </div>
       </div>
 
-      {/* Center: Active filename pill + Upload .GLB + Load Demo Model */}
+      {/* Center: Active filename pill (lg+) + Upload .GLB + Load Demo Model */}
       <div className="flex items-center gap-2 min-w-0">
         {report && (
           <div
-            className="hidden sm:flex items-center gap-1.5 rounded-full border border-line-control bg-panel px-2.5 py-1 text-xs text-light max-w-[230px]"
+            className="hidden lg:flex items-center gap-1.5 rounded-full border border-line-control bg-panel px-2.5 py-1 text-xs text-light max-w-[230px]"
             title={`${report.fileName} (${formatBytes(report.fileSizeBytes)})`}
           >
             <FileBox className="h-3.5 w-3.5 text-muted shrink-0" />
@@ -108,15 +108,15 @@ export function TopHeader({
         {errorCount > 0 ? (
           <div className="inline-flex items-center gap-1.5 rounded-full border border-err/35 bg-err/10 px-2.5 py-1 font-mono text-[11px] font-medium text-err">
             <XCircle className="h-3.5 w-3.5" />
-            <span>
-              {errorCount} {errorCount === 1 ? 'error' : 'errors'}
+            <span title={`${errorCount} ${errorCount === 1 ? 'error' : 'errors'}`}>
+              {errorCount}<span className="hidden lg:inline"> {errorCount === 1 ? 'error' : 'errors'}</span>
             </span>
           </div>
         ) : warnCount > 0 ? (
           <div className="inline-flex items-center gap-1.5 rounded-full border border-warn/35 bg-warn/10 px-2.5 py-1 font-mono text-[11px] font-medium text-warn">
             <AlertTriangle className="h-3.5 w-3.5" />
-            <span>
-              {warnCount} {warnCount === 1 ? 'warning' : 'warnings'}
+            <span title={`${warnCount} ${warnCount === 1 ? 'warning' : 'warnings'}`}>
+              {warnCount}<span className="hidden lg:inline"> {warnCount === 1 ? 'warning' : 'warnings'}</span>
             </span>
           </div>
         ) : (
@@ -127,7 +127,7 @@ export function TopHeader({
         )}
 
         <div
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-line-control bg-field px-2.5 py-1 font-mono text-[11px] text-light"
+          className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-line-control bg-field px-2.5 py-1 font-mono text-[11px] text-light"
           title="Estimated LLM token count (~chars / 4)"
         >
           <Cpu className="h-3 w-3 text-dim" />
