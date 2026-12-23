@@ -5,7 +5,7 @@
 
      initReveal       scroll reveals ([data-reveal], data-reveal-delay)
      initNav          phone drawer ([data-menu-btn]) + header border on scroll
-     initProducts     navbar Products dropdown ([data-products]): click toggles; outside click / Escape closes
+     initProducts     navbar Products dropdown ([data-products]): opens on mouse hover, click/Enter toggles; outside click / Escape closes
      initRails        arrows for the horizontal feature-card rail ([data-rail])
      initTerminal     agent terminal playback in the bento ([data-terminal])
      initCounters     count-up numbers ([data-count])
@@ -345,7 +345,26 @@
       trigger.setAttribute('aria-expanded', String(open));
       if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
     };
-    trigger.addEventListener('click', (e) => { e.stopPropagation(); set(!isOpen()); });
+    // mouse: open on hover, close shortly after the pointer leaves (the delay lets it cross the gap
+    // between the trigger and the panel). Touch and keyboard keep click / Enter to toggle.
+    let leaveT = 0, hoverOpened = false;
+    root.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(leaveT);
+      if (!isOpen()) { hoverOpened = true; set(true); }
+    });
+    root.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(leaveT);
+      leaveT = setTimeout(() => { hoverOpened = false; set(false); }, 180);
+    });
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // a click right after a hover-open keeps it open instead of closing it
+      if (hoverOpened && isOpen()) { hoverOpened = false; return; }
+      hoverOpened = false;
+      set(!isOpen());
+    });
     document.addEventListener('click', (e) => { if (isOpen() && !root.contains(e.target)) set(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isOpen()) { set(false); trigger.focus(); }
