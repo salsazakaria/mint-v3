@@ -4,6 +4,12 @@
 
 [![Mint site v3](assets/img/og.png)](https://mint-v3.vercel.app/)
 
+## Watch the film
+
+[![Mint match-cut film: the logo stays centred while the scenes behind it change](assets/img/mint-match-cut.gif)](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)
+
+**[▶ Play with sound](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)** (7.6 s, 1080p, 60 fps). Contains fast cuts and flashing images.
+
 > **Moving this into the production mint.gg app?** Start with **[HANDOFF.md](./HANDOFF.md)**: integration paths, backend hooks to wire, and a copy-paste prompt for AI coding agents.
 
 ## Live pages
@@ -99,6 +105,7 @@ assets/js/m-field.js          closing CTA: pixels swarm into the Mint M as the c
 assets/js/pixel-field.js      footer: cursor pixel grid (port of the mint.gg v2 hero)
 assets/img/                   logo mark, favicon, placeholder avatar
 assets/video/                 muted H.264 films + poster frames
+assets/video/mint-match-cut.mp4  match-cut film with sound (README only, not used on the site); preview: assets/img/mint-match-cut.gif
 netlify.toml                  publish ".", no build command
 ```
 
