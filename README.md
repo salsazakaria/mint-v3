@@ -4,12 +4,6 @@
 
 [![Mint site v3](assets/img/og.png)](https://mint-v3.vercel.app/)
 
-## Watch the film
-
-[![Mint match-cut film: the logo stays centred while the scenes behind it change](assets/img/mint-match-cut.gif)](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)
-
-**[▶ Play with sound](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)** (7.6 s, 1080p, 60 fps). Contains fast cuts and flashing images.
-
 > **Moving this into the production mint.gg app?** Start with **[HANDOFF.md](./HANDOFF.md)**: integration paths, backend hooks to wire, and a copy-paste prompt for AI coding agents.
 
 ## Live pages
@@ -34,6 +28,14 @@
 | GLB → Code (code inspector) | [/tools/glb-to-code/](https://mint-v3.vercel.app/tools/glb-to-code/) |
 | GLB Brief (agent context generator) | [/tools/glb-brief/](https://mint-v3.vercel.app/tools/glb-brief/) |
 | GLB Diff (topology comparator) | [/tools/glb-diff/](https://mint-v3.vercel.app/tools/glb-diff/) |
+
+## Watch the film
+
+[![Mint match-cut film: the logo stays centred while the scenes behind it change](assets/img/mint-match-cut.gif)](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)
+
+**[▶ Play with sound](https://mint-v3.vercel.app/assets/video/mint-match-cut.mp4)** (7.6 s, 1080p, 60 fps). Contains fast cuts and flashing images.
+
+## About
 
 The mint.gg landing page, rebuilt in a premium black-and-white style: near-black `#090909` canvas, Geist at regular weight, a white headline with a grey continuation line, white pill buttons and 1px hairlines. The visuals are black & white, mostly drawn live in `<canvas>` (dither, pixel and particle fields that react to the cursor). Mint red `#f2412e` is only used for the logo mark and the live dot.
 
